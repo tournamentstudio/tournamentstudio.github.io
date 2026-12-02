@@ -357,7 +357,7 @@ export function ShareCenter({
                 )
               : outputPrivate
                 ? t("Private organizer data", "داده خصوصی برگزارکننده")
-                : t("Public spectator data", "داده عمومی تماشاگر")}
+                : t("Public spectator data", "اطلاعات عمومی برای تماشاگران")}
             {" · "}
             {outputProtection === "embedded"
               ? t("Decryption key included", "کلید رمزگشایی همراه است")
@@ -495,7 +495,7 @@ export function ShareCenter({
               )}
             </p>
             <div className="two-columns">
-              <Field label={t("Included information", "اطلاعات موجود")}>
+              <Field label={t("Included information", "اطلاعات ارسالی")}>
                 <select
                   value={scope}
                   onChange={(e) =>
@@ -503,10 +503,10 @@ export function ShareCenter({
                   }
                 >
                   <option value="public">
-                    {t("Public spectator view", "نمای عمومی تماشاگر")}
+                    {t("Public spectator view", "نمای عمومی برای تماشاگران")}
                   </option>
                   <option value="private">
-                    {t("Complete private package", "بسته کامل خصوصی")}
+                    {t("Complete private package", "بسته کامل همراه اطلاعات خصوصی")}
                   </option>
                 </select>
               </Field>
@@ -531,7 +531,7 @@ export function ShareCenter({
               <Notice>
                 {t(
                   "Private packages include organizer notes, rosters, entrant and venue coordinates, and referee secrets. Give them only to trusted organizers.",
-                  "بسته خصوصی شامل یادداشت‌ها، ترکیب تیم، مختصات شرکت‌کنندگان و محل‌های بازی و اسرار داور است. فقط به برگزارکنندگان مورد اعتماد بدهید.",
+                  "بسته خصوصی شامل یادداشت‌ها، فهرست بازیکنان تیم‌ها، مختصات شرکت‌کنندگان و محل‌های بازی و اطلاعات محرمانه داور است. آن را فقط برای برگزارکنندگان مورد اعتماد بفرستید.",
                 )}
               </Notice>
             )}
@@ -581,7 +581,7 @@ export function ShareCenter({
               <span>
                 {t(
                   "Spectator copies exclude private notes, rosters, coordinates and referee secrets. Match results and venue names are included. Venue-restricted draws need coordinates added again before they can be regenerated or scheduled.",
-                  "نسخه تماشاگر شامل یادداشت خصوصی، ترکیب تیم، مختصات و اسرار داور نیست. نتایج و نام محل‌ها باقی می‌مانند. برای ساخت دوباره یا زمان‌بندی قرعه دارای محدودیت محل، مختصات را دوباره وارد کنید.",
+                  "نسخه تماشاگر شامل یادداشت‌های خصوصی، فهرست بازیکنان تیم‌ها، مختصات و اطلاعات محرمانه داور نیست. نتایج و نام محل‌های بازی در آن باقی می‌مانند. برای قرعه‌کشی یا زمان‌بندی دوباره با محدودیت‌های فاصله تا محل بازی، باید مختصات را دوباره وارد کنید.",
                 )}
               </span>
             </div>
@@ -616,7 +616,7 @@ export function ShareCenter({
                     )
                   : t(
                       "Vault secret protects this backup",
-                      "رمز گاوصندوق از این نسخه محافظت می‌کند",
+                      "این پشتیبان با رمز مسابقات محافظت می‌شود",
                     )}
               </span>
             )}
@@ -680,7 +680,7 @@ export function ShareCenter({
                 }
               >
                 <option value="public">
-                  {t("Public spectator snapshot", "نسخه عمومی تماشاگر")}
+                  {t("Public spectator snapshot", "نسخه عمومی برای تماشاگران")}
                 </option>
                 <option value="private">
                   {t("Private backup", "پشتیبان خصوصی")}

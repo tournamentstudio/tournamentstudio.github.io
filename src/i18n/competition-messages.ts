@@ -1,8 +1,8 @@
 export const competitionTranslations: Record<string, string> = {
   "Approve a challenge invitation to create the next match.": "برای ساخت دیدار بعدی، دعوت‌نامه چالش را تأیید کنید.",
   "Full placement brackets require single elimination.": "جدول تعیین همه رتبه‌ها به قالب تک‌حذفی نیاز دارد.",
-  "Fair-play penalties require one value per entrant.": "جریمه بازی جوانمردانه به یک مقدار برای هر شرکت‌کننده نیاز دارد.",
-  "Fair-play penalties require one value per entrant between 0 and 1000000.": "برای هر شرکت‌کننده یک مقدار جریمه بازی جوانمردانه بین ۰ تا ۱٬۰۰۰٬۰۰۰ لازم است.",
+  "Fair-play penalties require one value per entrant.": "برای جریمه‌های انضباطی، امتیاز هر شرکت‌کننده را وارد کنید.",
+  "Fair-play penalties require one value per entrant between 0 and 1000000.": "امتیاز جریمه انضباطی هر شرکت‌کننده باید از ۰ تا ۱٬۰۰۰٬۰۰۰ باشد.",
   "The revision command chain is incomplete or cyclic. Restore a backup.": "زنجیره فرمان نسخه‌ها ناقص یا دارای چرخه است. پشتیبان را بازیابی کنید.",
   "This revision uses a newer storage format. Keep the original data and update the application.": "این نسخه قالب ذخیره‌سازی جدیدتری دارد. داده اصلی را نگه دارید و برنامه را به‌روز کنید.",
   "Unlock this revision with its secret.": "این نسخه را با رمز آن باز کنید.",

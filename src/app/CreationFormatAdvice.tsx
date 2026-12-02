@@ -26,7 +26,7 @@ export function CreationFormatAdvice({
     <details className="creation-advisor">
       <summary>{t("Compare formats", "مقایسه قالب‌ها")}</summary>
       <div className="two-columns">
-        <Field label={t("Match minutes", "دقایق هر دیدار")}>
+        <Field label={t("Match minutes", "مدت هر دیدار (دقیقه)")}>
           <input
             type="number"
             min={1}
@@ -35,7 +35,7 @@ export function CreationFormatAdvice({
             onChange={(event) => setMinutes(event.target.value)}
           />
         </Field>
-        <Field label={t("Playing resources", "زمین یا میز")}>
+        <Field label={t("Playing resources", "تعداد زمین یا میز")}>
           <input
             type="number"
             min={1}
@@ -50,7 +50,7 @@ export function CreationFormatAdvice({
         <Notice>
           {t(
             "Enter valid participant, time, and resource counts.",
-            "تعداد شرکت‌کنندگان، زمان و تعداد منابع را به‌درستی وارد کنید.",
+            "تعداد شرکت‌کنندگان، مدت هر دیدار و تعداد زمین یا میز را به‌درستی وارد کنید.",
           )}
         </Notice>
       )}
@@ -69,7 +69,7 @@ export function CreationFormatAdvice({
               </div>
               <div>
                 <dt>
-                  {t("Minimum matches per entrant", "حداقل دیدار برای هر نفر")}
+                  {t("Minimum matches per entrant", "حداقل دیدار برای هر شرکت‌کننده")}
                 </dt>
                 <dd>{number(option.minimum)}</dd>
               </div>
@@ -99,7 +99,7 @@ export function CreationFormatAdvice({
       <p className="creation-guidance">
         {t(
           "Estimates assume equal match lengths and continuously available resources. Rest periods, venue hours, score ties, and scheduling dependencies can extend the event. Double elimination includes a possible final reset.",
-          "برآورد با فرض زمان برابر دیدارها و دسترسی پیوسته به منابع است. استراحت، ساعت سالن، تساوی و وابستگی مراحل می‌تواند زمان را افزایش دهد. دو حذفی شامل بازنشانی احتمالی فینال است.",
+          "این برآورد، مدت دیدارها را برابر و محل‌های بازی را همیشه در دسترس فرض می‌کند. استراحت، ساعت کار محل، نتیجه مساوی و وابستگی دیدارها به هم می‌تواند مسابقات را طولانی‌تر کند. در دوحذفی، زمان تکرار احتمالی فینال هم محاسبه شده است.",
         )}
       </p>
     </details>

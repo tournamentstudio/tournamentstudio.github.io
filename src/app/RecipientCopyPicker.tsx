@@ -87,7 +87,7 @@ export function RecipientCopyPicker({
         label={t("Recipient's previous copy", "نسخه قبلی گیرنده")}
         hint={t(
           "Choose the file they already have. Its identity and contents must match your saved history and the selected privacy.",
-          "فایلی را انتخاب کنید که گیرنده دارد. شناسه و محتوای آن باید با تاریخچه ذخیره‌شده و نوع اطلاعات انتخاب‌شده همسان باشد.",
+          "فایلی را انتخاب کنید که گیرنده از قبل دارد. شناسه و محتوای آن باید با نسخه ذخیره‌شده در تاریخچه و انتخاب اطلاعات عمومی یا خصوصی مطابقت داشته باشد.",
         )}
       >
         <input
@@ -132,7 +132,7 @@ export function RecipientCopyPicker({
         <Notice>
           {t(
             `Verified revision ${number(selected.revision)} from ${date(selected.updatedAt)}.`,
-            `نسخه ${number(selected.revision)} از ${date(selected.updatedAt)} تأیید شد.`,
+            `نسخه ${number(selected.revision)} به تاریخ ${date(selected.updatedAt)} تأیید شد.`,
           )}
         </Notice>
       )}

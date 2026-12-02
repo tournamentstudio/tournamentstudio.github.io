@@ -144,5 +144,7 @@
   "Set": "Сет",
   "Set scores": "Счёт по сетам",
   "Sets, one pair per line (21,15)": "Сеты, два значения счёта в строке (21,15)",
-  "Sets, referee, and private notes": "Сеты, судья и личные заметки"
+  "Sets, referee, and private notes": "Сеты, судья и личные заметки",
+  "Text start": "Начало текста",
+  "Text end": "Конец текста"
 }

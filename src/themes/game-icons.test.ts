@@ -45,7 +45,7 @@ describe("activity icons", () => {
       const identity = renderToStaticMarkup(
         createElement(GameIdentity, { sport }),
       );
-      expect(identity).toContain("Open competition");
+      expect(identity).toContain("Generic competition");
     }
   });
 

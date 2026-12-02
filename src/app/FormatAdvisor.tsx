@@ -26,7 +26,7 @@ export function FormatAdvisor({
   const notes: Record<string, string> = {
     single: t(
       "A decisive finish with the fewest matches. One loss ends an entrant’s run.",
-      "پایان قطعی با کمترین دیدار. یک باخت به معنی حذف است.",
+      "با کمترین تعداد دیدار به قهرمان می‌رسید. هر شرکت‌کننده با یک باخت حذف می‌شود.",
     ),
     double: t(
       "A second chance for every entrant, with more time needed for the final rounds.",
@@ -34,15 +34,15 @@ export function FormatAdvisor({
     ),
     league: t(
       "Everyone meets everyone. Strong comparison, but match count grows quickly.",
-      "همه با هم بازی می‌کنند. مقایسه بهتر با افزایش سریع تعداد دیدارها.",
+      "هر شرکت‌کننده با همه حریفان بازی می‌کند. مقایسه عملکرد آسان‌تر است، اما تعداد دیدارها به‌سرعت افزایش می‌یابد.",
     ),
     swiss: t(
       "Pair by points over a fixed number of rounds. Rankings can remain tied.",
-      "جفت‌سازی بر پایه امتیاز در دورهای مشخص. امکان برابری رتبه‌ها وجود دارد.",
+      "شرکت‌کنندگان در تعداد دور مشخص و بر پایه امتیاز روبه‌روی هم قرار می‌گیرند. رتبه‌ها ممکن است همچنان برابر بمانند.",
     ),
     "groups-finals": t(
       "Balanced groups feed the top two into knockout playoffs. Uneven groups can give entrants different match totals.",
-      "گروه‌های متعادل، دو نفر برتر را به مرحله حذفی می‌فرستند. گروه‌های نابرابر ممکن است تعداد دیدار متفاوتی داشته باشند.",
+      "دو شرکت‌کننده برتر هر گروه به مرحله حذفی صعود می‌کنند. اگر تعداد اعضای گروه‌ها برابر نباشد، تعداد دیدارهای شرکت‌کنندگان هم متفاوت خواهد بود.",
     ),
     "swiss-finals": t(
       "Swiss standings seed a knockout final stage. Qualification ties need a valid tie-break or a manual decision.",
@@ -60,7 +60,7 @@ export function FormatAdvisor({
           <p>
             {t(
               "A local estimate based on your time, space, and playing goals.",
-              "برآورد محلی بر پایه زمان، فضا و هدف مسابقات.",
+              "برآوردی در همین مرورگر، بر پایه زمان، محل‌های بازی و هدف شما از برگزاری مسابقات.",
             )}
           </p>
         </div>
@@ -78,7 +78,7 @@ export function FormatAdvisor({
             onChange={(e) => setCountInput(e.target.value)}
           />
         </Field>
-        <Field label={t("Match minutes", "دقایق هر دیدار")}>
+        <Field label={t("Match minutes", "مدت هر دیدار (دقیقه)")}>
           <input
             type="number"
             min={1}
@@ -91,7 +91,7 @@ export function FormatAdvisor({
             }
           />
         </Field>
-        <Field label={t("Available hours", "ساعت در دسترس")}>
+        <Field label={t("Available hours", "زمان در دسترس (ساعت)")}>
           <input
             type="number"
             min={1}
@@ -99,7 +99,7 @@ export function FormatAdvisor({
             onChange={(e) => setHours(Math.max(1, Number(e.target.value)))}
           />
         </Field>
-        <Field label={t("Playing resources", "زمین یا میز")}>
+        <Field label={t("Playing resources", "تعداد زمین یا میز")}>
           <input
             type="number"
             min={1}
@@ -113,7 +113,7 @@ export function FormatAdvisor({
           />
         </Field>
         <Field
-          label={t("Minimum matches per entrant", "حداقل دیدار برای هر نفر")}
+          label={t("Minimum matches per entrant", "حداقل دیدار برای هر شرکت‌کننده")}
         >
           <input
             type="number"
@@ -183,13 +183,13 @@ export function FormatAdvisor({
                   minimumFractionDigits: 1,
                   maximumFractionDigits: 1,
                 })}{" "}
-                {t("hours minimum", "ساعت حداقل")}
+                {t("hours minimum", "ساعت (حداقل)")}
               </div>
               <button
                 className="text-button"
                 onClick={() => onCreate(o.plan.format, o.plan)}
               >
-                {t("Open builder", "باز کردن سازنده")}
+                {t("Open builder", "ساخت با این قالب")}
                 <ArrowUpRight size={16} />
               </button>
             </article>
@@ -199,7 +199,7 @@ export function FormatAdvisor({
       <p className="muted">
         {t(
           "Estimates assume equal match lengths and continuously available resources. Rest periods, venue hours, score ties, and scheduling dependencies can extend the event. Double elimination includes a possible final reset.",
-          "برآورد با فرض زمان برابر دیدارها و دسترسی پیوسته به منابع است. استراحت، ساعت سالن، تساوی و وابستگی مراحل می‌تواند زمان را افزایش دهد. دو حذفی شامل بازنشانی احتمالی فینال است.",
+          "این برآورد، مدت دیدارها را برابر و محل‌های بازی را همیشه در دسترس فرض می‌کند. استراحت، ساعت کار محل، نتیجه مساوی و وابستگی دیدارها به هم می‌تواند مسابقات را طولانی‌تر کند. در دوحذفی، زمان تکرار احتمالی فینال هم محاسبه شده است.",
         )}
       </p>
     </div>

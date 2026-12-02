@@ -68,11 +68,11 @@ export function CreationDraftControls({
             {protectedMode
               ? t(
                   "Protected setup stays in memory only. Keep this page open until the tournament is saved.",
-                  "تنظیمات خصوصی فقط در حافظه می‌ماند. تا ذخیره مسابقات این صفحه را باز نگه دارید.",
+                  "در حالت رمزگذاری، پیش‌نویس فقط در حافظه موقت می‌ماند. تا ذخیره مسابقات، این صفحه را باز نگه دارید.",
                 )
               : t(
                   "This tab can restore names and settings after a reload. Do not enable this for private setup.",
-                  "این زبانه می‌تواند نام‌ها و تنظیمات را پس از بارگذاری دوباره بازیابی کند. برای تنظیمات خصوصی این گزینه را فعال نکنید.",
+                  "با این گزینه می‌توانید نام‌ها و تنظیمات را پس از بارگذاری دوباره صفحه بازیابی کنید. برای اطلاعات خصوصی آن را فعال نکنید.",
                 )}
           </p>
           {draft.enabled && draft.status === "saved" && (

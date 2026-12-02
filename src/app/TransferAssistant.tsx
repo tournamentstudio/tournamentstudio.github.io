@@ -67,7 +67,7 @@ export function TransferAssistant({
     ),
     update: t(
       "Choose the revision your recipient already has. They review the changes before applying them; conflicting changes need a saved earlier revision.",
-      "نسخه‌ای را انتخاب کنید که گیرنده دارد. او تغییرات را پیش از اعمال بررسی می‌کند؛ برای رفع تعارض، نسخه قبلی ذخیره‌شده لازم است.",
+      "نسخه‌ای را انتخاب کنید که گیرنده از قبل دارد. گیرنده تغییرات را پیش از ثبت بررسی می‌کند. برای بررسی تغییرات ناسازگار، نسخه قبلی باید در تاریخچه موجود باشد.",
     ),
     small: t(
       "Send the link to open a copy of the current results. Later changes are not sent automatically.",
@@ -79,8 +79,17 @@ export function TransferAssistant({
     ),
     large: t(
       "Use a public file to avoid link and message size limits. Organizer details remain excluded.",
-      "برای عبور از محدودیت پیوند و پیام از فایل عمومی استفاده کنید. جزئیات برگزارکننده حذف می‌ماند.",
+      "برای دور زدن محدودیت اندازه پیوند و پیام، فایل عمومی بفرستید. اطلاعات خصوصی برگزارکننده در این فایل قرار نمی‌گیرد.",
     ),
+  };
+  const purposeDescriptions = {
+    snapshot: t("Current tournament and results", "مسابقات و نتایج فعلی"),
+    recipe: t(
+      "Tournament setup without names or results",
+      "تنظیمات مسابقات بدون نام و نتیجه",
+    ),
+    update: t("Changes since an earlier revision", "تغییرها از نسخه قبلی"),
+    backup: t("A backup for myself", "پشتیبان برای خودم"),
   };
   return (
     <section className="panel transfer-guide">
@@ -96,6 +105,7 @@ export function TransferAssistant({
             "What do you want to transfer?",
             "چه چیزی را منتقل می‌کنید؟",
           )}
+          hint={purposeDescriptions[purpose]}
         >
           <select
             value={purpose}
@@ -107,24 +117,34 @@ export function TransferAssistant({
             }}
           >
             <option value="snapshot">
-              {t("Current tournament and results", "مسابقات و نتایج فعلی")}
+              {t("Tournament copy", "نسخه مسابقات")}
             </option>
             <option value="recipe">
-              {t(
-                "Tournament setup without names or results",
-                "تنظیمات مسابقات بدون نام و نتیجه",
-              )}
+              {t("Tournament template", "الگوی مسابقات")}
             </option>
             <option value="update" disabled={tournament.revision < 2}>
-              {t("Changes since an earlier revision", "تغییرها از نسخه قبلی")}
+              {t("Update packet", "بسته به‌روزرسانی")}
             </option>
             <option value="backup">
-              {t("A backup for myself", "پشتیبان برای خودم")}
+              {t("Private backup", "پشتیبان خصوصی")}
             </option>
           </select>
         </Field>
         {(purpose === "snapshot" || purpose === "update") && (
-          <Field label={t("Transfer privacy", "اطلاعات ارسالی")}>
+          <Field
+            label={t("Transfer privacy", "اطلاعات ارسالی")}
+            hint={
+              privateData
+                ? t(
+                    "For an organizer: all private details",
+                    "برای برگزارکننده: همه جزئیات خصوصی",
+                  )
+                : t(
+                    "For spectators: results and schedule",
+                    "برای تماشاگر: نتایج و برنامه",
+                  )
+            }
+          >
             <select
               value={privateData ? "private" : "public"}
               onChange={(event) => {
@@ -134,18 +154,8 @@ export function TransferAssistant({
                 setBaseRevision(undefined);
               }}
             >
-              <option value="public">
-                {t(
-                  "For spectators: results and schedule",
-                  "برای تماشاگر: نتایج و برنامه",
-                )}
-              </option>
-              <option value="private">
-                {t(
-                  "For an organizer: all private details",
-                  "برای برگزارکننده: همه جزئیات خصوصی",
-                )}
-              </option>
+              <option value="public">{t("Public", "عمومی")}</option>
+              <option value="private">{t("Private", "خصوصی")}</option>
             </select>
           </Field>
         )}
@@ -202,7 +212,7 @@ export function TransferAssistant({
         <p className="transfer-private-note">
           {t(
             "Includes private notes, rosters, coordinates and referee secrets. Share only with a trusted organizer.",
-            "شامل یادداشت خصوصی، ترکیب تیم، مختصات و اسرار داور است. فقط برای برگزارکننده مورد اعتماد بفرستید.",
+            "شامل یادداشت‌های خصوصی، فهرست بازیکنان تیم‌ها، مختصات و اطلاعات محرمانه داور است. آن را فقط برای برگزارکننده مورد اعتماد بفرستید.",
           )}
         </p>
       )}

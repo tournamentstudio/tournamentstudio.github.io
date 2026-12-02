@@ -2,6 +2,14 @@
   max-inline-size: 65ch;
 }
 
+.transfer-guide > .two-columns {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
+.transfer-guide .field small {
+  overflow-wrap: anywhere;
+}
+
 .sharing-workspace .share-advanced > summary {
   font-weight: 650;
   font-size: 15px;

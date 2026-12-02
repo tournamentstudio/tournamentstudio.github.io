@@ -475,7 +475,7 @@ export function CreateFlow({
             <span>
               {t(
                 "Saved on your device. Share only when you choose.",
-                "ذخیره در دستگاه شما. اشتراک فقط با انتخاب شما.",
+                "روی دستگاه شما ذخیره می‌شود. اشتراک‌گذاری فقط با انتخاب شما انجام می‌شود.",
               )}
             </span>
           </div>
@@ -960,7 +960,7 @@ export function CreateFlow({
                     <Notice>
                       {t(
                         "Keep this secret somewhere safe. There is no password reset. Encrypted backups need the same secret.",
-                        "رمز را در جای امن نگه دارید. بازیابی رمز وجود ندارد. نسخه پشتیبان رمزگذاری شده به همین رمز نیاز دارد.",
+                        "رمز را در جای امن نگه دارید. امکان بازنشانی رمز وجود ندارد. برای باز کردن پشتیبان رمزگذاری‌شده هم به همین رمز نیاز دارید.",
                       )}
                     </Notice>
                   </>

@@ -493,7 +493,7 @@ export function Schedule({ tournament: doc, onChange }: EditorProps) {
               <thead>
                 <tr>
                   <th>{t("Match", "دیدار")}</th>
-                  <th>{t("Start", "شروع")}</th>
+                  <th>{t("Start time", "زمان شروع")}</th>
                   <th>{t("Resource", "منبع")}</th>
                   <th>{t("Referee", "داور")}</th>
                 </tr>
@@ -525,7 +525,7 @@ export function Schedule({ tournament: doc, onChange }: EditorProps) {
                       <input
                         type="datetime-local"
                         disabled={legCount(doc, m) > 1 || hasMatchEvidence(m)}
-                        aria-label={`${t("Start", "شروع")} ${generatedMatchLabel(m, locale)}`}
+                        aria-label={`${t("Start time", "زمان شروع")} ${generatedMatchLabel(m, locale)}`}
                         value={
                           m.scheduledAt
                             ? new Date(

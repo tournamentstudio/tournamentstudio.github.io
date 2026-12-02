@@ -462,7 +462,7 @@ test("a captured storage notice updates when the language changes", async ({
     .getByRole("button", { name: "Request persistent storage", exact: true })
     .click();
   const en = "Persistent storage granted. Continue keeping file backups.";
-  const fa = "ذخیره پایدار مجاز شد. همچنان نسخه پشتیبان فایل نگه دارید.";
+  const fa = "مرورگر اجازه ذخیره‌سازی پایدار را داد. همچنان فایل پشتیبان نگه دارید.";
   await expect(page.getByText(en, { exact: true })).toBeVisible();
   for (const locale of ["it", "fa", "en"] as const) {
     await language(page, locale);

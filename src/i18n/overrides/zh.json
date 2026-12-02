@@ -180,5 +180,7 @@
   "Set scores": "各盘/局比分",
   "Sets won": "获胜盘/局数",
   "Sets, one pair per line (21,15)": "各盘/局比分，每行两个分数 (21,15)",
-  "Sets, referee, and private notes": "盘/局、裁判和私人备注"
+  "Sets, referee, and private notes": "盘/局、裁判和私人备注",
+  "Text start": "文本起始",
+  "Text end": "文本末尾"
 }

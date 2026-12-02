@@ -879,7 +879,7 @@ export function Workspace({
                   <div className="match-desk-filter-grid">
                     {doc.schedule.resources.length > 0 && (
                       <Field
-                        label={t("Court or resource", "زمین یا منبع بازی")}
+                        label={t("Court or resource", "زمین، میز یا سالن")}
                       >
                         <select
                           value={deskView.resourceId}

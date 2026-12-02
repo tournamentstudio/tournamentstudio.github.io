@@ -72,7 +72,7 @@ export function HelpDialog({ onClose }: { onClose: () => void }) {
           <p>
             {t(
               "Open Matches, choose Completed, and open the match. Edit its result and review any affected later matches before confirming. History keeps recoverable saved revisions.",
-              "در بخش دیدارها، پایان‌یافته را انتخاب و دیدار را باز کنید. نتیجه را ویرایش کنید و پیش از تأیید، دیدارهای بعدیِ تأثیرگرفته را بررسی کنید. نسخه‌های ذخیره‌شده قابل بازیابی در تاریخچه می‌مانند.",
+              "در بخش «دیدارها»، «پایان‌یافته» را انتخاب و دیدار را باز کنید. نتیجه را ویرایش کنید و پیش از تأیید، دیدارهای بعدی را که تغییر می‌کنند بررسی کنید. نسخه‌های ذخیره‌شده را می‌توانید از «تاریخچه» بازیابی کنید.",
             )}
           </p>
         </details>
@@ -83,7 +83,7 @@ export function HelpDialog({ onClose }: { onClose: () => void }) {
           <p>
             {t(
               "Open Storage health and choose Download backup beside your tournament. To restore it, open Import & restore, choose the file and review the preview. Encrypted files need their password. Backups contain saved changes only.",
-              "وضعیت ذخیره‌سازی را باز کنید و کنار مسابقات، دریافت پشتیبان را بزنید. برای بازیابی، وارد کردن و بازیابی را باز کنید، فایل را انتخاب و پیش‌نمایش را بررسی کنید. فایل رمزگذاری‌شده به رمز نیاز دارد. پشتیبان فقط تغییرهای ذخیره‌شده را شامل می‌شود.",
+              "در «وضعیت ذخیره‌سازی»، کنار نام مسابقات «دریافت پشتیبان» را بزنید. برای بازیابی، در «وارد کردن و بازیابی» فایل را انتخاب و پیش‌نمایش را بررسی کنید. برای فایل رمزگذاری‌شده به رمز نیاز دارید. پشتیبان فقط شامل تغییراتی است که ذخیره کرده‌اید.",
             )}
           </p>
         </details>
@@ -94,7 +94,7 @@ export function HelpDialog({ onClose }: { onClose: () => void }) {
           <p>
             {t(
               "With a tournament open, Ctrl / Cmd + S downloads a backup. History keeps the latest 50 saved revisions. Protected tournaments need their password to reopen; there is no password reset.",
-              "وقتی مسابقات باز است، میانبر Ctrl / Cmd + S فایل پشتیبان می‌گیرد. تاریخچه، ۵۰ نسخه ذخیره‌شده اخیر را نگه می‌دارد. برای باز کردن مسابقات قفل‌شده به رمز آن نیاز دارید؛ امکان بازنشانی رمز وجود ندارد.",
+              "وقتی مسابقات باز است، میانبر Ctrl / Cmd + S فایل پشتیبان می‌گیرد. تاریخچه، ۵۰ نسخه ذخیره‌شده اخیر را نگه می‌دارد. برای باز کردن مسابقات رمزدار به رمز آن نیاز دارید؛ امکان بازنشانی رمز وجود ندارد.",
             )}
           </p>
           <p>

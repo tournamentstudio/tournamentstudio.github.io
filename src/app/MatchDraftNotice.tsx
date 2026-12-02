@@ -13,7 +13,7 @@ const outcomeLabels: Record<Outcome, [string, string]> = {
   walkover: ["Walkover", "برد بدون بازی"],
   "no-show": ["No-show", "عدم حضور"],
   disqualified: ["Disqualified", "محرومیت"],
-  abandoned: ["Abandoned, awaiting ruling", "رهاشده، در انتظار رأی"],
+  abandoned: ["Abandoned, awaiting ruling", "ناتمام، در انتظار رأی"],
 };
 
 export function MatchDraftNotice({
@@ -34,7 +34,7 @@ export function MatchDraftNotice({
         <p>
           {t(
             "The match changed after this draft was entered. Review the previous draft, then discard it before entering a new result.",
-            "پس از ورود این پیش‌نویس، دیدار تغییر کرده است. پیش‌نویس قبلی را بررسی کنید، سپس پیش از ثبت نتیجه جدید آن را کنار بگذارید.",
+            "این دیدار پس از نوشتن پیش‌نویس تغییر کرده است. پیش‌نویس قبلی را بررسی و حذف کنید، سپس نتیجه جدید را وارد کنید.",
           )}
         </p>
         <details className="details-box">
@@ -75,7 +75,7 @@ export function MatchDraftNotice({
           )}
           {value.kind === "standard" && value.recordFairPlay && (
             <div className="match-draft-fair-play">
-              <h4>{t("Fair-play penalties", "جریمه بازی جوانمردانه")}</h4>
+              <h4>{t("Fair-play penalties", "جریمه‌های انضباطی")}</h4>
               <dl className="match-draft-values">
                 {conflict.names.map((name, side) => (
                   <div key={side}>
@@ -125,7 +125,7 @@ export function MatchDraftNotice({
     <Notice>
       {t(
         "Draft restored. These scores are not official until you save the result.",
-        "پیش‌نویس بازیابی شد. این امتیازها تا ذخیره نتیجه رسمی نیستند.",
+        "پیش‌نویس بازیابی شد. برای ثبت رسمی امتیازها، نتیجه را ذخیره کنید.",
       )}
     </Notice>
   ) : null;
@@ -149,14 +149,14 @@ export function MatchDraftExit({
         <p>
           {t(
             "This result has unsaved edits.",
-            "این نتیجه ویرایش‌های ذخیره‌نشده دارد.",
+            "تغییرات این نتیجه هنوز ذخیره نشده‌اند.",
           )}
         </p>
         {onKeep && (
           <p>
             {t(
               "A kept draft stays only in this open tournament. Leaving or locking the tournament clears it.",
-              "پیش‌نویس نگه‌داشته‌شده فقط در همین مسابقات باز باقی می‌ماند. خروج یا قفل کردن مسابقات آن را پاک می‌کند.",
+              "پیش‌نویس فقط تا وقتی این مسابقات باز است نگه داشته می‌شود. با خروج از مسابقات یا قفل کردن آن، پیش‌نویس پاک می‌شود.",
             )}
           </p>
         )}

@@ -149,7 +149,7 @@ export function Rules({ tournament: doc, onChange }: EditorProps) {
           <Notice>
             {t(
               "Results already exist. Changing the ranking order or standings points recalculates ranks. Recorded scores, wins and draws are retained. New match rules apply to future result entries.",
-              "نتایج ثبت شده‌اند. تغییر ترتیب رتبه‌بندی یا امتیاز جدول، رتبه‌ها را دوباره محاسبه می‌کند. امتیازها، بردها و تساوی‌های ثبت شده حفظ می‌شوند. قوانین جدید دیدار برای ثبت نتایج بعدی اعمال می‌شوند.",
+              "نتایج ثبت شده‌اند. با تغییر ترتیب معیارها یا امتیاز جدول، رتبه‌ها دوباره محاسبه می‌شوند. امتیازها، بردها و تساوی‌های ثبت‌شده تغییر نمی‌کنند. قوانین جدید دیدار فقط هنگام ثبت نتایج بعدی به کار می‌روند.",
             )}
           </Notice>
         )
@@ -286,13 +286,13 @@ export function Rules({ tournament: doc, onChange }: EditorProps) {
           <p className="muted">
             {t(
               "In round-robin and group standings, the first criterion determines the ranking. Each next criterion separates only those still tied. Equal values across all criteria keep a shared rank.",
-              "در جدول‌های دوره‌ای و گروهی، معیار نخست رتبه را تعیین می‌کند. هر معیار بعدی فقط شرکت‌کنندگان همچنان مساوی را جدا می‌کند. برابری در همه معیارها، رتبه مشترک را حفظ می‌کند.",
+              "در جدول‌های دوره‌ای و گروهی، رتبه‌بندی از معیار اول شروع می‌شود. اگر چند شرکت‌کننده برابر باشند، معیار بعدی آن‌ها را مقایسه می‌کند. اگر همه معیارها برابر باشند، رتبه مشترک می‌گیرند.",
             )}
           </p>
           <p className="muted">
             {t(
               "Point difference totals points scored minus points conceded across completed games. Points scored is the total scored in those games. Standings points are separate awards for wins, draws and losses; they affect the order only when a selected criterion uses them. Add seed only if agreed in advance.",
-              "تفاضل امتیاز، مجموع امتیاز کسب‌شده منهای امتیاز واگذارشده در بازی‌های پایان‌یافته است. امتیاز کسب‌شده، مجموع امتیازهای همان بازی‌هاست. امتیاز جدول، امتیاز جداگانه برد، تساوی و باخت است و فقط با معیار مرتبط بر ترتیب اثر دارد. سید را فقط با توافق قبلی اضافه کنید.",
+              "تفاضل امتیاز برابر است با مجموع امتیازهای کسب‌شده منهای امتیازهای واگذارشده در دیدارهای پایان‌یافته. امتیاز کسب‌شده، مجموع امتیازهای همان دیدارهاست. امتیاز جدول جداگانه برای برد، تساوی و باخت داده می‌شود و فقط در صورت انتخاب معیار مربوط بر رتبه‌بندی اثر دارد. معیار سید را فقط با توافق قبلی اضافه کنید.",
             )}
           </p>
           <ol>
@@ -306,7 +306,7 @@ export function Rules({ tournament: doc, onChange }: EditorProps) {
                       <button
                         className="icon-button"
                         disabled={index === 0}
-                        aria-label={`${t("Move earlier", "جابجایی به قبل")}: ${label}`}
+                        aria-label={`${t("Move earlier", "یک جایگاه بالاتر")}: ${label}`}
                         onClick={() => moveBreaker(index, -1)}
                       >
                         <ArrowUp size={15} />
@@ -314,7 +314,7 @@ export function Rules({ tournament: doc, onChange }: EditorProps) {
                       <button
                         className="icon-button"
                         disabled={index === rules.tieBreakers.length - 1}
-                        aria-label={`${t("Move later", "جابجایی به بعد")}: ${label}`}
+                        aria-label={`${t("Move later", "یک جایگاه پایین‌تر")}: ${label}`}
                         onClick={() => moveBreaker(index, 1)}
                       >
                         <ArrowDown size={15} />

@@ -510,21 +510,21 @@ function StandardMatchControl({
                 checked={recordFairPlay}
                 onChange={(event) => setRecordFairPlay(event.target.checked)}
               />
-              {t("Record fair-play penalties", "ثبت جریمه بازی جوانمردانه")}
+              {t("Record fair-play penalties", "ثبت جریمه‌های انضباطی")}
             </label>
             {recordFairPlay && (
               <>
                 <p>
                   {t(
                     "Enter the agreed penalty points for each entrant. Zero confirms no penalty. Values are public and lower totals rank first when this tiebreaker is enabled.",
-                    "امتیاز جریمه توافق شده هر شرکت‌کننده را وارد کنید. صفر، نبود جریمه را تأیید می‌کند. مقدارها عمومی هستند و با فعال بودن این معیار، مجموع کمتر رتبه بهتری دارد.",
+                    "امتیاز جریمه‌های انضباطی هر شرکت‌کننده را طبق قوانین توافق‌شده وارد کنید. صفر، نداشتن جریمه را تأیید می‌کند. این مقدارها عمومی‌اند؛ اگر این معیار فعال باشد، مجموع کمتر رتبه بهتری دارد.",
                   )}
                 </p>
                 <div className="two-columns">
                   {entrants.map((participant, index) => (
                     <Field
                       key={index}
-                      label={`${t("Fair-play penalties", "جریمه بازی جوانمردانه")}: ${participant?.name ?? index + 1}`}
+                      label={`${t("Fair-play penalties", "جریمه‌های انضباطی")}: ${participant?.name ?? index + 1}`}
                     >
                       <input
                         type="number"

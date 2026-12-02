@@ -27,7 +27,7 @@ export const creationFormatHelp: Record<FormatId, [string, string]> = {
   ],
   groups: [
     "Participants are split into balanced groups. Everyone plays each opponent in their group once.",
-    "شرکت‌کنندگان بین گروه‌ها تقسیم می‌شوند. هر شرکت‌کننده یک بار با همه حریفان گروه خود بازی می‌کند.",
+    "شرکت‌کنندگان در گروه‌هایی با اندازه نزدیک به هم قرار می‌گیرند. هر شرکت‌کننده یک بار با همه حریفان گروه خود بازی می‌کند.",
   ],
   swiss: [
     "Pair participants with similar points each round, avoiding repeat opponents when possible.",
@@ -35,7 +35,7 @@ export const creationFormatHelp: Record<FormatId, [string, string]> = {
   ],
   gsl: [
     "Four participants per group play opening, winners, elimination and deciding matches.",
-    "هر گروه چهار شرکت‌کننده دارد و دیدارهای آغازین، برندگان، حذف و تعیین صعود برگزار می‌کند.",
+    "هر گروه چهار شرکت‌کننده دارد. پس از دیدارهای آغازین، دیدار برندگان، دیدار حذفی و دیدار تعیین صعود برگزار می‌شوند.",
   ],
   "free-for-all": [
     "Several participants compete in each heat. Record their scores and finishing positions.",
@@ -47,11 +47,11 @@ export const creationFormatHelp: Record<FormatId, [string, string]> = {
   ],
   ladder: [
     "Neighbors in the ranking play each other. A lower-ranked winner takes the higher position.",
-    "شرکت‌کنندگان با رتبه‌های مجاور بازی می‌کنند. برنده با رتبه پایین‌تر، جای حریف بالاتر را می‌گیرد.",
+    "شرکت‌کنندگان با رتبه‌های پیاپی روبه‌روی هم بازی می‌کنند. اگر شرکت‌کننده‌ای با رتبه پایین‌تر برنده شود، جای حریف بالاتر را می‌گیرد.",
   ],
   "time-trial": [
     "Record timed attempts across the rounds you choose.",
-    "زمان تلاش‌ها را در تعداد دوری که انتخاب می‌کنید ثبت کنید.",
+    "تعداد دورها را انتخاب کنید و زمان ثبت‌شده هر شرکت‌کننده را در هر دور وارد کنید.",
   ],
   "grand-prix": [
     "Participants compete across several rounds, with their results counted in the standings.",

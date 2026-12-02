@@ -156,7 +156,7 @@ export function SponsorEditor({
                 onChange({ ...settings, sponsorCards: next });
               }}
             >
-              {t("Move earlier", "جابجایی به قبل")}
+              {t("Move earlier", "یک جایگاه بالاتر")}
             </button>
             <button
               type="button"

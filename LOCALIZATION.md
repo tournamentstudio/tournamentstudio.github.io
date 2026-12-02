@@ -90,10 +90,21 @@ The main files are:
   the initial translated catalog.
 - `scripts/i18n-catalog.mjs`: extraction and structural checks.
 
-The message manifest contains 3,517 keys at this update. Every added catalog must
+The message manifest contains 3,607 keys at this update. Every added catalog must
 include every key, with no empty values or obsolete keys. Numbered placeholders
 such as `{0}` must survive translation so names, counts and other inserted values
 remain intact. Their order can change to suit the language.
+
+The December 2 wording pass reviews Persian organizer instructions and Italian
+and Spanish competition terminology. It corrects literal translations of courts,
+brackets, draw pots, scores and multi-leg ties. This is a targeted agent review,
+not a complete native-speaking human proofread.
+
+Keep message keys specific when context changes the meaning. Text alignment uses
+**Text start** and **Text end**, while schedule columns use **Start time**. Sharing
+menus use short option names with the full scope in a wrapping description linked
+to the control. A native select cannot wrap a long selected option, so checking
+document overflow alone does not prove that its text fits.
 
 When editing an interface message, keep its English and Persian source pair,
 then refresh the manifest:
@@ -121,6 +132,7 @@ npm run lint
 npm test
 npm run build
 npx playwright test tests/e2e/languages.spec.ts
+npx playwright test tests/e2e/translation-review.spec.ts
 ```
 
 The checks verify source coverage, placeholder sets and protected technical

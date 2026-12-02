@@ -382,7 +382,7 @@ export function OfflineExchange({ tournament: doc, onChange }: EditorProps) {
         throw new Error(
           t(
             "Enter fair-play penalties for every entrant, including zero when none were issued.",
-            "جریمه بازی جوانمردانه همه شرکت‌کنندگان را وارد کنید؛ اگر جریمه‌ای نیست صفر بگذارید.",
+            "امتیاز جریمه انضباطی هر شرکت‌کننده را وارد کنید؛ اگر جریمه‌ای ندارد، صفر بگذارید.",
           ),
         );
       result.fairPlay = fairPlay.map(Number);
@@ -696,7 +696,7 @@ export function OfflineExchange({ tournament: doc, onChange }: EditorProps) {
               )}
               {packet.result.fairPlay && (
                 <p>
-                  {t("Fair-play penalties", "جریمه بازی جوانمردانه")}:{" "}
+                  {t("Fair-play penalties", "جریمه‌های انضباطی")}:{" "}
                   {packet.result.fairPlay
                     .map((value) => value.toLocaleString(locale))
                     .join(" / ")}
@@ -946,14 +946,14 @@ export function OfflineExchange({ tournament: doc, onChange }: EditorProps) {
                   checked={recordFairPlay}
                   onChange={(event) => setRecordFairPlay(event.target.checked)}
                 />
-                {t("Record fair-play penalties", "ثبت جریمه بازی جوانمردانه")}
+                {t("Record fair-play penalties", "ثبت جریمه‌های انضباطی")}
               </label>
               {recordFairPlay && (
                 <div className="two-columns">
                   {matchNames(doc, match, locale).map((name, index) => (
                     <Field
                       key={index}
-                      label={`${t("Fair-play penalties", "جریمه بازی جوانمردانه")}: ${name}`}
+                      label={`${t("Fair-play penalties", "جریمه‌های انضباطی")}: ${name}`}
                     >
                       <input
                         type="number"

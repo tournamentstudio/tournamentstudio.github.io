@@ -34,11 +34,11 @@ export function StorageHealth({
         granted
           ? t(
               "Persistent storage granted. Continue keeping file backups.",
-              "ذخیره پایدار مجاز شد. همچنان نسخه پشتیبان فایل نگه دارید.",
+              "مرورگر اجازه ذخیره‌سازی پایدار را داد. همچنان فایل پشتیبان نگه دارید.",
             )
           : t(
               "The browser did not grant persistence. Export backups regularly.",
-              "مرورگر ذخیره پایدار را نپذیرفت. مرتب پشتیبان بگیرید.",
+              "مرورگر اجازه ذخیره‌سازی پایدار را نداد. مرتب فایل پشتیبان بگیرید.",
             ),
       );
       setHealth(await repository.storageHealth());
@@ -58,7 +58,7 @@ export function StorageHealth({
           <p>
             {t(
               "See what is saved and keep a way back.",
-              "ذخیره‌ها را ببینید و راه بازیابی را حفظ کنید.",
+              "داده‌های ذخیره‌شده و وضعیت پشتیبان‌ها را بررسی کنید.",
             )}
           </p>
         </div>
@@ -69,12 +69,12 @@ export function StorageHealth({
         <article className="stat-card">
           <HardDrive size={21} />
           <strong>{health ? bytes(health.usage) : "..."}</strong>
-          <span>{t("Origin storage in use", "فضای مصرف شده مبدأ")}</span>
+          <span>{t("Origin storage in use", "فضای اشغال‌شده این سایت")}</span>
         </article>
         <article className="stat-card">
           <Download size={21} />
           <strong>{health ? bytes(health.quota) : "..."}</strong>
-          <span>{t("Browser quota estimate", "برآورد سهمیه مرورگر")}</span>
+          <span>{t("Browser quota estimate", "برآورد سقف فضای مرورگر")}</span>
         </article>
         <article className="stat-card">
           <ShieldCheck size={21} />
@@ -90,13 +90,13 @@ export function StorageHealth({
         <h2>
           {t(
             "Local does not mean indestructible.",
-            "محلی به معنی همیشگی نیست.",
+            "ذخیره محلی هم ممکن است از دست برود.",
           )}
         </h2>
         <p>
           {t(
             "Clearing browser data, changing your browser profile, private browsing, or losing this device can remove access to tournaments. Export .tourney backups from each tournament’s Share Center.",
-            "پاک کردن داده مرورگر، تغییر پروفایل، مرور خصوصی یا از دست دادن دستگاه می‌تواند دسترسی به مسابقات را حذف کند. از مرکز اشتراک هر مسابقات فایل پشتیبان .tourney بگیرید.",
+            "پاک کردن داده‌های مرورگر، تغییر نمایه مرورگر، مرور خصوصی یا از دست دادن دستگاه می‌تواند باعث از دست رفتن دسترسی به مسابقات شود. از مرکز اشتراک هر دوره مسابقات، یک فایل پشتیبان .tourney بگیرید.",
           )}
         </p>
         <button className="button primary" onClick={persist}>
@@ -278,7 +278,7 @@ export function Settings({
           <p className="muted">
             {t(
               "There is no password recovery. Anyone using an already-unlocked session can access its content.",
-              "بازیابی رمز وجود ندارد. هرکس به نشست باز دسترسی داشته باشد می‌تواند داده را ببیند.",
+              "امکان بازنشانی رمز وجود ندارد. هرکس به مرورگرِ باز و قفل‌نشده دسترسی داشته باشد، می‌تواند اطلاعات را ببیند.",
             )}
           </p>
           <VaultInactivitySettings />

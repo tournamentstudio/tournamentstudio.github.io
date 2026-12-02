@@ -81,14 +81,14 @@ export function StageSettings({
         <div className="button-row">
           <button
             className="icon-button"
-            title={t("Move earlier", "جابجایی به قبل")}
+            title={t("Move earlier", "یک جایگاه بالاتر")}
             onClick={() => onReorder(-1)}
           >
             <ArrowUp size={16} />
           </button>
           <button
             className="icon-button"
-            title={t("Move later", "جابجایی به بعد")}
+            title={t("Move later", "یک جایگاه پایین‌تر")}
             onClick={() => onReorder(1)}
           >
             <ArrowDown size={16} />

@@ -1,6 +1,51 @@
 # TournaStudio release handoff
 
-## Current organizer workflow release
+## Current translation refinement
+
+The December 2, 2026 follow-up corrects 407 existing Italian messages and 404
+Spanish messages. The Persian pass clarifies participant counts, final resets,
+ranking criteria, penalties, backups and recovery instructions. Sports terms now
+distinguish competition brackets, courts, draw pots, recorded scores and multi-leg
+ties from unrelated meanings.
+
+Sharing uses compact option names with wrapping, accessible descriptions. Narrow
+panels stack their controls. Text alignment and schedule labels have explicit
+context, and the generic sport label no longer shares an action-button message.
+Stage counts use a label followed by the number, avoiding incorrect singular
+phrasing. No competition algorithms, stored schemas or dependencies changed.
+
+The local `npm run check` passed TypeScript, ESLint, 1,630 unit/integration tests,
+12 catalog-tool tests and the production build. Four packaging tests passed.
+The identity-label follow-up also passed its six focused unit tests. Every added
+catalog covers 3,607 messages. The existing large-bundle warning remains.
+
+The new browser regression checks selected-option text width, accessible scope
+descriptions, context-specific labels and unchanged saved results after language
+switches. Its missing-description assertion failed on the previous release as
+expected. Visual captures cover creation, match filters, set entry, backups,
+rules, standings, scheduling, sharing, structure, themes and help in Persian,
+Italian and Spanish. Independent reviewers inspected the rendered pages and
+corrected further context errors. Browser-native controls can follow the device
+language; these checks do not claim complete native-speaking human proofreading.
+
+The first browser run passed 199 of 201 cases. Two Italian checks read the final
+catalog while the preview still served the earlier build; both passed after the
+rebuild. The final translation, structure and display run passed 41 of 42 cases.
+The remaining Firefox case failed while closing its browser context, then passed
+in a fresh single-worker run without a code change. Across these runs, 216 distinct
+cases passed in Chromium, Firefox and WebKit. Final visual checks captured 99
+views at 320, 768 and 1440 pixels and passed 33 automated accessibility scans.
+Sharing controls were also tested at 390 pixels. A suspected blank disabled
+backup button proved to be a full-page capture artifact; fresh viewport checks
+at 320 and 1440 pixels showed its label, icon and focus correctly.
+
+The publication contains 112 static files and 101 precache entries. Local
+manifest verification passed for every file.
+
+GitHub Actions remains disabled. Publication uses locally prepared `main/docs`
+files. See [LOCALIZATION.md](LOCALIZATION.md) for message-editing instructions.
+
+## Previous organizer workflow release
 
 The December 2, 2026 release adds optional creation recovery, protected in-memory
 match drafts, confirmed Save and next, labeled set-score rows, grouped workspace

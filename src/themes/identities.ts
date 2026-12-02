@@ -42,8 +42,8 @@ export const gameCollections: Record<
   { name: string; fa: string; motif: ThemeMotifId }
 > = {
   generic: {
-    name: "Open competition",
-    fa: "رقابت آزاد",
+    name: "Generic competition",
+    fa: "رقابت عمومی",
     motif: "constellation",
   },
   football: {

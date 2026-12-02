@@ -45,7 +45,7 @@ export function Welcome({
           <p className="welcome-intro">
             {t(
               "Make the draw, keep the scores, and put your tournament on the big screen.",
-              "قرعه‌کشی را بچینید، نتیجه‌ها را ثبت کنید و مسابقات را روی پرده نمایش دهید.",
+              "قرعه‌کشی کنید، نتیجه‌ها را ثبت کنید و مسابقات را روی پرده نمایش دهید.",
             )}
           </p>
           <div className="welcome-actions">
@@ -127,7 +127,7 @@ export function Welcome({
           <p>
             {t(
               "Your tournaments stay in this browser. Download a backup to keep them, or send a file or link so someone else can open a copy.",
-              "مسابقات شما در همین مرورگر می‌مانند. برای نگهداری آن‌ها پشتیبان بگیرید، یا فایل و پیوند بفرستید تا دیگران یک کپی باز کنند.",
+              "مسابقات شما در همین مرورگر ذخیره می‌شوند. برای نگهداری آن‌ها پشتیبان بگیرید یا فایل و پیوند بفرستید تا دیگران نسخه‌ای مستقل باز کنند.",
             )}
           </p>
           <details>
@@ -140,7 +140,7 @@ export function Welcome({
             <p>
               {t(
                 "Recipients get an independent copy. Later results are not sent automatically. You can send an update package when you are ready.",
-                "گیرنده یک کپی مستقل دارد. نتیجه‌های بعدی خودکار ارسال نمی‌شوند؛ هر زمان آماده بودید، یک بسته به‌روزرسانی بفرستید.",
+                "گیرنده نسخه‌ای مستقل دریافت می‌کند. نتیجه‌های بعدی خودکار ارسال نمی‌شوند؛ هر زمان آماده بودید، یک بسته به‌روزرسانی بفرستید.",
               )}
             </p>
           </details>

@@ -49,9 +49,9 @@ export function ThemeDesignControls({
               })
             }
           >
-            <option value="start">{t("Start", "آغاز")}</option>
+            <option value="start">{t("Text start", "ابتدای متن")}</option>
             <option value="center">{t("Center", "وسط")}</option>
-            <option value="end">{t("End", "پایان")}</option>
+            <option value="end">{t("Text end", "انتهای متن")}</option>
           </select>
         </Field>
         <Field label={t("Card surface", "سطح کارت")}>

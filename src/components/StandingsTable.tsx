@@ -100,7 +100,7 @@ export function StandingsTable({
       key: "fairPlay" as const,
       policy: "fair-play",
       en: "Fair-play penalties",
-      fa: "جریمه جوانمردانه",
+      fa: "جریمه‌های انضباطی",
     },
   ].filter((column) =>
     tournament.rules.tieBreakers.some((policy) => policy === column.policy),

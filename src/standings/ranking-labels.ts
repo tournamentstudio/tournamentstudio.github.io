@@ -9,7 +9,7 @@ const labels: Record<TieBreaker, [string, string]> = {
   "head-to-head": ["Head to head", "رو در رو"],
   "set-ratio": ["Set ratio", "نسبت ست"],
   "point-ratio": ["Point ratio", "نسبت امتیاز"],
-  "fair-play": ["Fewest fair-play penalties", "کمترین جریمه بازی جوانمردانه"],
+  "fair-play": ["Fewest fair-play penalties", "کمترین جریمه انضباطی"],
   buchholz: ["Buchholz", "بوخهولتز"],
   "median-buchholz": ["Median Buchholz", "بوخهولتز میانه"],
   "sonneborn-berger": ["Sonneborn-Berger", "سونبورن برگر"],

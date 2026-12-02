@@ -45,7 +45,7 @@ describe("changed-match draft review", () => {
       );
       expect(html).toContain(locale === "en" ? "Forfeit" : "انصراف");
       expect(html).toContain(
-        locale === "en" ? "Fair-play penalties" : "جریمه بازی جوانمردانه",
+        locale === "en" ? "Fair-play penalties" : "جریمه‌های انضباطی",
       );
       expect(html).toContain(
         `<dt><bdi>North &lt;club&gt;</bdi></dt><dd>${new Intl.NumberFormat(locale).format(3)}</dd>`,

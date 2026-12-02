@@ -69,7 +69,7 @@ export function MatchLifecycle({
               [
                 "abandoned",
                 "Abandoned, awaiting ruling",
-                "رهاشده، در انتظار رأی",
+                "ناتمام، در انتظار رأی",
               ],
               ["canceled", "Canceled without a result", "لغوشده بدون نتیجه"],
             ] as const

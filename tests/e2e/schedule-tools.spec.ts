@@ -75,7 +75,7 @@ test("locks saved booking controls and inherited duration after recorded play", 
   for (const match of doc.matches.slice(0, 2)) {
     const label = generatedMatchLabel(match, "en");
     await expect(
-      page.getByLabel(`Start ${label}`, { exact: true }),
+      page.getByLabel(`Start time ${label}`, { exact: true }),
     ).toBeDisabled();
     await expect(
       page.getByRole("combobox", { name: `Resource ${label}`, exact: true }),
@@ -83,7 +83,7 @@ test("locks saved booking controls and inherited duration after recorded play", 
   }
   const final = generatedMatchLabel(doc.matches[2], "en");
   await expect(
-    page.getByLabel(`Start ${final}`, { exact: true }),
+    page.getByLabel(`Start time ${final}`, { exact: true }),
   ).toBeEnabled();
   await page.getByLabel("Rest minutes", { exact: true }).fill("12");
   await page

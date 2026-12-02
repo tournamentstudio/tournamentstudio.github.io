@@ -214,7 +214,7 @@ export function StageCanvas({
           </button>
         </div>
         <span>
-          {number(ordered.length)} {t("stages", "مرحله")}
+          {t("Stages", "مراحل")}: {number(ordered.length)}
         </span>
       </div>
       <div

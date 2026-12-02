@@ -127,5 +127,7 @@
   "Set": "Set",
   "Set scores": "Scores des sets",
   "Sets, one pair per line (21,15)": "Sets, deux scores par ligne (21,15)",
-  "Sets, referee, and private notes": "Sets, arbitre et notes privées"
+  "Sets, referee, and private notes": "Sets, arbitre et notes privées",
+  "Text start": "Début du texte",
+  "Text end": "Fin du texte"
 }

@@ -92,13 +92,13 @@ export function BackupDialog({
           <p>
             {t(
               "This backup includes private tournament details. Protected tournaments always export an encrypted backup.",
-              "این پشتیبان شامل اطلاعات خصوصی مسابقات است. پشتیبان مسابقات قفل‌شده همیشه رمزگذاری می‌شود.",
+              "این پشتیبان شامل اطلاعات خصوصی مسابقات است. پشتیبان مسابقات رمزدار همیشه رمزگذاری می‌شود.",
             )}
           </p>
           <p>
             {t(
               "Backups contain saved changes only.",
-              "پشتیبان فقط تغییرهای ذخیره‌شده را شامل می‌شود.",
+              "پشتیبان فقط شامل تغییراتی است که ذخیره کرده‌اید.",
             )}
           </p>
           {!entry.protected && (
@@ -142,7 +142,7 @@ export function BackupDialog({
               disabled={busy}
               onChange={(event) => setIncludeHistory(event.target.checked)}
             />
-            {t("Include revision history", "شامل تاریخچه نسخه‌ها")}
+            {t("Include revision history", "افزودن تاریخچه نسخه‌ها")}
           </label>
           <div className="modal-actions">
             <button
