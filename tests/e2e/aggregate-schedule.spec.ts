@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { createParticipant, createTournament } from "../../src/domain/types";
@@ -36,11 +37,7 @@ test("reviews each leg booking, persists changes and fits Persian mobile", async
     .getByRole("button", { name: "Save local copy", exact: true })
     .click();
   await expect(page.locator(".save-status")).toHaveText("Saved locally");
-  const schedule = async () =>
-    page
-      .getByRole("navigation", { name: "Tournament sections" })
-      .getByRole("button", { name: "Schedule", exact: true })
-      .click();
+  const schedule = async () => selectWorkspaceSection(page, "Schedule");
   await schedule();
   await page.getByText("Aggregate leg bookings", { exact: true }).click();
   await page

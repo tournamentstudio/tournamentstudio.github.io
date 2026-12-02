@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { expect, test, type Page } from "@playwright/test";
 
 async function saved(page: Page) {
@@ -6,10 +7,7 @@ async function saved(page: Page) {
 }
 
 async function section(page: Page, name: string) {
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name, exact: true })
-    .click();
+  await selectWorkspaceSection(page, name);
 }
 
 async function createGol(page: Page) {
@@ -143,10 +141,7 @@ test("shows Persian theme search on a narrow screen without overflow", async ({
   await page.setViewportSize({ width: 390, height: 844 });
   await createGol(page);
   await page.getByTestId("language-select").selectOption("fa");
-  await page
-    .getByRole("navigation", { name: "بخش‌های مسابقات" })
-    .getByRole("button", { name: "استودیو تم", exact: true })
-    .click();
+  await selectWorkspaceSection(page, "استودیو تم");
   await expect(page.locator(".theme-studio")).toHaveAttribute("dir", "rtl");
   await page.getByLabel("جستجوی قالب‌ها", { exact: true }).fill("زعفران");
   await expect(page.locator(".theme-choice")).toHaveCount(1);

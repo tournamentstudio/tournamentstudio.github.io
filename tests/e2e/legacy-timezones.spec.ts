@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { readFile } from "node:fs/promises";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
@@ -46,10 +47,7 @@ async function openImport(page: Page, value: Tournament | string) {
 }
 
 async function section(page: Page, name: string) {
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name, exact: true })
-    .click();
+  await selectWorkspaceSection(page, name);
   if (name === "Share Center") {
     const options = page.locator("details.share-advanced");
     await expect(options).toBeVisible();

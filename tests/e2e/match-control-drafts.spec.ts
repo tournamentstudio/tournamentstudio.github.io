@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { expect, test, type Page } from "@playwright/test";
 import {
   createParticipant,
@@ -92,10 +93,7 @@ async function openMatch(page: Page, doc: Tournament) {
     .getByRole("button", { name: "Save local copy", exact: true })
     .click();
   await expect(page.locator(".save-status")).toHaveText("Saved locally");
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name: "Matches", exact: true })
-    .click();
+  await selectWorkspaceSection(page, "Matches");
   await page.getByRole("button", { name: "All matches", exact: true }).click();
   await page.locator(`.match-tile.${doc.matches[0].status}`).first().click();
   return page.getByRole("dialog", {
@@ -131,6 +129,7 @@ test("reset restores all saved fields and preserves live Gol scores", async ({
   await dialog
     .getByText("Sets, referee, and private notes", { exact: true })
     .click();
+  await dialog.getByText("Paste set scores", { exact: true }).click();
   await dialog
     .getByLabel("Set scores (one set per line)", { exact: true })
     .fill("bad set");
@@ -144,7 +143,7 @@ test("reset restores all saved fields and preserves live Gol scores", async ({
   await dialog
     .getByRole("button", { name: /^Save (result|changes)$/, exact: true })
     .click();
-  await expect(dialog.getByRole("alert")).toContainText("Enter each set");
+  await expect(dialog.getByRole("alert")).toContainText("Enter a valid score");
   await dialog
     .getByRole("button", { name: "Discard edits", exact: true })
     .click();

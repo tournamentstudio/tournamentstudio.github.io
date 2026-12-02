@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { readFile } from "node:fs/promises";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
@@ -50,12 +51,7 @@ async function openBracket(page: Page, locale: Locale) {
 }
 
 async function section(page: Page, locale: Locale, en: string, fa: string) {
-  await page
-    .getByRole("navigation", {
-      name: text(locale, "Tournament sections", "بخش‌های مسابقات"),
-    })
-    .getByRole("button", { name: text(locale, en, fa), exact: true })
-    .click();
+  await selectWorkspaceSection(page, text(locale, en, fa));
 }
 
 async function switchLanguage(page: Page, from: Locale) {

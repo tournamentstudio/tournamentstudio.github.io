@@ -8,6 +8,11 @@ import {
 } from "../sharing/transfer-plan";
 import { ErrorText, Field, Notice } from "../components/ui";
 import { useI18n } from "../i18n";
+import { formatBytes } from "../i18n/quantities";
+import {
+  RecipientCopyPicker,
+  type RecipientReference,
+} from "./RecipientCopyPicker";
 
 export type { TransferRequest } from "../sharing/transfer-plan";
 
@@ -16,19 +21,26 @@ export function TransferAssistant({
   busy,
   onSettingsChange,
   onTransfer,
+  unlockedSecret,
 }: {
   tournament: Tournament;
   busy: boolean;
   onSettingsChange: () => void;
   onTransfer: (request: TransferRequest) => Promise<void>;
+  unlockedSecret?: string;
 }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const [purpose, setPurpose] = useState<TransferPurpose>("snapshot");
   const [privateData, setPrivateData] = useState(false);
   const [secret, setSecret] = useState("");
-  const [baseRevision, setBaseRevision] = useState(
-    Math.max(1, tournament.revision - 1),
-  );
+  const [baseRevision, setBaseRevision] = useState<number>();
+  const [revisionChoice, setRevisionChoice] = useState(0);
+  const [reference, setReference] = useState<{
+    document: Tournament;
+    value: RecipientReference;
+  }>();
+  const selectedReference =
+    reference?.document.id === tournament.id ? reference.value : undefined;
   const estimate = useMemo(() => {
     try {
       return {
@@ -90,6 +102,8 @@ export function TransferAssistant({
             onChange={(event) => {
               onSettingsChange();
               setPurpose(event.target.value as TransferPurpose);
+              setReference(undefined);
+              setBaseRevision(undefined);
             }}
           >
             <option value="snapshot">
@@ -116,6 +130,8 @@ export function TransferAssistant({
               onChange={(event) => {
                 onSettingsChange();
                 setPrivateData(event.target.value === "private");
+                setReference(undefined);
+                setBaseRevision(undefined);
               }}
             >
               <option value="public">
@@ -134,18 +150,51 @@ export function TransferAssistant({
           </Field>
         )}
         {purpose === "update" && (
-          <Field label={t("Recipient's current revision", "نسخه فعلی گیرنده")}>
-            <input
-              type="number"
-              min={1}
-              max={tournament.revision - 1}
-              value={baseRevision}
-              onChange={(event) => {
+          <div>
+            <RecipientCopyPicker
+              tournament={tournament}
+              revisionChoice={revisionChoice}
+              privateData={privateData}
+              unlockedSecret={unlockedSecret}
+              disabled={busy}
+              selected={selectedReference}
+              onReset={() => {
                 onSettingsChange();
-                setBaseRevision(Number(event.target.value));
+                setReference(undefined);
+                setBaseRevision(undefined);
+              }}
+              onSelect={(value) => {
+                onSettingsChange();
+                setBaseRevision(value.revision);
+                setReference({ document: tournament, value });
               }}
             />
-          </Field>
+            <details>
+              <summary>
+                {t("Enter a revision number instead", "وارد کردن شماره نسخه")}
+              </summary>
+              <Field
+                label={t("Recipient's current revision", "نسخه فعلی گیرنده")}
+              >
+                <input
+                  type="number"
+                  min={1}
+                  max={tournament.revision - 1}
+                  value={baseRevision ?? ""}
+                  onChange={(event) => {
+                    onSettingsChange();
+                    setRevisionChoice((value) => value + 1);
+                    setBaseRevision(
+                      event.target.value === ""
+                        ? undefined
+                        : Number(event.target.value),
+                    );
+                    setReference(undefined);
+                  }}
+                />
+              </Field>
+            </details>
+          </div>
         )}
       </div>
       <ErrorText error={estimate.error} />
@@ -170,8 +219,8 @@ export function TransferAssistant({
             <p>{reasons[plan.reason]}</p>
             <p className="muted">
               {t(
-                `Current tournament: about ${(plan.estimatedBytes / 1024).toFixed(1)} KB before encryption or history. Other export types can differ.`,
-                `حجم تقریبی مسابقات فعلی: ${(plan.estimatedBytes / 1024).toFixed(1)} کیلوبایت، بدون رمزگذاری یا تاریخچه. حجم دیگر خروجی‌ها ممکن است متفاوت باشد.`,
+                `Current tournament: about ${formatBytes(plan.estimatedBytes, locale)} before encryption or history. Other export types can differ.`,
+                `حجم تقریبی مسابقات فعلی: ${formatBytes(plan.estimatedBytes, locale)}، بدون رمزگذاری یا تاریخچه. حجم دیگر خروجی‌ها ممکن است متفاوت باشد.`,
               )}
             </p>
           </Notice>
@@ -199,7 +248,8 @@ export function TransferAssistant({
               busy ||
               (plan.requiresSecret && secret.length < 8) ||
               (purpose === "update" &&
-                (!Number.isInteger(baseRevision) ||
+                (baseRevision === undefined ||
+                  !Number.isInteger(baseRevision) ||
                   baseRevision < 1 ||
                   baseRevision >= tournament.revision))
             }
@@ -210,7 +260,8 @@ export function TransferAssistant({
                   purpose === "backup" || (purpose !== "recipe" && privateData),
                 method: plan.method,
                 secret: plan.requiresSecret ? secret : undefined,
-                baseRevision,
+                baseRevision: baseRevision ?? 0,
+                baseHash: selectedReference?.hash,
               })
             }
           >

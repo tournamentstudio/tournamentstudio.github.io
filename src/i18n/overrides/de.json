@@ -208,5 +208,18 @@
   "predicted matches": "vorhergesagte Begegnungen",
   "selected matches": "ausgewählte Begegnungen",
   "{0} starts before its source match and rest period finish.": "{0} startet, bevor die Quellbegegnung und die Ruhezeit enden.",
-  "Bye": "BYE (Freilos)"
+  "Bye": "BYE (Freilos)",
+  "Add set": "Satz hinzufügen",
+  "Court or resource": "Spielfeld oder Ressource",
+  "Enabled draw settings": "Aktive Auslosungseinstellungen",
+  "Match order": "Spielreihenfolge",
+  "Paste set scores": "Satzergebnisse einfügen",
+  "Playing resources": "Spielfelder, Tische oder Räume",
+  "Remove set": "Satz entfernen",
+  "Round order": "Rundenreihenfolge",
+  "Save and next match": "Speichern und zum nächsten Spiel",
+  "Seed pots": "Lostöpfe",
+  "Seeds and BYEs": "Setzplätze und Freilose",
+  "Set": "Satz",
+  "Set scores": "Satzergebnisse"
 }

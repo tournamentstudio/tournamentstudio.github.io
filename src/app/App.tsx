@@ -63,6 +63,9 @@ const FormatAdvisor = lazy(() =>
 const StorageHealth = lazy(() =>
   import("./StorageHealth").then((m) => ({ default: m.StorageHealth })),
 );
+const BackupDialog = lazy(() =>
+  import("./BackupDialog").then((m) => ({ default: m.BackupDialog })),
+);
 const Collections = lazy(() =>
   import("../collections/Collections").then((m) => ({
     default: m.Collections,
@@ -186,6 +189,11 @@ function Studio({
   const [unsaved, setUnsavedState] = useState<Tournament>();
   const unsavedRef = useRef<Tournament | undefined>(undefined);
   const [leavePath, setLeavePath] = useState<string>();
+  const [draftLeavePath, setDraftLeavePath] = useState<string>();
+  const [leavingCreation, setLeavingCreation] = useState(false);
+  const [backupEntry, setBackupEntry] = useState<LibraryEntry>();
+  const creationDirty = useRef(false);
+  const scoreDraftDirty = useRef(false);
   const [error, setError] = useState<unknown>();
   const [loading, setLoading] = useState(false);
   const [toast, setToast] = useState("");
@@ -285,6 +293,10 @@ function Studio({
     setUnlockError(undefined);
     setUnsaved(undefined);
     setLeavePath(undefined);
+    setDraftLeavePath(undefined);
+    setBackupEntry(undefined);
+    creationDirty.current = false;
+    scoreDraftDirty.current = false;
     setSaveError(undefined);
     changeImport();
     setError(undefined);
@@ -309,10 +321,27 @@ function Studio({
         );
       return false;
     }
+    if (
+      !discardRecovery &&
+      (creationDirty.current || scoreDraftDirty.current)
+    ) {
+      setLeavingCreation(creationDirty.current);
+      setDraftLeavePath(path);
+      if (getRoute() !== routeRef.current)
+        history.replaceState(
+          null,
+          "",
+          location.pathname + location.search + `#${routeRef.current}`,
+        );
+      return false;
+    }
     if (discardRecovery) {
       setUnsaved(undefined);
       setSaveError(undefined);
       setLeavePath(undefined);
+      setDraftLeavePath(undefined);
+      creationDirty.current = false;
+      scoreDraftDirty.current = false;
     }
     if (!nextId || nextId !== session.current.doc?.id) clearSession();
     routeRef.current = path;
@@ -536,18 +565,40 @@ function Studio({
     }
   }
   async function create(value: Tournament, vaultSecret?: string) {
+    if (savingRef.current)
+      throw new Error(
+        t(
+          "Wait for the current save before leaving.",
+          "پیش از خروج منتظر پایان ذخیره جاری بمانید.",
+        ),
+      );
     const epoch = sessionEpoch.current;
-    const created = await repository.create(value, vaultSecret);
-    await refresh();
-    if (epoch !== sessionEpoch.current) return;
-    openDocument(created, vaultSecret);
-    go(`/t/${created.id}`);
-    setToast(t("Your tournament is ready", "مسابقات شما آماده است"));
+    savingRef.current = true;
+    setSaving(true);
+    try {
+      const created = await repository.create(value, vaultSecret);
+      if (epoch !== sessionEpoch.current) return;
+      openDocument(created, vaultSecret);
+      await refresh().catch((failure) => {
+        if (epoch === sessionEpoch.current) setError(failure);
+      });
+      if (epoch !== sessionEpoch.current) return;
+      creationDirty.current = false;
+      savingRef.current = false;
+      setSaving(false);
+      go(`/t/${created.id}`);
+      setToast(t("Your tournament is ready", "مسابقات شما آماده است"));
+    } finally {
+      if (epoch === sessionEpoch.current) {
+        savingRef.current = false;
+        setSaving(false);
+      }
+    }
   }
-  async function save(value: Tournament, action: string) {
+  async function save(value: Tournament, action: string): Promise<boolean> {
     const current = session.current,
       epoch = sessionEpoch.current;
-    if (current.doc?.id !== value.id) return;
+    if (current.doc?.id !== value.id) return false;
     const attempt = ++saveAttempt.current;
     if (savingRef.current) {
       setUnsaved(value);
@@ -557,7 +608,7 @@ function Studio({
           "ذخیره هنوز تمام نشده است. منتظر تأیید بمانید و ویرایش را دوباره انجام دهید.",
         ),
       );
-      return;
+      return false;
     }
     savingRef.current = true;
     setSaving(true);
@@ -570,17 +621,21 @@ function Studio({
         current.secret,
         value.revisionHash,
       );
-      await refresh();
       if (epoch === sessionEpoch.current) {
         undoSession.record(current.doc!, saved, action);
         openDocument(saved, current.secret, true);
         if (attempt === saveAttempt.current) setUnsaved(undefined);
       }
+      await refresh().catch((failure) => {
+        if (epoch === sessionEpoch.current) setError(failure);
+      });
+      return epoch === sessionEpoch.current && attempt === saveAttempt.current;
     } catch (e) {
       if (epoch === sessionEpoch.current) {
         setSaveError(e);
         if (attempt === saveAttempt.current) setUnsaved(value);
       }
+      return false;
     } finally {
       if (epoch === sessionEpoch.current) {
         savingRef.current = false;
@@ -822,6 +877,13 @@ function Studio({
     }
   }
   function requireRecoveryResolved() {
+    if (creationDirty.current || scoreDraftDirty.current)
+      throw new Error(
+        t(
+          "Finish or discard your unfinished input before importing changes.",
+          "پیش از وارد کردن تغییرها، اطلاعات ناتمام را کامل کنید یا کنار بگذارید.",
+        ),
+      );
     if (savingRef.current)
       throw new Error(
         t(
@@ -838,6 +900,7 @@ function Studio({
       );
   }
   function start(templateId?: string, formatId?: FormatId, plan?: AdvisorPlan) {
+    if (routeRef.current === "/create" && creationDirty.current) return;
     setTemplate(templateId);
     setInitialFormat(formatId);
     setInitialPlan(plan);
@@ -1138,6 +1201,7 @@ function Studio({
           <BackupReminderNotice
             entries={entries}
             onOpenStorage={() => go("/storage")}
+            onBackup={setBackupEntry}
           />
           {!!saveError && (
             <div className="save-error-banner">
@@ -1183,6 +1247,18 @@ function Studio({
                   if (renderedEpoch === sessionEpoch.current)
                     void save(next, action);
                 }}
+                onSaveResult={(next, action) =>
+                  renderedEpoch === sessionEpoch.current
+                    ? save(next, action)
+                    : Promise.resolve(false)
+                }
+                onDraftDirtyChange={(dirty) => {
+                  if (
+                    renderedEpoch === sessionEpoch.current &&
+                    session.current.doc?.id === doc.id
+                  )
+                    scoreDraftDirty.current = dirty;
+                }}
                 onImported={(value) => {
                   if (
                     renderedEpoch === sessionEpoch.current &&
@@ -1214,13 +1290,20 @@ function Studio({
                 initialPlan={initialPlan}
                 onCancel={() => go("/")}
                 onCreate={create}
+                onDirtyChange={(dirty) => {
+                  creationDirty.current = dirty;
+                }}
               />
             ) : route === "/advisor" ? (
               <FormatAdvisor
                 onCreate={(format, plan) => start(undefined, format, plan)}
               />
             ) : route === "/storage" ? (
-              <StorageHealth entries={entries} />
+              <StorageHealth
+                entries={entries}
+                onBackup={setBackupEntry}
+                onOpen={(entryId) => go(`/t/${entryId}`)}
+              />
             ) : route === "/events" ? (
               <Collections
                 tournaments={entries}
@@ -1314,6 +1397,36 @@ function Studio({
           <CheckCircle2 size={18} />
           {translate(locale, sourceMessage(toast))}
         </div>
+      )}
+      {backupEntry && (
+        <Suspense fallback={null}>
+          <BackupDialog
+            entry={backupEntry}
+            unlockedSecret={doc?.id === backupEntry.id ? secret : undefined}
+            onClose={() => setBackupEntry(undefined)}
+            onSaved={refresh}
+          />
+        </Suspense>
+      )}
+      {draftLeavePath && (
+        <Confirm
+          title={t("Leave unfinished work?", "خروج از کار ناتمام؟")}
+          message={
+            leavingCreation
+              ? t(
+                  "Input not saved as a local draft will be lost. A draft you chose to save stays in this browser.",
+                  "اطلاعاتی که به‌صورت پیش‌نویس محلی ذخیره نکرده‌اید از دست می‌رود. پیش‌نویسی که ذخیره کرده‌اید در همین مرورگر می‌ماند.",
+                )
+              : t(
+                  "Unsubmitted score drafts will be discarded. Saved results stay unchanged.",
+                  "پیش‌نویس امتیازهای ثبت‌نشده حذف می‌شود. نتایج ذخیره‌شده تغییر نمی‌کند.",
+                )
+          }
+          confirmLabel={t("Leave", "خروج")}
+          destructive
+          onClose={() => setDraftLeavePath(undefined)}
+          onConfirm={() => go(draftLeavePath, true)}
+        />
       )}
       {leavePath && (
         <Modal

@@ -1,6 +1,52 @@
 # TournaStudio release handoff
 
-## Current language release
+## Current organizer workflow release
+
+The December 2, 2026 release adds optional creation recovery, protected in-memory
+match drafts, confirmed Save and next, labeled set-score rows, grouped workspace
+navigation, remembered standard-mode views, court/referee/time filters and direct
+backup downloads. Creation includes format suggestions; draw controls are grouped
+by purpose. Update preparation can verify the recipient's previous file and keep
+its revision hash pinned across later local saves. Short recovery help is
+translated, and interval/size labels use locale-aware unit formatting.
+
+The local `npm run check` passed TypeScript, ESLint, 1,630 unit/integration tests
+across 131 files, 12 catalog-tool tests and the production build. Four
+release-packaging tests passed. Each added language catalog covers 3,606 messages;
+selected new and reused sports terms were corrected after screenshot review.
+The prepared bundle contains 112 files and 101 precache entries. The build still
+reports its existing large-chunk warning; no new dependencies were added.
+
+The full Chromium run exercised 423 cases. Eight older expectations needed
+updates for deliberate draft warnings, revised labels, expanded help and trusted
+keyboard activity. All eight passed in the follow-up run, which passed 213 cases
+across Chromium, Firefox and WebKit without retries. Three added backup/update
+cases bring verified Chromium coverage to 426 distinct scenarios across these
+runs; the Firefox and WebKit runs each cover 71 selected scenarios.
+
+The visual review captured 76 views of creation, workspace filters, set entry
+and backups. English, Persian, Spanish and Italian were checked at 320, 390, 768
+and 1440 pixels, with Arabic, Hindi and Japanese samples at 320 pixels. Twenty-eight
+focused automated accessibility scans found no violations. Independent screenshot
+inspection found misleading translated sports terms and uneven advisor input
+baselines, which were corrected. These checks do not certify every device or
+every possible organizer-written string.
+
+The publication build also passed all 21 backup/update cases across the three
+engines. Final Spanish/Italian captures at 320 and 1440 pixels passed four more
+accessibility scans and confirmed the advisor input baselines align within one
+pixel. Recipient JSON containing a snapshot link in a text field has a separate
+passing import regression.
+
+The behavior and remaining human review tasks are recorded in
+[UX_WORKFLOW_REVIEW.md](UX_WORKFLOW_REVIEW.md). Native-speaking proofreading,
+observed organizer sessions, human screen-reader speech review and physical-device
+font checks are not claimed as completed by automated tests.
+
+GitHub Actions remains disabled. Publication uses locally prepared `main/docs`
+files; hosted verification is recorded with the GitHub release after publishing.
+
+## Previous language release
 
 The November 8, 2026 release replaces the English/Persian toggle with a
 20-language menu, including Italian and Spanish. The 18 added catalogs each

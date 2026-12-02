@@ -10,6 +10,19 @@ Tournament data lives in IndexedDB for the current origin and browser profile. T
 
 Standard mode stores readable tournament documents in IndexedDB and reopens them without a secret. Anyone who can use the same browser profile may access those tournaments.
 
+Optional creation-draft recovery stores standard setup fields in this tab's
+session storage. It never stores passwords or protected setup. Switching to
+protected storage first removes that draft. Match-entry drafts stay in memory
+and disappear when the workspace closes or the vault locks. Browser unload
+warnings cannot guarantee recovery after a crash or forced shutdown.
+
+Standard tournament workspace preferences, including search and referee filters,
+are remembered in local storage for up to 50 tournaments. Protected tournaments
+do not persist these preferences and remove any previous entry for their identity.
+Direct backups include private details; protected backups are always encrypted.
+The recipient-copy checker reads the selected file locally and does not import it
+or send its contents anywhere.
+
 Browser storage is not permanent safekeeping. Clearing site data, deleting a browser profile, using private browsing, storage eviction, or device failure can remove access. Persistent-storage permission can reduce eviction risk when a browser grants it; it is not a backup.
 
 Export `.tourney` backups to a place you control. The library records when a backup was requested, but the application cannot verify that a downloaded file was retained or copied to another device.

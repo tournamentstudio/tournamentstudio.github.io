@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { expect, test, type Page } from "@playwright/test";
 
 const archiveSecret = "test-only-archive-secret";
@@ -60,10 +61,7 @@ async function currentRecord(page: Page, id: string) {
 }
 
 async function previewEncryptedBackup(page: Page) {
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name: "Share Center", exact: true })
-    .click();
+  await selectWorkspaceSection(page, "Share Center");
   await page.locator("details.share-advanced > summary").click();
   await page
     .getByRole("combobox", { name: /^Protection/ })

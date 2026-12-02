@@ -1,4 +1,4 @@
-import { lazy, Suspense, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import {
   Trophy,
   Users,
@@ -36,8 +36,16 @@ import {
 import { Bracket } from "../components/Bracket";
 import { StandingsTable } from "../components/StandingsTable";
 import { RankingSummary } from "../components/RankingSummary";
-import { orderFixtures } from "./match-order";
-import { ErrorText, Empty } from "../components/ui";
+import { filterMatchDesk, matchDeskBooking, nextDeskMatch } from "./match-desk";
+import {
+  loadWorkspacePreferences,
+  saveWorkspacePreferences,
+  type WorkspacePreferences,
+  type WorkspaceSection,
+} from "./workspace-preferences";
+import { localeTag } from "../i18n/locales";
+import { useMatchDraftStore } from "./use-match-drafts";
+import { ErrorText, Empty, Field } from "../components/ui";
 import { Pagination, usePagination } from "../components/Pagination";
 import { Participants } from "./Participants";
 import { MatchControl } from "./MatchControl";
@@ -102,6 +110,35 @@ const tabs = [
   { id: "history", en: "History", fa: "تاریخچه", icon: HistoryIcon },
   { id: "settings", en: "Settings", fa: "تنظیمات", icon: Settings2 },
 ];
+const commonSections = new Set([
+  "overview",
+  "participants",
+  "matches",
+  "bracket",
+  "standings",
+]);
+const sectionGroups = [
+  {
+    en: "Set up",
+    fa: "آماده‌سازی",
+    ids: ["overview", "participants", "structure", "rules"],
+  },
+  {
+    en: "Run tournament",
+    fa: "برگزاری مسابقات",
+    ids: ["matches", "bracket", "standings", "schedule", "statistics"],
+  },
+  {
+    en: "Display and share",
+    fa: "نمایش و اشتراک",
+    ids: ["theme", "presentation", "share", "exports"],
+  },
+  {
+    en: "Administration",
+    fa: "مدیریت",
+    ids: ["registration", "history", "settings"],
+  },
+];
 export function Workspace({
   tournament: doc,
   onChange,
@@ -114,6 +151,8 @@ export function Workspace({
   saving,
   undoActions,
   externalRevision,
+  onSaveResult,
+  onDraftDirtyChange,
 }: {
   tournament: Tournament;
   onChange: (t: Tournament, a: string) => void;
@@ -126,15 +165,40 @@ export function Workspace({
   saving: boolean;
   undoActions: UndoActions;
   externalRevision: number;
+  onSaveResult: (t: Tournament, a: string) => Promise<boolean>;
+  onDraftDirtyChange?: (dirty: boolean) => void;
 }) {
   const { t, locale, number } = useI18n();
-  const [tab, setTab] = useState("overview");
+  const [view, setView] = useState(() =>
+    loadWorkspacePreferences(doc.id, isProtected),
+  );
+  function changeView<K extends keyof WorkspacePreferences>(
+    key: K,
+    value: WorkspacePreferences[K],
+  ) {
+    setView((current) => ({ ...current, [key]: value }));
+  }
+  useEffect(
+    () => saveWorkspacePreferences(doc.id, view, isProtected),
+    [doc.id, view, isProtected],
+  );
+  const tab = view.tab;
+  const setTab = (value: string) =>
+    changeView("tab", value as WorkspaceSection);
   const activeSection = tabs.find((item) => item.id === tab)!;
+  const draftStore = useMatchDraftStore(onDraftDirtyChange);
   const [matchId, setMatchId] = useState<string>();
-  const [filter, setFilter] = useState("ready");
-  const [search, setSearch] = useState("");
+  const filter = view.filter;
+  const setFilter = (value: string) =>
+    changeView("filter", value as WorkspacePreferences["filter"]);
+  const search = view.search;
+  const setSearch = (value: string) =>
+    changeView("search", value.slice(0, 240));
   const [error, setError] = useState<unknown>();
-  const [stageId, setStageId] = useState(doc.stages[0]?.id ?? "");
+  const stageId = doc.stages.some((stage) => stage.id === view.stageId)
+    ? view.stageId
+    : (doc.stages[0]?.id ?? "");
+  const setStageId = (value: string) => changeView("stageId", value);
   const standingsGroups = useMemo(
     () => [
       ...new Set(
@@ -148,7 +212,69 @@ export function Workspace({
   const sharedGroupRanking =
     doc.sport === "petanque" &&
     doc.stages.find((stage) => stage.id === stageId)?.format === "groups";
-  const [matchStageId, setMatchStageId] = useState("");
+  const matchStageId = doc.stages.some(
+    (stage) => stage.id === view.matchStageId,
+  )
+    ? view.matchStageId
+    : "";
+  const setMatchStageId = (value: string) => changeView("matchStageId", value);
+  const referees = useMemo(
+    () =>
+      [
+        ...new Set(
+          doc.matches.flatMap((match) =>
+            match.referee?.trim() ? [match.referee] : [],
+          ),
+        ),
+      ].sort((a, b) => a.localeCompare(b, locale)),
+    [doc.matches, locale],
+  );
+  const deskView = useMemo(
+    () => ({
+      ...view,
+      matchStageId,
+      resourceId: doc.schedule.resources.some(
+        (resource) => resource.id === view.resourceId,
+      )
+        ? view.resourceId
+        : "",
+      referee: referees.includes(view.referee) ? view.referee : "",
+    }),
+    [view, matchStageId, doc.schedule.resources, referees],
+  );
+  const hasSchedule = doc.matches.some(
+    (match) =>
+      match.scheduledAt || match.legSchedule?.length || match.resourceId,
+  );
+  const hasDeskFilters = Boolean(
+    deskView.resourceId ||
+    deskView.referee ||
+    view.date ||
+    view.fromTime ||
+    view.toTime,
+  );
+  const [filtersOpen, setFiltersOpen] = useState(() =>
+    Boolean(
+      view.resourceId ||
+      view.referee ||
+      view.date ||
+      view.fromTime ||
+      view.toTime,
+    ),
+  );
+  function resetDesk(nextFilter: WorkspacePreferences["filter"] = "all") {
+    setView((current) => ({
+      ...current,
+      filter: nextFilter,
+      search: "",
+      matchStageId: "",
+      resourceId: "",
+      referee: "",
+      date: "",
+      fromTime: "",
+      toTime: "",
+    }));
+  }
   const matchStage = doc.stages.find((stage) => stage.id === matchStageId);
   const roundStage =
     matchStage ?? (doc.stages.length === 1 ? doc.stages[0] : undefined);
@@ -190,32 +316,11 @@ export function Workspace({
   );
   const champion = getChampion(doc);
   const filtered = useMemo(
-    () =>
-      orderFixtures(
-        doc.matches.filter(
-          (m) =>
-            (!matchStage || m.stageId === matchStage.id) &&
-            (filter === "all" ||
-              (filter === "ready"
-                ? m.status === "ready" || m.status === "live"
-                : m.status === filter)) &&
-            (!search ||
-              m.slots.some((s) =>
-                participants
-                  .get(s.participantId ?? "")
-                  ?.name.toLocaleLowerCase(locale)
-                  .includes(search.toLocaleLowerCase(locale)),
-              )),
-        ),
-        doc.stages,
-      ),
-    [doc.matches, doc.stages, filter, search, participants, matchStage, locale],
+    () => filterMatchDesk(doc, deskView, locale),
+    [doc, deskView, locale],
   );
   const { visible: visibleMatches, pagination: matchPagination } =
-    usePagination(
-      filtered,
-      JSON.stringify([doc.id, filter, search, matchStageId]),
-    );
+    usePagination(filtered, JSON.stringify([doc.id, deskView]));
   const fixtureRounds = useMemo(() => {
     const rounds = new Map<
       string,
@@ -261,6 +366,11 @@ export function Workspace({
     }
   }
   function matchCard(m: Match) {
+    const booking = matchDeskBooking(
+      m,
+      doc.timezone,
+      tab === "matches" ? deskView : undefined,
+    );
     return (
       <button
         key={m.id}
@@ -320,9 +430,28 @@ export function Workspace({
           <span>
             {t("Round", "دور")} {number(m.round)}
           </span>
-          {m.resourceId && (
+          {booking?.resourceId && (
             <span>
-              {doc.schedule.resources.find((r) => r.id === m.resourceId)?.name}
+              {
+                doc.schedule.resources.find((r) => r.id === booking.resourceId)
+                  ?.name
+              }
+            </span>
+          )}
+          {booking?.scheduledAt && (
+            <time dateTime={booking.scheduledAt}>
+              {new Date(booking.scheduledAt).toLocaleString(localeTag(locale), {
+                timeZone: doc.timezone,
+                month: "short",
+                day: "numeric",
+                hour: "2-digit",
+                minute: "2-digit",
+              })}
+            </time>
+          )}
+          {m.referee && (
+            <span>
+              {t("Referee", "داور")}: <bdi>{m.referee}</bdi>
             </span>
           )}
           <ArrowRight size={15} />
@@ -389,26 +518,29 @@ export function Workspace({
           className="workspace-tabs"
           aria-label={t("Tournament sections", "بخش‌های مسابقات")}
         >
-          {tabs.map((item) => (
-            <button
-              key={item.id}
-              id={`workspace-tab-${item.id}`}
-              className={tab === item.id ? "active" : ""}
-              aria-current={tab === item.id ? "page" : undefined}
-              aria-controls="workspace-section"
-              onClick={() => {
-                setTab(item.id);
-                setError(undefined);
-              }}
-            >
-              <item.icon size={16} />
-              {t(item.en, item.fa)}
-            </button>
-          ))}
+          {tabs
+            .filter((item) => commonSections.has(item.id))
+            .map((item) => (
+              <button
+                key={item.id}
+                id={`workspace-tab-${item.id}`}
+                className={tab === item.id ? "active" : ""}
+                aria-current={tab === item.id ? "page" : undefined}
+                aria-controls="workspace-section"
+                onClick={() => {
+                  setTab(item.id);
+                  setError(undefined);
+                }}
+              >
+                <item.icon size={16} />
+                {t(item.en, item.fa)}
+              </button>
+            ))}
         </nav>
         <label className="workspace-section-picker">
           <span>{t("Tournament section", "بخش مسابقات")}</span>
           <select
+            data-testid="workspace-section-select"
             value={tab}
             aria-controls="workspace-section"
             onChange={(event) => {
@@ -416,23 +548,33 @@ export function Workspace({
               setError(undefined);
             }}
           >
-            {tabs.map((item) => (
-              <option value={item.id} key={item.id}>
-                {t(item.en, item.fa)}
-              </option>
+            {sectionGroups.map((group) => (
+              <optgroup key={group.en} label={t(group.en, group.fa)}>
+                {group.ids.map((id) => {
+                  const item = tabs.find((section) => section.id === id)!;
+                  return (
+                    <option value={item.id} key={item.id}>
+                      {t(item.en, item.fa)}
+                    </option>
+                  );
+                })}
+              </optgroup>
             ))}
           </select>
         </label>
       </div>
       <p className="sr-only" role="status" aria-atomic="true">
-        {t("Section", "بخش")}: {t(activeSection.en, activeSection.fa)}
+        {t("Section", "بخش")}:{" "}
+        <span id="workspace-section-title">
+          {t(activeSection.en, activeSection.fa)}
+        </span>
       </p>
       <ErrorText error={error} />
       <CompetitionTaskNotice task={computation} />
       <fieldset
         id="workspace-section"
         className="workspace-fieldset"
-        aria-labelledby={`workspace-tab-${tab}`}
+        aria-labelledby="workspace-section-title"
         disabled={saving || computation.busy}
         aria-busy={saving || computation.busy}
       >
@@ -488,9 +630,7 @@ export function Workspace({
                     className="text-button"
                     onClick={() => {
                       if (!champion && ready.length) {
-                        setFilter("ready");
-                        setMatchStageId("");
-                        setSearch("");
+                        resetDesk("ready");
                       }
                       setTab(
                         champion
@@ -555,9 +695,7 @@ export function Workspace({
                 <button
                   className="text-button"
                   onClick={() => {
-                    setFilter("all");
-                    setMatchStageId("");
-                    setSearch("");
+                    resetDesk();
                     setTab("matches");
                   }}
                 >
@@ -724,42 +862,168 @@ export function Workspace({
                   />
                 </div>
               </div>
+              {(hasSchedule || referees.length > 0 || hasDeskFilters) && (
+                <details
+                  className="match-desk-filters"
+                  open={filtersOpen}
+                  onToggle={(event) => setFiltersOpen(event.currentTarget.open)}
+                >
+                  <summary>
+                    {t("Court, referee and time", "زمین، داور و زمان")}
+                    {hasDeskFilters && (
+                      <span className="badge">
+                        {t("Filters active", "فیلتر فعال")}
+                      </span>
+                    )}
+                  </summary>
+                  <div className="match-desk-filter-grid">
+                    {doc.schedule.resources.length > 0 && (
+                      <Field
+                        label={t("Court or resource", "زمین یا منبع بازی")}
+                      >
+                        <select
+                          value={deskView.resourceId}
+                          onChange={(event) =>
+                            changeView("resourceId", event.target.value)
+                          }
+                        >
+                          <option value="">
+                            {t("All resources", "همه منابع بازی")}
+                          </option>
+                          {doc.schedule.resources.map((resource) => (
+                            <option value={resource.id} key={resource.id}>
+                              {resource.name}
+                            </option>
+                          ))}
+                        </select>
+                      </Field>
+                    )}
+                    {referees.length > 0 && (
+                      <Field label={t("Referee", "داور")}>
+                        <select
+                          value={deskView.referee}
+                          onChange={(event) =>
+                            changeView("referee", event.target.value)
+                          }
+                        >
+                          <option value="">
+                            {t("All referees", "همه داوران")}
+                          </option>
+                          {referees.map((referee) => (
+                            <option value={referee} key={referee}>
+                              {referee}
+                            </option>
+                          ))}
+                        </select>
+                      </Field>
+                    )}
+                    <Field label={t("Scheduled date", "تاریخ برنامه‌ریزی‌شده")}>
+                      <input
+                        type="date"
+                        value={view.date}
+                        onChange={(event) =>
+                          changeView("date", event.target.value)
+                        }
+                      />
+                    </Field>
+                    <Field label={t("Start time", "زمان شروع")}>
+                      <input
+                        type="time"
+                        value={view.fromTime}
+                        onChange={(event) =>
+                          changeView("fromTime", event.target.value)
+                        }
+                      />
+                    </Field>
+                    <Field label={t("End time", "زمان پایان")}>
+                      <input
+                        type="time"
+                        value={view.toTime}
+                        onChange={(event) =>
+                          changeView("toTime", event.target.value)
+                        }
+                      />
+                    </Field>
+                    <Field label={t("Match order", "ترتیب دیدارها")}>
+                      <select
+                        value={view.order}
+                        onChange={(event) =>
+                          changeView(
+                            "order",
+                            event.target.value as WorkspacePreferences["order"],
+                          )
+                        }
+                      >
+                        <option value="round">
+                          {t("Round order", "ترتیب دورها")}
+                        </option>
+                        <option value="schedule">
+                          {t("Schedule order", "ترتیب زمان‌بندی")}
+                        </option>
+                      </select>
+                    </Field>
+                  </div>
+                  <p className="muted">
+                    {t("Timezone", "منطقه زمانی")}: <bdi>{doc.timezone}</bdi>
+                  </p>
+                  {view.fromTime &&
+                    view.toTime &&
+                    view.fromTime > view.toTime && (
+                      <p role="alert">
+                        {t(
+                          "Start time must not be after end time.",
+                          "زمان شروع نباید پس از زمان پایان باشد.",
+                        )}
+                      </p>
+                    )}
+                  <button className="text-button" onClick={() => resetDesk()}>
+                    {t("Clear filters", "پاک کردن فیلترها")}
+                  </button>
+                </details>
+              )}
               {filtered.length ? (
-                <div className="fixture-board">
-                  {fixtureRounds.map(([key, round]) => (
-                    <section className="fixture-round" key={key}>
-                      <div className="fixture-round-heading">
-                        <h3>
-                          {t("Round", "دور")} {number(round.round)}
-                        </h3>
-                        <span>
-                          <bdi>
-                            {
-                              doc.stages.find(
-                                (stage) => stage.id === round.stageId,
-                              )?.name
-                            }
-                          </bdi>
-                        </span>
-                      </div>
-                      <div className="match-grid">
-                        {round.matches.map(matchCard)}
-                      </div>
-                    </section>
-                  ))}
-                </div>
+                view.order === "schedule" ? (
+                  <div className="match-grid schedule-match-grid">
+                    {visibleMatches.map(matchCard)}
+                  </div>
+                ) : (
+                  <div className="fixture-board">
+                    {fixtureRounds.map(([key, round]) => (
+                      <section className="fixture-round" key={key}>
+                        <div className="fixture-round-heading">
+                          <h3>
+                            {t("Round", "دور")} {number(round.round)}
+                          </h3>
+                          <span>
+                            <bdi>
+                              {
+                                doc.stages.find(
+                                  (stage) => stage.id === round.stageId,
+                                )?.name
+                              }
+                            </bdi>
+                          </span>
+                        </div>
+                        <div className="match-grid">
+                          {round.matches.map(matchCard)}
+                        </div>
+                      </section>
+                    ))}
+                  </div>
+                )
               ) : (
                 <Empty
                   title={t("No matches in this view", "دیداری در این نما نیست")}
                   action={
                     doc.matches.length > 0 &&
-                    (search || filter !== "all" || matchStage) ? (
+                    (search ||
+                      filter !== "all" ||
+                      matchStage ||
+                      hasDeskFilters) ? (
                       <button
                         className="button secondary"
                         onClick={() => {
-                          setSearch("");
-                          setFilter("all");
-                          setMatchStageId("");
+                          resetDesk();
                         }}
                       >
                         {t("Show all matches", "نمایش همه دیدارها")}
@@ -916,6 +1180,24 @@ export function Workspace({
           onClose={() => setMatchId(undefined)}
           busy={saving}
           externalRevision={externalRevision}
+          draftStore={draftStore}
+          hasNextMatch={
+            filter !== "completed" &&
+            filterMatchDesk(doc, { ...deskView, filter: "all" }, locale).some(
+              (match) =>
+                match.id !== currentMatch.id &&
+                ["pending", "ready", "live"].includes(match.status),
+            )
+          }
+          onSaveResult={async (next, action, advance) => {
+            const saved = await onSaveResult(next, action);
+            if (!saved) return false;
+            if (advance)
+              setMatchId(
+                nextDeskMatch(next, currentMatch.id, deskView, locale)?.id,
+              );
+            return true;
+          }}
         />
       )}
     </div>

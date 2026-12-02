@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { expect, test, type Page } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 import { strToU8, zipSync } from "fflate";
@@ -26,10 +27,7 @@ async function create(
   await saved(page);
 }
 async function participants(page: Page) {
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name: "Participants", exact: true })
-    .click();
+  await selectWorkspaceSection(page, "Participants");
 }
 const listInput = (page: Page) =>
   page.locator('input[type="file"][accept=".csv,.txt,.json,.xlsx"]');

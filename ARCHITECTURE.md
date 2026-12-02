@@ -603,6 +603,25 @@ pending timezone preparation and inspection when closed or unmounted. A write
 that already started can finish transactionally, but its completion cannot reopen
 a closed importer or replace a later import draft.
 
+Creation drafts use a bounded versioned session-storage record only after an
+explicit opt-in. Protected setup purges that record and never serializes a secret.
+Creation retains its last draft until repository creation succeeds. Match drafts
+use a workspace-owned memory store keyed by match identity with a source
+fingerprint covering rules, stage configuration, entrants and saved match state.
+Stale drafts are separate from current input; unmounting or vault locking clears
+the store. Route and unload guards cover unsubmitted input as well as failed saves.
+Save-and-next receives the result of the confirmed repository write and chooses
+the next ready match using the current filters and ordering.
+
+Standard workspace view preferences use a separate bounded local-storage record
+for at most 50 tournaments. They do not create tournament revisions. Protected
+workspaces omit and purge their entries. Backup downloads load a confirmed
+revision, include reconstructed history if requested, and mark only that revision
+as backed up. Canceling the dialog invalidates later output. Recipient-copy
+selection validates the full selected public/private document hash against the
+retained base; generating the patch rechecks that hash. Manual revision changes
+invalidate an outstanding file inspection.
+
 Workspace mutation callbacks capture the rendered session epoch. Leaving, locking
 or explicitly reloading the saved document invalidates old asynchronous edits,
 even when the same tournament ID is reopened. Ordinary successful edits keep the

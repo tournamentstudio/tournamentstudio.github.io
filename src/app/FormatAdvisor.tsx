@@ -11,7 +11,7 @@ export function FormatAdvisor({
 }: {
   onCreate: (format: FormatId, plan?: AdvisorPlan) => void;
 }) {
-  const { t, locale } = useI18n();
+  const { t, locale, number } = useI18n();
   const [countInput, setCountInput] = useState("16");
   const count = parseParticipantCount(countInput);
   const countErrorId = useId();
@@ -176,10 +176,14 @@ export function FormatAdvisor({
               <p>{notes[o.id]}</p>
               <div>
                 <Users size={16} />
-                {o.matches} {t("matches", "دیدار")}
+                {number(o.matches)} {t("matches", "دیدار")}
                 <span>·</span>
                 <Clock size={16} />
-                {(duration / 60).toFixed(1)} {t("hours minimum", "ساعت حداقل")}
+                {number(duration / 60, {
+                  minimumFractionDigits: 1,
+                  maximumFractionDigits: 1,
+                })}{" "}
+                {t("hours minimum", "ساعت حداقل")}
               </div>
               <button
                 className="text-button"

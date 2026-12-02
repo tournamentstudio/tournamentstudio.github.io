@@ -66,18 +66,18 @@ for (const persian of [false, true]) {
     expect(mobilePicker!.x).toBeGreaterThanOrEqual(0);
     expect(mobilePicker!.x + mobilePicker!.width).toBeLessThanOrEqual(390);
     await expect(picker).toHaveValue("overview");
+    await expect(picker.locator("option")).toHaveCount(16);
+    await expect(picker.locator("optgroup")).toHaveCount(4);
+    await expect(page.locator(".workspace-tabs button")).toHaveCount(5);
     await picker.selectOption("settings");
-    await expect(page.locator("#workspace-tab-settings")).toHaveAttribute(
-      "aria-current",
-      "page",
-    );
+    await expect(picker).toHaveValue("settings");
     await expect(page.locator("#workspace-section")).toHaveAttribute(
       "aria-labelledby",
-      "workspace-tab-settings",
+      "workspace-section-title",
     );
     await page.locator("#workspace-tab-matches").click();
     await expect(picker).toHaveValue("matches");
-    await expect(page.locator("#workspace-tab-settings")).not.toHaveAttribute(
+    await expect(page.locator("#workspace-tab-matches")).toHaveAttribute(
       "aria-current",
       "page",
     );
@@ -106,9 +106,8 @@ for (const persian of [false, true]) {
         exact: true,
       })
       .click();
-    await expect(page.locator("#workspace-tab-structure")).toHaveAttribute(
-      "aria-current",
-      "page",
+    await expect(page.getByTestId("workspace-section-select")).toHaveValue(
+      "structure",
     );
   });
 

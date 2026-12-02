@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { readFile } from "node:fs/promises";
 import { expect, test, type Page } from "@playwright/test";
 import { createParticipant, createTournament } from "../../src/domain/types";
@@ -17,10 +18,7 @@ async function failedSave(page: Page, pending = false) {
     .getByRole("button", { name: "Save local copy", exact: true })
     .click();
   await expect(page.locator(".save-status")).toHaveText("Saved locally");
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name: "Settings", exact: true })
-    .click();
+  await selectWorkspaceSection(page, "Settings");
   await page.evaluate((delay) => {
     if (delay) {
       const digest = crypto.subtle.digest.bind(crypto.subtle);
@@ -147,10 +145,7 @@ test("failed saves survive canceled reload and navigation, and export the attemp
   await expect(
     page.getByRole("button", { name: "Export unsaved copy", exact: true }),
   ).toHaveCount(0);
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name: "Settings", exact: true })
-    .click();
+  await selectWorkspaceSection(page, "Settings");
   await expect(page.getByLabel("Title", { exact: true })).toHaveValue(
     "Saved recovery cup",
   );

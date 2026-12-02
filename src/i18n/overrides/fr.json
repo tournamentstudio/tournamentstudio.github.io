@@ -112,5 +112,20 @@
   "Relegation places": "Places de relégation",
   "Second side": "Second camp",
   "Bye": "BYE (exemption)",
-  "Entrants eliminated in the same round play placement matches until every final position is decided. Empty slots remain byes. This adds matches to the schedule; geographic third-place rules still target only the third-place match.": "Les participants éliminés au même tour disputent des matchs de classement jusqu'à ce que toutes les places finales soient déterminées. Les places vides restent des exemptions (BYE). Ces matchs s'ajoutent au calendrier ; les règles géographiques de troisième place ne concernent que la petite finale."
+  "Entrants eliminated in the same round play placement matches until every final position is decided. Empty slots remain byes. This adds matches to the schedule; geographic third-place rules still target only the third-place match.": "Les participants éliminés au même tour disputent des matchs de classement jusqu'à ce que toutes les places finales soient déterminées. Les places vides restent des exemptions (BYE). Ces matchs s'ajoutent au calendrier ; les règles géographiques de troisième place ne concernent que la petite finale.",
+  "Add set": "Ajouter un set",
+  "Court or resource": "Terrain ou ressource",
+  "Enabled draw settings": "Paramètres actifs du tirage au sort",
+  "Match order": "Ordre des matchs",
+  "Paste set scores": "Coller les scores des sets",
+  "Playing resources": "Terrains, tables ou salles",
+  "Remove set": "Supprimer un set",
+  "Round order": "Ordre des tours",
+  "Save and next match": "Enregistrer et passer au match suivant",
+  "Seed pots": "Chapeaux du tirage",
+  "Seeds and BYEs": "Têtes de série et exemptions",
+  "Set": "Set",
+  "Set scores": "Scores des sets",
+  "Sets, one pair per line (21,15)": "Sets, deux scores par ligne (21,15)",
+  "Sets, referee, and private notes": "Sets, arbitre et notes privées"
 }

@@ -36,7 +36,20 @@ for (const locale of ["en", "fa"] as const) {
         "نتیجه‌های بعدی را خودکار دریافت نمی‌کند",
       ),
     );
-    await help.locator("summary").click();
+    await expect(help.locator("summary")).toHaveText([
+      words("Correct a result", "اصلاح نتیجه"),
+      words("Back up and restore", "پشتیبان‌گیری و بازیابی"),
+      words("Backups and display tips", "نکته‌های پشتیبان‌گیری و نمایش"),
+    ]);
+    await help
+      .locator("summary")
+      .filter({
+        hasText: words(
+          "Backups and display tips",
+          "نکته‌های پشتیبان‌گیری و نمایش",
+        ),
+      })
+      .click();
     await expect(help).toContainText("Ctrl / Cmd + S");
     expect(
       await help.evaluate(

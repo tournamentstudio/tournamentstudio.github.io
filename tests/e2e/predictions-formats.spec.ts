@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import {
@@ -27,10 +28,7 @@ async function saved(page: Page) {
 }
 async function section(page: Page, name: string) {
   await page.bringToFront();
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name, exact: true })
-    .click();
+  await selectWorkspaceSection(page, name);
 }
 async function importDocument(page: Page, doc: Tournament) {
   await page.goto("/");

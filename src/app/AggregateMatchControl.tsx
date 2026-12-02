@@ -12,12 +12,22 @@ import { ErrorText, Field, Modal, Notice } from "../components/ui";
 import { generatedMatchLabel, useI18n } from "../i18n";
 import { MatchLifecycle } from "./MatchLifecycle";
 import { MatchEditConflictNotice } from "./MatchEditConflictNotice";
+import { aggregateMatchDraft, type MatchDraftStore } from "./match-drafts";
+import { useMatchEditorDraft } from "./use-match-drafts";
+import { MatchDraftExit, MatchDraftNotice } from "./MatchDraftNotice";
 
 export interface MatchControlProps {
   tournament: Tournament;
   match: Match;
   onChange: (doc: Tournament, action: string) => void;
   onClose: () => void;
+  onSaveResult?: (
+    doc: Tournament,
+    action: string,
+    advance: boolean,
+  ) => Promise<boolean>;
+  hasNextMatch?: boolean;
+  draftStore?: MatchDraftStore;
   busy?: boolean;
   externalRevision?: number;
   stale?: boolean;
@@ -28,25 +38,33 @@ export function AggregateMatchControl({
   match,
   onChange,
   onClose,
+  onSaveResult,
+  hasNextMatch = false,
+  draftStore,
   busy = false,
   stale = false,
 }: MatchControlProps) {
   const { t, locale } = useI18n();
   const policy = doc.stages.find((stage) => stage.id === match.stageId)!.config
     .aggregate!;
-  const [legs, setLegs] = useState<number[][]>(
-    match.result?.legs ?? match.aggregateProgress ?? [[0, 0]],
+  const draft = useMatchEditorDraft(
+    doc,
+    match,
+    aggregateMatchDraft(match),
+    draftStore,
+    stale,
   );
-  const [winner, setWinner] = useState(
-    match.result?.aggregateTiebreakWinnerId ?? match.result?.winnerIds[0] ?? "",
-  );
-  const [outcome, setOutcome] = useState<Outcome>(
-    match.result?.outcome ?? "played",
-  );
-  const [notes, setNotes] = useState(match.notes ?? "");
-  const [referee, setReferee] = useState(match.referee ?? "");
+  const { legs, winner, outcome, notes, referee } = draft.values;
+  const setLegs = (value: number[][]) => draft.update({ legs: value });
+  const setWinner = (value: string) => draft.update({ winner: value });
+  const setOutcome = (value: Outcome) => draft.update({ outcome: value });
+  const setNotes = (value: string) => draft.update({ notes: value });
+  const setReferee = (value: string) => draft.update({ referee: value });
   const [error, setError] = useState<unknown>();
   const [pending, setPending] = useState<MatchResult>();
+  const [advancePending, setAdvancePending] = useState(false);
+  const [committing, setCommitting] = useState(false);
+  const [closing, setClosing] = useState(false);
   const entrants = match.slots.map((slot) =>
     doc.participants.find(
       (participant) => participant.id === slot.participantId,
@@ -79,19 +97,48 @@ export function AggregateMatchControl({
   const impact = getCorrectionImpact(doc, match.id).filter(
     tournamentMatchEvidence(doc),
   );
-  function commit(result: MatchResult, confirmed = false) {
+  function requestClose() {
+    if (busy || committing) return;
+    if (draft.dirty) setClosing(true);
+    else onClose();
+  }
+  async function persist(next: Tournament, action: string, advance = false) {
+    const saved = onSaveResult
+      ? await onSaveResult(next, action, advance)
+      : (onChange(next, action), true);
+    if (!saved)
+      throw new Error(
+        t(
+          "The result was not saved. Your draft is still here; review the save error and retry.",
+          "نتیجه ذخیره نشد. پیش‌نویس شما باقی است؛ خطای ذخیره را بررسی و دوباره تلاش کنید.",
+        ),
+      );
+    draft.finish();
+    if (!advance || !onSaveResult) onClose();
+  }
+  async function commit(
+    result: MatchResult,
+    confirmed = false,
+    advance = false,
+  ) {
+    setCommitting(true);
     try {
       const next = recordResult(doc, match.id, result, confirmed);
       const target = next.matches.find((item) => item.id === match.id)!;
       target.notes = notes;
       target.referee = referee;
-      onChange(next, t("Record aggregate result", "ثبت نتیجه مجموع"));
-      onClose();
+      await persist(
+        next,
+        t("Record aggregate result", "ثبت نتیجه مجموع"),
+        advance,
+      );
     } catch (failure) {
       setError(failure);
+    } finally {
+      setCommitting(false);
     }
   }
-  function save() {
+  function save(advance = false) {
     setError(undefined);
     try {
       const scores = manual ? [0, 0] : aggregateScores(legs);
@@ -126,25 +173,29 @@ export function AggregateMatchControl({
             }
           : {}),
       };
-      if (match.result && impact.length) setPending(result);
-      else commit(result);
+      if (match.result && impact.length) {
+        setPending(result);
+        setAdvancePending(advance);
+      } else void commit(result, false, advance);
     } catch (failure) {
       setError(failure);
     }
   }
-  function progress() {
+  async function progress() {
+    setCommitting(true);
     try {
       const next = saveAggregateProgress(doc, match.id, legs);
       const target = next.matches.find((item) => item.id === match.id)!;
       target.notes = notes;
       target.referee = referee;
-      onChange(
+      await persist(
         next,
         t("Save aggregate leg progress", "ذخیره پیشرفت بازی‌های رفت و برگشت"),
       );
-      onClose();
     } catch (failure) {
       setError(failure);
+    } finally {
+      setCommitting(false);
     }
   }
   return (
@@ -155,13 +206,37 @@ export function AggregateMatchControl({
           ? t("Edit result", "ویرایش نتیجه")
           : t("Enter result", "ثبت نتیجه")
       }
-      onClose={onClose}
+      onClose={requestClose}
     >
       {stale && <MatchEditConflictNotice />}
+      <MatchDraftNotice
+        restored={draft.restored}
+        conflict={draft.conflict}
+        onDiscard={draft.discard}
+      />
+      {closing && (
+        <MatchDraftExit
+          onContinue={() => setClosing(false)}
+          onKeep={
+            draftStore
+              ? () => {
+                  draft.keep();
+                  onClose();
+                }
+              : undefined
+          }
+          onDiscard={() => {
+            draft.finish();
+            onClose();
+          }}
+        />
+      )}
       <fieldset
         className="match-control-fieldset"
-        disabled={busy || stale}
-        aria-busy={busy}
+        disabled={
+          busy || committing || stale || Boolean(draft.conflict) || closing
+        }
+        aria-busy={busy || committing}
         onChange={() => setPending(undefined)}
       >
         <h3>{generatedMatchLabel(match, locale)}</h3>
@@ -360,7 +435,7 @@ export function AggregateMatchControl({
             <div className="button-row">
               <button
                 className="button danger"
-                onClick={() => commit(pending, true)}
+                onClick={() => void commit(pending, true, advancePending)}
               >
                 {t(
                   "Save correction and clear later matches",
@@ -380,7 +455,7 @@ export function AggregateMatchControl({
             <button
               className="button secondary"
               disabled={!!match.result || manual}
-              onClick={progress}
+              onClick={() => void progress()}
             >
               {t("Save leg progress", "ذخیره پیشرفت بازی")}
             </button>
@@ -391,7 +466,7 @@ export function AggregateMatchControl({
                 match.status === "bye" ||
                 match.status === "canceled"
               }
-              onClick={save}
+              onClick={() => save()}
             >
               {match.result
                 ? t("Save changes", "ذخیره تغییرات")
@@ -399,12 +474,38 @@ export function AggregateMatchControl({
             </button>
           </div>
         )}
-        <MatchLifecycle
-          tournament={doc}
-          match={match}
-          onChange={onChange}
-          onClose={onClose}
-        />
+        {onSaveResult && hasNextMatch && !pending && (
+          <div className="modal-actions">
+            <button
+              type="button"
+              className="button secondary"
+              onClick={() => save(true)}
+              disabled={
+                entrants.some((entrant) => !entrant) ||
+                match.status === "bye" ||
+                match.status === "canceled"
+              }
+            >
+              {t("Save and next match", "ذخیره و دیدار بعدی")}
+            </button>
+          </div>
+        )}
+        {draft.dirty && (
+          <p className="muted">
+            {t(
+              "Save or discard your edits before changing match status.",
+              "پیش از تغییر وضعیت دیدار، ویرایش‌ها را ذخیره یا لغو کنید.",
+            )}
+          </p>
+        )}
+        <fieldset disabled={draft.dirty} className="match-control-fieldset">
+          <MatchLifecycle
+            tournament={doc}
+            match={match}
+            onChange={onChange}
+            onClose={onClose}
+          />
+        </fieldset>
       </fieldset>
     </Modal>
   );

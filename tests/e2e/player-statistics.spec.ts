@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { readFile } from "node:fs/promises";
@@ -54,13 +55,8 @@ async function importFile(page: Page, data: Buffer, name = "players.json") {
   await expect(dialog).not.toBeVisible();
   await saved(page);
 }
-async function section(page: Page, name: string, fa = false) {
-  await page
-    .getByRole("navigation", {
-      name: fa ? "بخش‌های مسابقات" : "Tournament sections",
-    })
-    .getByRole("button", { name, exact: true })
-    .click();
+async function section(page: Page, name: string, _fa = false) {
+  await selectWorkspaceSection(page, name);
   if (name === "Share Center")
     await page.locator("details.share-advanced > summary").click();
 }

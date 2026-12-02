@@ -1,13 +1,14 @@
+import {
+  selectWorkspaceSection,
+  selectWorkspaceSectionWithKeyboard,
+} from "./workspace-navigation";
 import { expect, test, type Page } from "@playwright/test";
 import { createParticipant, createTournament } from "../../src/domain/types";
 import { generateStage } from "../../src/engine";
 
 const testSecret = "synthetic-inactivity-test-secret";
 async function section(page: Page, name: string) {
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name, exact: true })
-    .click();
+  await selectWorkspaceSection(page, name);
 }
 async function saved(page: Page) {
   await expect(page.locator(".save-status")).toHaveText("Saved locally");
@@ -27,13 +28,11 @@ async function protectedCup(page: Page) {
   const modal = page.getByRole("dialog", {
     name: "Bring a tournament into your studio",
   });
-  await modal
-    .locator('input[type="file"]')
-    .setInputFiles({
-      name: "cup.json",
-      mimeType: "application/json",
-      buffer: Buffer.from(JSON.stringify(doc)),
-    });
+  await modal.locator('input[type="file"]').setInputFiles({
+    name: "cup.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(doc)),
+  });
   await modal
     .getByRole("button", { name: "Preview import", exact: true })
     .click();
@@ -120,7 +119,7 @@ test("resets on user input but not incoming saves and respects an explicit off s
   await page
     .getByLabel("Private description", { exact: true })
     .fill("Active operator");
-  await section(other, "Theme Studio");
+  await selectWorkspaceSectionWithKeyboard(other, "Theme Studio");
   await page.clock.fastForward(40_000);
   await expect(page.locator(".workspace-page")).toBeVisible();
   await other
@@ -183,7 +182,11 @@ test("locks protected event overlays and does not reopen after a delayed encrypt
     .getByRole("button", { name: "Save settings", exact: true })
     .click();
   await expect(page.locator(".save-status")).toHaveText("Saving...");
-  await page.waitForFunction(() => typeof (window as unknown as { releaseEncryption?: () => void }).releaseEncryption === "function");
+  await page.waitForFunction(
+    () =>
+      typeof (window as unknown as { releaseEncryption?: () => void })
+        .releaseEncryption === "function",
+  );
   await page.clock.fastForward(61_000);
   await expect(page.locator(".workspace-page")).toHaveCount(0);
   await page.evaluate(() =>

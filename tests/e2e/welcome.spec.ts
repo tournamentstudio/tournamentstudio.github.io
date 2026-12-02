@@ -141,6 +141,10 @@ for (const locale of ["en", "fa"] as const) {
   test(`${locale} starter programs open editable settings without saving examples`, async ({
     page,
   }) => {
+    page.on("dialog", async (dialog) => {
+      expect(dialog.type()).toBe("beforeunload");
+      await dialog.accept();
+    });
     await setLanguage(page, locale);
     await page.setViewportSize({ width: 390, height: 900 });
     for (const [sport, count, format] of [
@@ -179,6 +183,14 @@ for (const locale of ["en", "fa"] as const) {
       ).toHaveValue(count);
     }
     await page.goto("/#/library");
+    const leave = page.getByRole("dialog", {
+      name: text(locale, "Leave unfinished work?", "خروج از کار ناتمام؟"),
+      exact: true,
+    });
+    await expect(leave).toBeVisible();
+    await leave
+      .getByRole("button", { name: text(locale, "Leave", "خروج"), exact: true })
+      .click();
     await expect(page.locator(".tournament-card")).toHaveCount(0);
     await expect(
       page.getByRole("heading", {

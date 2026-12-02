@@ -1,3 +1,7 @@
+import {
+  selectWorkspaceSection,
+  openDrawSections,
+} from "./workspace-navigation";
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import {
@@ -26,10 +30,7 @@ async function saved(page: Page) {
   await expect(page.locator(".workspace-fieldset")).not.toBeDisabled();
 }
 async function section(page: Page, name: string) {
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name, exact: true })
-    .click();
+  await selectWorkspaceSection(page, name);
   if (name === "Share Center") {
     const options = page.locator("details.share-advanced");
     await expect(options).toBeVisible();
@@ -95,6 +96,7 @@ async function configure(page: Page) {
   await page
     .getByRole("button", { name: "Configure knockout draw", exact: true })
     .click();
+  await openDrawSections(page);
 }
 
 test("previews restricted knockout slots, preserves BYEs, and transfers the generated draw", async ({
@@ -394,6 +396,7 @@ test("fits Persian knockout controls and long entrant names at 320 pixels", asyn
   await page
     .getByRole("button", { name: "تنظیم قرعه حذفی", exact: true })
     .click();
+  await openDrawSections(page);
   await page
     .getByRole("button", { name: "پر کردن گلدان‌ها با سید", exact: true })
     .click();

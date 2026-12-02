@@ -1,3 +1,7 @@
+import {
+  selectWorkspaceSection,
+  openDrawSections,
+} from "./workspace-navigation";
 import { expect, test, type Page } from "@playwright/test";
 import { createParticipant, createTournament } from "../../src/domain/types";
 
@@ -17,13 +21,11 @@ async function openDraw(page: Page, count = 8) {
   const dialog = page.getByRole("dialog", {
     name: "Bring a tournament into your studio",
   });
-  await dialog
-    .locator('input[type="file"]')
-    .setInputFiles({
-      name: "draw.json",
-      mimeType: "application/json",
-      buffer: Buffer.from(JSON.stringify(tournament)),
-    });
+  await dialog.locator('input[type="file"]').setInputFiles({
+    name: "draw.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(tournament)),
+  });
   await dialog
     .getByRole("button", { name: "Preview import", exact: true })
     .click();
@@ -32,13 +34,11 @@ async function openDraw(page: Page, count = 8) {
     .click();
   await expect(dialog).not.toBeVisible();
   await expect(page.locator(".save-status")).toHaveText("Saved locally");
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name: "Structure", exact: true })
-    .click();
+  await selectWorkspaceSection(page, "Structure");
   await page
     .getByRole("button", { name: "Configure knockout draw", exact: true })
     .click();
+  await openDrawSections(page);
   return page.locator(".knockout-draw-editor");
 }
 

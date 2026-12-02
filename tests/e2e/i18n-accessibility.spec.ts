@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
@@ -17,10 +18,7 @@ async function persianTournament(page: Page) {
   await expect(page.locator(".workspace-fieldset")).not.toBeDisabled();
 }
 async function section(page: Page, name: string) {
-  await page
-    .getByRole("navigation", { name: "بخش‌های مسابقات" })
-    .getByRole("button", { name, exact: true })
-    .click();
+  await selectWorkspaceSection(page, name);
   await expect(page.locator(".loading-state")).toHaveCount(0);
 }
 
@@ -56,6 +54,20 @@ test("Persian score errors and match labels survive keyboard control and reload"
   const lifecycle = dialog
     .locator("summary")
     .filter({ hasText: "بازگشایی یا تغییر وضعیت دیدار" });
+  const applyState = dialog.getByRole("button", {
+    name: "اعمال وضعیت دیدار",
+    exact: true,
+  });
+  await lifecycle.press("Enter");
+  await expect(applyState).toBeDisabled();
+  const discard = dialog.getByRole("button", {
+    name: "لغو ویرایش‌ها",
+    exact: true,
+  });
+  await discard.focus();
+  await discard.press("Enter");
+  await expect(applyState).toBeEnabled();
+  await lifecycle.press("Enter");
   const close = dialog.getByRole("button", { name: "بستن پنجره", exact: true });
   await lifecycle.focus();
   await page.keyboard.press("Tab");
@@ -63,10 +75,6 @@ test("Persian score errors and match labels survive keyboard control and reload"
   await page.keyboard.press("Shift+Tab");
   await expect(lifecycle).toBeFocused();
   await lifecycle.press("Enter");
-  const applyState = dialog.getByRole("button", {
-    name: "اعمال وضعیت دیدار",
-    exact: true,
-  });
   await expect(applyState).toBeVisible();
   await applyState.focus();
   await page.keyboard.press("Tab");

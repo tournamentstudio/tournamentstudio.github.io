@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Check, RotateCcw, ShieldCheck } from "lucide-react";
+import { ArrowRight, Check, RotateCcw, ShieldCheck } from "lucide-react";
 import type { Outcome, MatchResult } from "../domain/types";
 import { RefereeMode } from "./gol/RefereeMode";
 import { RunTimer } from "../timing/RunTimer";
@@ -23,6 +23,11 @@ import {
 } from "./AggregateMatchControl";
 import { MatchLifecycle } from "./MatchLifecycle";
 import { MatchEditConflictNotice } from "./MatchEditConflictNotice";
+import { standardMatchDraft } from "./match-drafts";
+import { useMatchEditorDraft } from "./use-match-drafts";
+import { MatchDraftExit, MatchDraftNotice } from "./MatchDraftNotice";
+import { SetScoreEditor } from "./SetScoreEditor";
+import { completeSetScores, setsWon } from "./set-score-rows";
 
 export function MatchControl(props: MatchControlProps) {
   const [editing, setEditing] = useState(() => ({
@@ -59,6 +64,9 @@ function StandardMatchControl({
   match,
   onChange,
   onClose,
+  onSaveResult,
+  hasNextMatch = false,
+  draftStore,
   busy = false,
   stale = false,
 }: MatchControlProps) {
@@ -66,38 +74,40 @@ function StandardMatchControl({
   const entrants = match.slots.map((s) =>
     doc.participants.find((p) => p.id === s.participantId),
   );
-  const [scores, setScores] = useState(
-    match.result?.scores ?? match.liveScores ?? match.slots.map(() => 0),
+  const draft = useMatchEditorDraft(
+    doc,
+    match,
+    standardMatchDraft(doc, match),
+    draftStore,
+    stale,
   );
-  const [outcome, setOutcome] = useState<Outcome>(
-    match.result?.outcome ?? "played",
-  );
-  const savedManualWinner =
-    doc.rules.scoring === "manual" ||
-    ["forfeit", "walkover", "no-show", "disqualified"].includes(
-      match.result?.outcome ?? "",
-    )
-      ? (match.result?.winnerIds[0] ?? "")
-      : "";
-  const [winner, setWinner] = useState(savedManualWinner);
-  const [sets, setSets] = useState(
-    (match.result?.sets ?? []).map((s) => s.join(":")).join("\n"),
-  );
-  const [notes, setNotes] = useState(match.notes ?? "");
-  const [referee, setReferee] = useState(match.referee ?? "");
+  const {
+    scores,
+    outcome,
+    winner,
+    sets,
+    notes,
+    referee,
+    recordFairPlay,
+    fairPlay,
+    metrics,
+  } = draft.values;
+  const setScores = (value: number[]) => draft.update({ scores: value });
+  const setOutcome = (value: Outcome) => draft.update({ outcome: value });
+  const setWinner = (value: string) => draft.update({ winner: value });
+  const setSets = (value: string) => draft.update({ sets: value });
+  const setNotes = (value: string) => draft.update({ notes: value });
+  const setReferee = (value: string) => draft.update({ referee: value });
+  const setRecordFairPlay = (value: boolean) =>
+    draft.update({ recordFairPlay: value });
+  const setFairPlay = (value: number[]) => draft.update({ fairPlay: value });
+  const setMetrics = (value: MetricValues) => draft.update({ metrics: value });
   const [error, setError] = useState<unknown>();
   const [pending, setPending] = useState<MatchResult>();
+  const [advancePending, setAdvancePending] = useState(false);
+  const [committing, setCommitting] = useState(false);
+  const [closing, setClosing] = useState(false);
   const [detailed, setDetailed] = useState(false);
-  const [recordFairPlay, setRecordFairPlay] = useState(
-    Boolean(match.result?.fairPlay) ||
-      doc.rules.tieBreakers.includes("fair-play"),
-  );
-  const [fairPlay, setFairPlay] = useState(
-    match.result?.fairPlay ?? match.slots.map(() => 0),
-  );
-  const [metrics, setMetrics] = useState<MetricValues>(
-    match.result?.metrics ?? {},
-  );
   const manualOutcome = [
     "forfeit",
     "walkover",
@@ -108,20 +118,7 @@ function StandardMatchControl({
   const setScoring = doc.rules.scoring === "sets" && !manualOutcome;
   let displayScores = scores;
   if (setScoring) {
-    const enteredSets = sets
-      .trim()
-      .split(/\n/)
-      .map((line) => line.split(":").map(Number));
-    displayScores = entrants.map(
-      (_, index) =>
-        enteredSets.filter(
-          (set) =>
-            set.length === entrants.length &&
-            set.every((value) => Number.isFinite(value) && value >= 0) &&
-            set[index] === Math.max(...set) &&
-            set.filter((value) => value === set[index]).length === 1,
-        ).length,
-    );
+    displayScores = setsWon(sets, entrants.length);
   }
   if (calculated) {
     try {
@@ -143,19 +140,45 @@ function StandardMatchControl({
   const impact = getCorrectionImpact(doc, match.id).filter(
     tournamentMatchEvidence(doc),
   );
-  function commit(result: MatchResult, confirmed = false) {
+  function requestClose() {
+    if (busy || committing) return;
+    if (draft.dirty) setClosing(true);
+    else onClose();
+  }
+  async function commit(
+    result: MatchResult,
+    confirmed = false,
+    advance = false,
+  ) {
+    setCommitting(true);
+    setError(undefined);
     try {
       const next = recordResult(doc, match.id, result, confirmed);
       const target = next.matches.find((m) => m.id === match.id)!;
       target.notes = notes;
       target.referee = referee;
-      onChange(next, t("Record match result", "ثبت نتیجه دیدار"));
-      onClose();
+      const action = t("Record match result", "ثبت نتیجه دیدار");
+      const saved = onSaveResult
+        ? await onSaveResult(next, action, advance)
+        : (onChange(next, action), true);
+      if (!saved) {
+        setError(
+          t(
+            "The result was not saved. Your draft is still here; review the save error and retry.",
+            "نتیجه ذخیره نشد. پیش‌نویس شما باقی است؛ خطای ذخیره را بررسی و دوباره تلاش کنید.",
+          ),
+        );
+        return;
+      }
+      draft.finish();
+      if (!advance || !onSaveResult) onClose();
     } catch (e) {
       setError(e);
+    } finally {
+      setCommitting(false);
     }
   }
-  function save() {
+  function save(advance = false) {
     try {
       const values = validateMetrics(
         doc.rules.metricDefinitions ?? [],
@@ -169,25 +192,7 @@ function StandardMatchControl({
             entrants.length,
           )
         : scores;
-      const setScores = sets.trim()
-        ? sets
-            .trim()
-            .split(/\n/)
-            .map((line) => line.split(":").map(Number))
-        : undefined;
-      if (
-        setScores?.some(
-          (s) =>
-            s.length !== entrants.length ||
-            s.some((n) => !Number.isFinite(n) || n < 0),
-        )
-      )
-        throw new Error(
-          t(
-            "Enter each set as scores separated by a colon, for example 21:18.",
-            "امتیاز هر ست را با دونقطه جدا کنید، مانند ۲۱:۱۸.",
-          ),
-        );
+      const setScores = completeSetScores(sets, entrants.length);
       let winnerIds: string[] = [];
       if (outcome !== "draw") {
         if (winner) winnerIds = [winner];
@@ -243,8 +248,10 @@ function StandardMatchControl({
               .length,
         );
       }
-      if (match.result && impact.length) setPending(result);
-      else commit(result);
+      if (match.result && impact.length) {
+        setPending(result);
+        setAdvancePending(advance);
+      } else void commit(result, false, advance);
     } catch (e) {
       setError(e);
     }
@@ -257,13 +264,37 @@ function StandardMatchControl({
           ? t("Edit result", "ویرایش نتیجه")
           : t("Enter result", "ثبت نتیجه")
       }
-      onClose={onClose}
+      onClose={requestClose}
     >
       {stale && <MatchEditConflictNotice />}
+      <MatchDraftNotice
+        restored={draft.restored}
+        conflict={draft.conflict}
+        onDiscard={draft.discard}
+      />
+      {closing && (
+        <MatchDraftExit
+          onContinue={() => setClosing(false)}
+          onKeep={
+            draftStore
+              ? () => {
+                  draft.keep();
+                  onClose();
+                }
+              : undefined
+          }
+          onDiscard={() => {
+            draft.finish();
+            onClose();
+          }}
+        />
+      )}
       <fieldset
         className="match-control-fieldset game-match-control"
-        disabled={busy || stale}
-        aria-busy={busy}
+        disabled={
+          busy || committing || stale || Boolean(draft.conflict) || closing
+        }
+        aria-busy={busy || committing}
         onChange={() => setPending(undefined)}
         data-sport={doc.sport}
         style={themeStyle(doc.theme)}
@@ -287,7 +318,7 @@ function StandardMatchControl({
         </div>
         <div className="match-modal-subtitle">
           {generatedMatchLabel(match, locale)} · {t("Round", "دور")}{" "}
-          {match.round}
+          {number(match.round)}
           {match.group && ` · ${groupLabel(match.group, locale)}`}
         </div>
         <ErrorText error={error} />
@@ -383,30 +414,17 @@ function StandardMatchControl({
         </div>
         {setScoring && (
           <div className="primary-set-entry">
-            <Field
-              label={t(
-                "Set scores (one set per line)",
-                "امتیاز ست‌ها (هر ست در یک خط)",
+            <SetScoreEditor
+              value={sets}
+              names={entrants.map(
+                (entrant) =>
+                  entrant?.name ?? t("Awaiting qualifier", "در انتظار صعود"),
               )}
-            >
-              <textarea
-                rows={3}
-                value={sets}
-                dir="ltr"
-                onChange={(event) => {
-                  setSets(event.target.value);
-                  setWinner("");
-                }}
-                placeholder="21:18"
-                aria-describedby="set-score-help"
-              />
-            </Field>
-            <p className="muted" id="set-score-help">
-              {t(
-                "Use the participant order shown above. For example, 21:18 on one line and 21:16 on the next. Sets won are calculated for you.",
-                "امتیازها را به ترتیب شرکت‌کنندگان بالا بنویسید؛ برای نمونه 21:18 در یک خط و 21:16 در خط بعد. تعداد ست‌های برده خودکار محاسبه می‌شود.",
-              )}
-            </p>
+              onChange={(value) => {
+                setSets(value);
+                setWinner("");
+              }}
+            />
           </div>
         )}
         {calculated && (
@@ -528,20 +546,14 @@ function StandardMatchControl({
               </>
             )}
             {!setScoring && (
-              <Field
-                label={t(
-                  "Set scores (one set per line)",
-                  "امتیاز ست‌ها (هر ست در یک خط)",
+              <SetScoreEditor
+                value={sets}
+                names={entrants.map(
+                  (entrant) =>
+                    entrant?.name ?? t("Awaiting qualifier", "در انتظار صعود"),
                 )}
-              >
-                <textarea
-                  rows={3}
-                  dir="ltr"
-                  value={sets}
-                  onChange={(e) => setSets(e.target.value)}
-                  placeholder="21:18"
-                />
-              </Field>
+                onChange={setSets}
+              />
             )}
             <Field label={t("Referee", "داور")}>
               <input
@@ -591,7 +603,7 @@ function StandardMatchControl({
               </button>
               <button
                 className="button danger"
-                onClick={() => commit(pending, true)}
+                onClick={() => void commit(pending, true, advancePending)}
               >
                 {t(
                   "Save correction and clear later matches",
@@ -606,26 +618,7 @@ function StandardMatchControl({
             <button
               className="button secondary"
               onClick={() => {
-                setScores(
-                  match.result?.scores ??
-                    match.liveScores ??
-                    match.slots.map(() => 0),
-                );
-                setOutcome(match.result?.outcome ?? "played");
-                setWinner(savedManualWinner);
-                setSets(
-                  (match.result?.sets ?? [])
-                    .map((set) => set.join(":"))
-                    .join("\n"),
-                );
-                setNotes(match.notes ?? "");
-                setReferee(match.referee ?? "");
-                setMetrics(match.result?.metrics ?? {});
-                setFairPlay(match.result?.fairPlay ?? match.slots.map(() => 0));
-                setRecordFairPlay(
-                  Boolean(match.result?.fairPlay) ||
-                    doc.rules.tieBreakers.includes("fair-play"),
-                );
+                draft.discard();
                 setError(undefined);
               }}
             >
@@ -639,21 +632,45 @@ function StandardMatchControl({
                 match.status === "bye" ||
                 match.status === "canceled"
               }
-              onClick={save}
+              onClick={() => save()}
             >
               <Check size={17} />
               {match.result
                 ? t("Save changes", "ذخیره تغییرات")
                 : t("Save result", "ذخیره نتیجه")}
             </button>
+            {onSaveResult && hasNextMatch && (
+              <button
+                className="button secondary"
+                disabled={
+                  entrants.some((entrant) => !entrant) ||
+                  match.status === "bye" ||
+                  match.status === "canceled"
+                }
+                onClick={() => save(true)}
+              >
+                {t("Save and next match", "ذخیره و دیدار بعدی")}
+                <ArrowRight size={17} />
+              </button>
+            )}
           </div>
         )}
-        <MatchLifecycle
-          tournament={doc}
-          match={match}
-          onChange={onChange}
-          onClose={onClose}
-        />
+        {draft.dirty && (
+          <p className="muted">
+            {t(
+              "Save or discard your edits before changing match status.",
+              "پیش از تغییر وضعیت دیدار، ویرایش‌ها را ذخیره یا لغو کنید.",
+            )}
+          </p>
+        )}
+        <fieldset disabled={draft.dirty} className="match-control-fieldset">
+          <MatchLifecycle
+            tournament={doc}
+            match={match}
+            onChange={onChange}
+            onClose={onClose}
+          />
+        </fieldset>
       </fieldset>
     </Modal>
   );

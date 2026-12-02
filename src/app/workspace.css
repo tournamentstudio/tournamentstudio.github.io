@@ -54,6 +54,41 @@
   min-width: 0;
   border-bottom: 0;
 }
+.match-desk-filters {
+  margin-block: 0 22px;
+  border-block: 1px solid var(--line);
+  padding-block: 12px;
+}
+.match-desk-filters > summary {
+  cursor: pointer;
+  min-height: 32px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.match-desk-filters > summary .badge {
+  margin-inline-start: 10px;
+}
+.match-desk-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 14px;
+  padding-block: 14px;
+}
+.match-desk-filter-grid .field {
+  min-width: 0;
+}
+.match-desk-filter-grid input,
+.match-desk-filter-grid select {
+  width: 100%;
+  min-width: 0;
+}
+.game-workspace .match-tile-foot {
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.game-workspace .match-tile-foot > time {
+  overflow-wrap: anywhere;
+}
 .workspace-section-picker {
   display: flex;
   align-items: center;
@@ -335,6 +370,25 @@
   }
 }
 @media (max-width: 480px) {
+  .game-workspace .workspace-heading {
+    padding-block: 12px;
+    gap: 10px;
+  }
+  .game-workspace .workspace-heading .workspace-breadcrumb,
+  .game-workspace .workspace-heading .game-identity {
+    display: none;
+  }
+  .game-workspace .workspace-title h1 {
+    font-size: 22px;
+    line-height: 1.45;
+  }
+  .game-workspace .workspace-heading > .button-row {
+    width: 100%;
+    gap: 6px;
+  }
+  .game-workspace .workspace-heading .button {
+    padding-inline: 10px;
+  }
   .workspace-section-picker {
     display: grid;
     gap: 6px;
@@ -342,6 +396,14 @@
   }
   .workspace-section-picker select {
     width: 100%;
+  }
+  .workspace-section-picker > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
   .game-workspace .workspace-metrics .stat-card {
     padding-inline: 12px;

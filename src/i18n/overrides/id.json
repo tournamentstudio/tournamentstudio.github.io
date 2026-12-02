@@ -162,5 +162,19 @@
   "Promotion places": "Kuota promosi",
   "Relegation places": "Kuota degradasi",
   "Second side": "Sisi kedua",
-  "Round {0}, match {1}": "Babak {0}, pertandingan {1}"
+  "Round {0}, match {1}": "Babak {0}, pertandingan {1}",
+  "Add set": "Tambah set",
+  "Court or resource": "Lapangan atau sumber daya",
+  "Enabled draw settings": "Pengaturan undian aktif",
+  "Match order": "Urutan pertandingan",
+  "Minimum matches per entrant": "Jumlah minimum pertandingan per peserta",
+  "Paste set scores": "Tempel skor set",
+  "Playing resources": "Lapangan, meja, atau ruangan",
+  "Remove set": "Hapus set",
+  "Round order": "Urutan babak",
+  "Save and next match": "Simpan dan buka pertandingan berikutnya",
+  "Seed pots": "Pot undian unggulan",
+  "Seeds and BYEs": "Unggulan dan bye",
+  "Set": "Set",
+  "Set scores": "Skor set"
 }

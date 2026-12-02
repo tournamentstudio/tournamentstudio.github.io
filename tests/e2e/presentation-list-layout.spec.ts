@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { expect, test, type Page } from "@playwright/test";
 import {
   createParticipant,
@@ -60,15 +61,7 @@ async function openTournament(page: Page, locale: Locale) {
   await expect(page.locator(".save-status")).toHaveText(
     text(locale, "Saved locally", "محلی ذخیره شد"),
   );
-  await page
-    .getByRole("navigation", {
-      name: text(locale, "Tournament sections", "بخش‌های مسابقات"),
-    })
-    .getByRole("button", {
-      name: text(locale, "Presentation", "نمایش"),
-      exact: true,
-    })
-    .click();
+  await selectWorkspaceSection(page, text(locale, "Presentation", "نمایش"));
   return doc;
 }
 

@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { mkdir } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
 import { createParticipant, createTournament } from "../../src/domain/types";
@@ -87,10 +88,7 @@ test("keeps Gol identity with a neutral theme and private state out of public ic
     "data-game-icon",
     "gol-ya-pooch",
   );
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name: "Matches", exact: true })
-    .click();
+  await selectWorkspaceSection(page, "Matches");
   await page.locator("button.match-tile.ready").first().click();
   const match = page.getByRole("dialog", {
     name: /^(Enter|Edit) result$/,

@@ -1,0 +1,17 @@
+.backup-due-list {
+  list-style: none;
+  padding: 0;
+  margin-block: 12px;
+}
+.backup-due-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding-block: 6px;
+}
+.backup-due-list bdi {
+  flex: 1 1 160px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

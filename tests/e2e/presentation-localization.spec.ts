@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { expect, test, type Page } from "@playwright/test";
 import {
   createParticipant,
@@ -148,15 +149,7 @@ for (const locale of ["en", "fa"] as const) {
     await expect(announcement).toContainText(
       `${names[0]}: ${(0).toLocaleString(locale)}`,
     );
-    await page
-      .getByRole("navigation", {
-        name: text(locale, "Tournament sections", "بخش‌های مسابقات"),
-      })
-      .getByRole("button", {
-        name: text(locale, "Matches", "دیدارها"),
-        exact: true,
-      })
-      .click();
+    await selectWorkspaceSection(page, text(locale, "Matches", "دیدارها"));
     await page.locator("button.match-tile.ready").first().click();
     const dialog = page.getByRole("dialog", {
       name: locale === "en" ? /^(Enter|Edit) result$/ : /^(ثبت|ویرایش) نتیجه$/,

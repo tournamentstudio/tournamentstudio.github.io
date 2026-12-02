@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { expect, test, type Page } from "@playwright/test";
 import {
   createParticipant,
@@ -83,10 +84,7 @@ async function openFixture(page: Page, tournament: Tournament) {
     .click();
   await expect(dialog).not.toBeVisible();
   await saved(page);
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name: "Structure", exact: true })
-    .click();
+  await selectWorkspaceSection(page, "Structure");
 }
 async function readDocument(page: Page): Promise<Tournament> {
   return page.evaluate(async () => {
@@ -213,10 +211,7 @@ test("connects graph ports by keyboard, persists node dragging and draws exact p
     ),
   ).toHaveLength(0);
   await page.reload();
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name: "Structure", exact: true })
-    .click();
+  await selectWorkspaceSection(page, "Structure");
   await selectStage(page, finals.id);
   expect(
     (await readDocument(page)).stages.find((stage) => stage.id === finals.id)!
@@ -373,10 +368,7 @@ test("rechecks stage removal after another tab records a result", async ({
   const operator = await context.newPage();
   await operator.goto(page.url());
   await saved(operator);
-  await operator
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name: "Matches", exact: true })
-    .click();
+  await selectWorkspaceSection(operator, "Matches");
   await operator.locator("button.match-tile.ready").first().click();
   const match = operator.getByRole("dialog", { name: /^(Enter|Edit) result$/ });
   await match.locator('.score-entry input[type="number"]').nth(0).fill("3");
@@ -415,10 +407,7 @@ test("adds a new entrant only after resetting and refreshing a root stage", asyn
   await saved(page);
   const original = await readDocument(page);
   expect(original.matches).toHaveLength(3);
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name: "Participants", exact: true })
-    .click();
+  await selectWorkspaceSection(page, "Participants");
   await page.getByRole("button", { name: "Add entrants", exact: true }).click();
   const add = page.getByRole("dialog", { name: "Add participants" });
   await add
@@ -436,10 +425,7 @@ test("adds a new entrant only after resetting and refreshing a root stage", asyn
   expect(newcomer).toBeDefined();
   expect(expanded.stages[0].participantIds).not.toContain(newcomer.id);
   expect(expanded.matches).toEqual(original.matches);
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name: "Structure", exact: true })
-    .click();
+  await selectWorkspaceSection(page, "Structure");
   await expect(
     page.getByRole("button", { name: "Refresh entrant list", exact: true }),
   ).toBeDisabled();

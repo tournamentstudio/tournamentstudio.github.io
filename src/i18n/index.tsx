@@ -9,7 +9,8 @@ export function useI18n() {
   return {
     locale,
     t: (en: string, fa: string) => translate(locale, en, fa),
-    number: (n: number) => new Intl.NumberFormat(localeTag(locale)).format(n),
+    number: (n: number, options?: Intl.NumberFormatOptions) =>
+      new Intl.NumberFormat(localeTag(locale), options).format(n),
     date: (v: string) =>
       new Date(v).toLocaleDateString(localeTag(locale), {
         month: "short",

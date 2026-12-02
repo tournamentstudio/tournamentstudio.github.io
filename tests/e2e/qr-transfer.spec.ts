@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { readFile } from "node:fs/promises";
 import { expect, test, type Page } from "@playwright/test";
 import QRCode from "qrcode";
@@ -245,10 +246,7 @@ test("exports numbered QR images and reconstructs out-of-order parts on a fresh 
     .getByRole("button", { name: "Save local copy", exact: true })
     .click();
   await expect(page.locator(".save-status")).toHaveText("Saved locally");
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name: "Share Center", exact: true })
-    .click();
+  await selectWorkspaceSection(page, "Share Center");
   await page.locator("details.share-advanced > summary").click();
   await page
     .getByRole("button", {

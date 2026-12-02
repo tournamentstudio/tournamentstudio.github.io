@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import {
@@ -58,10 +59,7 @@ async function open(page: Page, doc: Tournament) {
     .click();
   await expect(dialog).not.toBeVisible();
   await saved(page);
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name: "Structure", exact: true })
-    .click();
+  await selectWorkspaceSection(page, "Structure");
 }
 async function stored(page: Page): Promise<Tournament> {
   return page.evaluate(async () => {
@@ -144,10 +142,7 @@ test("routes actual first-round losers into another stage before the source fina
     matches.map((match) => match.slots[1].participantId),
   );
   await page.reload();
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name: "Structure", exact: true })
-    .click();
+  await selectWorkspaceSection(page, "Structure");
   await page
     .getByRole("combobox", { name: "Selected stage", exact: true })
     .selectOption("placement");

@@ -7,6 +7,7 @@ import {
 } from "../../src/domain/types";
 import { generateStage } from "../../src/engine";
 import { encodeCode } from "../../src/sharing";
+import { selectWorkspaceSectionWithKeyboard } from "./workspace-navigation";
 
 const title = "جام دانشگاه تهران Accessible competition";
 const names = [
@@ -50,14 +51,7 @@ async function selectSection(
   en: string,
   fa: string,
 ) {
-  const button = page
-    .getByRole("navigation", {
-      name: text(locale, "Tournament sections", "بخش‌های مسابقات"),
-    })
-    .getByRole("button", { name: text(locale, en, fa), exact: true });
-  await button.focus();
-  await button.press("Enter");
-  await expect(button).toHaveAttribute("aria-current", "page");
+  await selectWorkspaceSectionWithKeyboard(page, text(locale, en, fa));
   await expect(page.locator("#workspace-section")).toHaveAccessibleName(
     text(locale, en, fa),
   );
@@ -175,6 +169,15 @@ for (const locale of ["en", "fa"] as const) {
         ),
       ).toBeLessThanOrEqual(1);
       await page.keyboard.press("Escape");
+      const draftExit = dialog.locator(".match-draft-exit");
+      await expect(draftExit).toBeFocused();
+      const discard = draftExit.getByRole("button", {
+        name: text(locale, "Discard edits", "لغو ویرایش‌ها"),
+        exact: true,
+      });
+      await discard.focus();
+      await discard.press("Enter");
+      await expect(dialog).toHaveCount(0);
       await expect(
         page.locator("button.match-tile.ready").first(),
       ).toBeFocused();

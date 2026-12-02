@@ -56,6 +56,10 @@ export async function prepareTransfer(
       privateData ? base : publicProjection(base),
       privateData ? document : publicProjection(document),
     );
+    if (request.baseHash && request.baseHash !== patch.baseHash)
+      throw new Error(
+        "The selected recipient copy no longer matches this update. Review it again.",
+      );
     return {
       kind: "code",
       purpose: "update",

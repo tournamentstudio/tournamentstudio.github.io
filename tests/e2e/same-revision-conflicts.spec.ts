@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { expect, test, type Page } from "@playwright/test";
 import {
   createParticipant,
@@ -129,10 +130,7 @@ test("a stale score editor cannot overwrite a same-revision replacement", async 
   page,
 }) => {
   const original = await openTournament(page);
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name: "Matches", exact: true })
-    .click();
+  await selectWorkspaceSection(page, "Matches");
   await page.locator("button.match-tile.ready").first().click();
   const dialog = page.getByRole("dialog", {
     name: /^(Enter|Edit) result$/,
@@ -166,10 +164,7 @@ for (const variant of ["standard", "aggregate"] as const)
     page,
   }) => {
     const original = await openTournament(page, variant);
-    await page
-      .getByRole("navigation", { name: "Tournament sections" })
-      .getByRole("button", { name: "Matches", exact: true })
-      .click();
+    await selectWorkspaceSection(page, "Matches");
     await page.locator("button.match-tile.ready").first().click();
     const dialog = page.getByRole("dialog", {
       name:
@@ -221,6 +216,11 @@ for (const variant of ["standard", "aggregate"] as const)
     await dialog
       .getByRole("button", { name: "Close dialog", exact: true })
       .click();
+    await dialog
+      .locator(".match-draft-exit")
+      .getByRole("button", { name: "Discard edits", exact: true })
+      .click();
+    await expect(dialog).toHaveCount(0);
     await page.getByRole("button", { name: "Completed", exact: true }).click();
     await page.locator("button.match-tile.completed").first().click();
     await expect(dialog.getByRole("alert")).toHaveCount(0);
@@ -235,10 +235,7 @@ test("local referee saves preserve the open hand-entry session", async ({
   page,
 }) => {
   const original = await openTournament(page, "gol");
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name: "Matches", exact: true })
-    .click();
+  await selectWorkspaceSection(page, "Matches");
   await page.locator("button.match-tile.ready").first().click();
   const dialog = page.getByRole("dialog", {
     name: /^(Enter|Edit) result$/,

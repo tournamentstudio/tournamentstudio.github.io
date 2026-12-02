@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { expect, test, type BrowserContext, type Page } from "@playwright/test";
 
 const testSecret = "test-only-vault-secret";
@@ -8,10 +9,7 @@ async function saved(page: Page) {
 }
 
 async function section(page: Page, name: string) {
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name, exact: true })
-    .click();
+  await selectWorkspaceSection(page, name);
   if (name === "Share Center") {
     const options = page.locator("details.share-advanced");
     await expect(options).toBeVisible();
@@ -792,10 +790,7 @@ test("renders Persian navigation and mixed-script names on a mobile viewport", a
   await page.getByTestId("language-select").selectOption("fa");
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   await expect(page.locator("html")).toHaveAttribute("lang", "fa");
-  await page
-    .getByRole("navigation", { name: "بخش‌های مسابقات" })
-    .getByRole("button", { name: "دیدارها", exact: true })
-    .click();
+  await selectWorkspaceSection(page, "دیدارها");
   await expect(
     page.getByRole("heading", { name: "میز دیدارها", exact: true }),
   ).toBeVisible();

@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -83,13 +84,7 @@ async function stored(page: Page): Promise<Tournament> {
 }
 
 async function section(page: Page, locale: Locale, en: string, fa: string) {
-  await page
-    .locator(".workspace-tabs")
-    .getByRole("button", {
-      name: label(locale, en, fa),
-      exact: true,
-    })
-    .click();
+  await selectWorkspaceSection(page, label(locale, en, fa));
 }
 
 async function noOverflow(page: Page) {
@@ -153,6 +148,10 @@ test("all twenty languages update the interface and restore the saved selection"
   page,
 }) => {
   test.setTimeout(180000);
+  page.on("dialog", async (dialog) => {
+    expect(dialog.type()).toBe("beforeunload");
+    await dialog.accept();
+  });
   await page.goto("/#/create");
   await expect(
     page.getByTestId("language-select").locator("option"),

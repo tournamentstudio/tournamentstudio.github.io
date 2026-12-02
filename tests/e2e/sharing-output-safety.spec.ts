@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { expect, test, type Page } from "@playwright/test";
 import { createParticipant, createTournament } from "../../src/domain/types";
 import { decodeCode } from "../../src/sharing";
@@ -6,10 +7,7 @@ const testSecret = "synthetic-share-output-secret";
 const privateNote = "Referee-only import audit note";
 
 async function section(page: Page, name: string) {
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name, exact: true })
-    .click();
+  await selectWorkspaceSection(page, name);
   if (name === "Share Center") {
     const options = page.locator("details.share-advanced");
     await expect(options).toBeVisible();

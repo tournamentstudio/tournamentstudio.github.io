@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { join } from "node:path";
@@ -72,10 +73,7 @@ async function openExports(page: Page, t: Tournament) {
     .click();
   await expect(dialog).not.toBeVisible();
   await expect(page.locator(".save-status")).toHaveText("Saved locally");
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name: "Export Studio", exact: true })
-    .click();
+  await selectWorkspaceSection(page, "Export Studio");
   await expect(
     page.getByRole("heading", { name: "Graphics and slide files" }),
   ).toBeVisible();

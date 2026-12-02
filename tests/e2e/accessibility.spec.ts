@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
@@ -46,20 +47,14 @@ test("operator sections and score dialog pass automated AA checks", async ({
     "Presentation",
     "Share Center",
   ]) {
-    await page
-      .getByRole("navigation", { name: "Tournament sections" })
-      .getByRole("button", { name: section, exact: true })
-      .click();
+    await selectWorkspaceSection(page, section);
     await expect(page.locator(".loading-state")).toHaveCount(0);
     const result = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
       .analyze();
     expect(result.violations, `Accessibility in ${section}`).toEqual([]);
   }
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name: "Matches", exact: true })
-    .click();
+  await selectWorkspaceSection(page, "Matches");
   await page.locator("button.match-tile.ready").first().click();
   const dialog = page.getByRole("dialog", { name: /^(Enter|Edit) result$/ });
   await expect(dialog).toBeVisible();

@@ -1,3 +1,7 @@
+import {
+  selectWorkspaceSection,
+  openDrawSections,
+} from "./workspace-navigation";
 import { expect, test, type Page, type Locator } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import {
@@ -39,10 +43,7 @@ async function saved(page: Page) {
   await expect(page.locator(".workspace-fieldset")).not.toBeDisabled();
 }
 async function section(page: Page, name: string) {
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name, exact: true })
-    .click();
+  await selectWorkspaceSection(page, name);
   if (name === "Share Center") {
     const options = page.locator("details.share-advanced");
     await expect(options).toBeVisible();
@@ -104,6 +105,7 @@ async function configure(page: Page) {
   await page
     .getByRole("button", { name: "Configure knockout draw", exact: true })
     .click();
+  await openDrawSections(page);
 }
 async function addRule(page: Page, resourceId = "west") {
   await page
@@ -664,6 +666,7 @@ test("fits Persian venue rules and location entry at 320 pixels", async ({
   await page
     .getByRole("button", { name: "تنظیم قرعه حذفی", exact: true })
     .click();
+  await openDrawSections(page);
   await page
     .getByRole("button", { name: "افزودن محدودیت محل بازی", exact: true })
     .click();
@@ -717,11 +720,7 @@ test("fits Persian venue rules and location entry at 320 pixels", async ({
         (await readDocument(page)).stages[0].config.knockoutDraw?.version,
     )
     .toBe(6);
-  await page
-    .getByRole("navigation")
-    .filter({ has: page.getByRole("button", { name: "برنامه", exact: true }) })
-    .getByRole("button", { name: "برنامه", exact: true })
-    .click();
+  await selectWorkspaceSection(page, "برنامه");
   const resource = page.locator(".resource-edit").first();
   await expect(
     resource.getByLabel("عرض جغرافیایی محل بازی", { exact: true }),

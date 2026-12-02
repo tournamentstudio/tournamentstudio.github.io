@@ -116,5 +116,21 @@
   "Bye": "BYE (wolny los)",
   "A selected source outcome contains no entrants. A bye has no loser.": "Wybrany wynik źródłowy nie zawiera uczestników. Wolny los (BYE) nie ma przegranego.",
   "Entrants eliminated in the same round play placement matches until every final position is decided. Empty slots remain byes. This adds matches to the schedule; geographic third-place rules still target only the third-place match.": "Uczestnicy wyeliminowani w tej samej rundzie grają o miejsca aż do ustalenia wszystkich pozycji końcowych. Puste miejsca pozostają wolnymi losami (BYE). Te mecze powiększają harmonogram; geograficzne zasady trzeciego miejsca dotyczą wyłącznie meczu o trzecie miejsce.",
-  "Select actual source matches in qualification order. Winners or losers qualify after those matches have decisive results, even while other source matches continue. Multi-entrant matches can supply several qualifiers. A bye has no loser.": "Wybierz mecze źródłowe w kolejności kwalifikacji. Zwycięzcy lub przegrani awansują po rozstrzygnięciu tych meczów, nawet jeśli inne jeszcze trwają. Mecze wieloosobowe mogą wyłonić kilku awansujących. Wolny los (BYE) nie ma przegranego."
+  "Select actual source matches in qualification order. Winners or losers qualify after those matches have decisive results, even while other source matches continue. Multi-entrant matches can supply several qualifiers. A bye has no loser.": "Wybierz mecze źródłowe w kolejności kwalifikacji. Zwycięzcy lub przegrani awansują po rozstrzygnięciu tych meczów, nawet jeśli inne jeszcze trwają. Mecze wieloosobowe mogą wyłonić kilku awansujących. Wolny los (BYE) nie ma przegranego.",
+  "Add set": "Dodaj set",
+  "Court or resource": "Kort lub zasób",
+  "Enabled draw settings": "Aktywne ustawienia losowania",
+  "Match order": "Kolejność meczów",
+  "Minimum matches per entrant": "Minimalna liczba meczów na uczestnika",
+  "Paste set scores": "Wklej wyniki setów",
+  "Playing resources": "Korty, stoły lub sale",
+  "Remove set": "Usuń set",
+  "Round order": "Kolejność rund",
+  "Save and next match": "Zapisz i przejdź do następnego meczu",
+  "Seed pots": "Koszyki rozstawienia",
+  "Seeds and BYEs": "Rozstawienie i wolne losy",
+  "Set": "Set",
+  "Set scores": "Wyniki setów",
+  "Sets, one pair per line (21,15)": "Sety, po dwa wyniki w wierszu (21,15)",
+  "Sets, referee, and private notes": "Sety, sędzia i notatki prywatne"
 }

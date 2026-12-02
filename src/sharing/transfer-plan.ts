@@ -9,6 +9,7 @@ export interface TransferRequest {
   method: "link" | "code" | "file";
   secret?: string;
   baseRevision: number;
+  baseHash?: string;
 }
 export interface TransferPlan {
   method: "link" | "code" | "file";

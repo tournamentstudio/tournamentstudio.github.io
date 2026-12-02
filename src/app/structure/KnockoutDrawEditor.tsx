@@ -11,6 +11,7 @@ import { useDrawPreview } from "../../workers/use-draw-preview";
 import { DrawCeremony } from "./DrawCeremony";
 import { useI18n } from "../../i18n";
 import { DrawPots } from "./DrawPots";
+import { DrawOptionGroup } from "./DrawOptionGroup";
 import { KnockoutRestrictions } from "./KnockoutRestrictions";
 import { KnockoutSeparationPreview } from "./KnockoutSeparationPreview";
 import { KnockoutLosersRestrictions } from "./KnockoutLosersRestrictions";
@@ -25,6 +26,7 @@ import { AutomaticVenueAssistant } from "./AutomaticVenueAssistant";
 import { ProtectedSlotsEditor } from "./ProtectedSlotsEditor";
 import { greatCircleDistanceKm } from "../../engine/geographic-distance";
 import "./draw.css";
+import "./draw-options.css";
 
 interface Props {
   tournament: Tournament;
@@ -87,6 +89,24 @@ export function KnockoutDrawEditor({
     );
   const bracketSize = 2 ** Math.ceil(Math.log2(Math.max(2, entrants.length)));
   const byeCount = bracketSize - entrants.length;
+  const affiliations =
+    !!value &&
+    (value.restrictions.length > 0 ||
+      ("separation" in value && value.separation.length > 0) ||
+      ("losersSeparation" in value && value.losersSeparation.length > 0) ||
+      ("finalsSeparation" in value && value.finalsSeparation.length > 0));
+  const distance = !!value && "distance" in value && !!value.distance;
+  const venues =
+    !!value && "venueRules" in value && value.venueRules.length > 0;
+  const seeds =
+    !!value && (value.protectedSeeds > 0 || !!value.fixedSlots?.length);
+  const enabledSettings = [
+    ...(value?.pots.length ? [t("Seed pots", "گلدان‌های سید")] : []),
+    ...(affiliations ? [t("Region and organization", "منطقه و سازمان")] : []),
+    ...(distance ? [t("Geographic distance", "فاصله جغرافیایی")] : []),
+    ...(venues ? [t("Venues", "محل‌های بازی")] : []),
+    ...(seeds ? [t("Protected positions", "جایگاه‌های محافظت‌شده")] : []),
+  ];
   return (
     <section
       className="knockout-draw-editor"
@@ -154,6 +174,18 @@ export function KnockoutDrawEditor({
           </div>
         ) : (
           <>
+            <div className="draw-settings-summary" role="status">
+              <strong>{t("Enabled draw settings", "تنظیمات فعال قرعه")}</strong>
+              {enabledSettings.length ? (
+                <ul>
+                  {enabledSettings.map((label) => (
+                    <li key={label}>{label}</li>
+                  ))}
+                </ul>
+              ) : (
+                <p>{t("No extra restrictions", "بدون محدودیت اضافه")}</p>
+              )}
+            </div>
             <Notice>
               {stage.format === "double-elimination"
                 ? t(
@@ -165,98 +197,131 @@ export function KnockoutDrawEditor({
                     "جداسازی دورهای برندگان و دیدار رده‌بندی را مستقل انتخاب کنید. گلدان‌ها فقط دیدارهای آغازین را محدود می‌کنند. هیچ قانونی خودکار کنار گذاشته نمی‌شود.",
                   )}
             </Notice>
-            <p className="muted">
-              {t(
-                "Each opening match accepts at most one entrant from a pot. Assign every active entrant to one pot, or leave all pots empty to use region and organization rules alone.",
-                "هر دیدار آغازین حداکثر یک شرکت‌کننده از هر گلدان دارد. همه شرکت‌کنندگان فعال را در یک گلدان قرار دهید؛ برای استفاده فقط از محدودیت منطقه و سازمان، همه گلدان‌ها را حذف کنید.",
-              )}
-            </p>
-            <DrawPots
-              value={value}
-              entrants={entrants}
-              groupCount={bracketSize / 2}
-              summaryLabel={t("Opening matches", "دیدارهای آغازین")}
-              sourcesReady={!sourcePreview || sourcePreview.ready}
-              onChange={onDraft}
-            />
-            <KnockoutRestrictions
-              value={value}
-              bracketSize={bracketSize}
-              onChange={onDraft}
-            />
-            {stage.format === "double-elimination" && (
-              <KnockoutLosersRestrictions
+            <DrawOptionGroup
+              label={t("Seed pots", "گلدان‌های سید")}
+              initiallyOpen
+            >
+              <p className="muted">
+                {t(
+                  "Each opening match accepts at most one entrant from a pot. Assign every active entrant to one pot, or leave all pots empty to use region and organization rules alone.",
+                  "هر دیدار آغازین حداکثر یک شرکت‌کننده از هر گلدان دارد. همه شرکت‌کنندگان فعال را در یک گلدان قرار دهید؛ برای استفاده فقط از محدودیت منطقه و سازمان، همه گلدان‌ها را حذف کنید.",
+                )}
+              </p>
+              <DrawPots
+                value={value}
+                entrants={entrants}
+                groupCount={bracketSize / 2}
+                summaryLabel={t("Opening matches", "دیدارهای آغازین")}
+                sourcesReady={!sourcePreview || sourcePreview.ready}
+                onChange={onDraft}
+              />
+            </DrawOptionGroup>
+            <DrawOptionGroup
+              label={t("Region and organization", "منطقه و سازمان")}
+              initiallyOpen={affiliations}
+            >
+              <KnockoutRestrictions
                 value={value}
                 bracketSize={bracketSize}
                 onChange={onDraft}
               />
-            )}
-            <KnockoutFinalsRestrictions
-              value={value}
-              stage={stage}
-              entrantCount={entrants.length}
-              onChange={onDraft}
-            />
-            <KnockoutDistanceRestrictions
-              value={value}
-              stage={stage}
-              entrantCount={entrants.length}
-              onChange={onDraft}
-            />
-            <KnockoutVenueRestrictions
-              value={value}
-              stage={stage}
-              entrantCount={entrants.length}
-              resources={tournament.schedule.resources}
-              onChange={onDraft}
-            />
-            <AutomaticVenueAssistant
-              tournament={draftDocument}
-              stage={stage}
-              value={value}
-              entrantCount={entrants.length}
-              onChange={onDraft}
-            />
-            <p className="muted">
-              {t(
-                "Round numbers count every bracket round, including rounds with BYEs. Preview validates the current entrant labels; changing labels after a draw does not move saved matches.",
-                "شماره دور، همه دورهای جدول از جمله دورهای دارای استراحت را می‌شمارد. پیش‌نمایش، نام‌های فعلی منطقه و سازمان را بررسی می‌کند؛ تغییر این نام‌ها پس از قرعه، دیدارهای ذخیره‌شده را جابه‌جا نمی‌کند.",
+              {stage.format === "double-elimination" && (
+                <KnockoutLosersRestrictions
+                  value={value}
+                  bracketSize={bracketSize}
+                  onChange={onDraft}
+                />
               )}
-            </p>
-            <Field
-              label={t("Protected seed positions", "جایگاه‌های سید محافظت‌شده")}
-            >
-              <input
-                type="number"
-                min={0}
-                max={entrants.length || 512}
-                value={value.protectedSeeds}
-                onChange={(event) => {
-                  const count = Number(event.target.value);
-                  if (Number.isInteger(count) && count >= 0 && count <= 512)
-                    onDraft({ ...value, protectedSeeds: count });
-                }}
+              <KnockoutFinalsRestrictions
+                value={value}
+                stage={stage}
+                entrantCount={entrants.length}
+                onChange={onDraft}
               />
-            </Field>
-            <p className="muted">
-              {t(
-                "Protect the first N entrants in the selected seeding order at their standard bracket positions. Other entrants may move to satisfy restrictions. Fixed slots from stage connections always stay fixed.",
-                "جایگاه استاندارد N شرکت‌کننده نخست در ترتیب سیدبندی انتخاب‌شده را حفظ کنید. دیگران ممکن است برای رعایت محدودیت‌ها جابه‌جا شوند. جایگاه‌های ثابت اتصال‌های مراحل همیشه حفظ می‌شوند.",
-              )}
-            </p>
-            {entrants.length > 1 && (
-              <ProtectedSlotsEditor value={value} entrants={entrants} size={bracketSize} onChange={onDraft} />
-            )}
-            {entrants.length > 1 && (
-              <Notice>
-                {t("Automatic BYEs", "استراحت‌های خودکار")}:{" "}
-                {byeCount.toLocaleString(locale)}.{" "}
+            </DrawOptionGroup>
+            <DrawOptionGroup
+              label={t("Geographic distance", "فاصله جغرافیایی")}
+              initiallyOpen={distance}
+            >
+              <KnockoutDistanceRestrictions
+                value={value}
+                stage={stage}
+                entrantCount={entrants.length}
+                onChange={onDraft}
+              />
+            </DrawOptionGroup>
+            <DrawOptionGroup
+              label={t("Venues", "محل‌های بازی")}
+              initiallyOpen={venues}
+            >
+              <KnockoutVenueRestrictions
+                value={value}
+                stage={stage}
+                entrantCount={entrants.length}
+                resources={tournament.schedule.resources}
+                onChange={onDraft}
+              />
+              <AutomaticVenueAssistant
+                tournament={draftDocument}
+                stage={stage}
+                value={value}
+                entrantCount={entrants.length}
+                onChange={onDraft}
+              />
+            </DrawOptionGroup>
+            <DrawOptionGroup
+              label={t("Seeds and BYEs", "سیدها و استراحت‌ها")}
+              initiallyOpen={seeds}
+            >
+              <p className="muted">
                 {t(
-                  "BYEs go to the first entrants in the selected seeding order. Their positions can move unless protected or fixed. No extra BYEs are added to avoid a restriction.",
-                  "استراحت به شرکت‌کنندگان نخست در ترتیب سیدبندی انتخاب‌شده می‌رسد. جایگاه آن‌ها در صورت ثابت یا محافظت‌شده نبودن قابل جابه‌جایی است. برای دور زدن محدودیت، استراحت اضافه ساخته نمی‌شود.",
+                  "Round numbers count every bracket round, including rounds with BYEs. Preview validates the current entrant labels; changing labels after a draw does not move saved matches.",
+                  "شماره دور، همه دورهای جدول از جمله دورهای دارای استراحت را می‌شمارد. پیش‌نمایش، نام‌های فعلی منطقه و سازمان را بررسی می‌کند؛ تغییر این نام‌ها پس از قرعه، دیدارهای ذخیره‌شده را جابه‌جا نمی‌کند.",
                 )}
-              </Notice>
-            )}
+              </p>
+              <Field
+                label={t(
+                  "Protected seed positions",
+                  "جایگاه‌های سید محافظت‌شده",
+                )}
+              >
+                <input
+                  type="number"
+                  min={0}
+                  max={entrants.length || 512}
+                  value={value.protectedSeeds}
+                  onChange={(event) => {
+                    const count = Number(event.target.value);
+                    if (Number.isInteger(count) && count >= 0 && count <= 512)
+                      onDraft({ ...value, protectedSeeds: count });
+                  }}
+                />
+              </Field>
+              <p className="muted">
+                {t(
+                  "Protect the first N entrants in the selected seeding order at their standard bracket positions. Other entrants may move to satisfy restrictions. Fixed slots from stage connections always stay fixed.",
+                  "جایگاه استاندارد N شرکت‌کننده نخست در ترتیب سیدبندی انتخاب‌شده را حفظ کنید. دیگران ممکن است برای رعایت محدودیت‌ها جابه‌جا شوند. جایگاه‌های ثابت اتصال‌های مراحل همیشه حفظ می‌شوند.",
+                )}
+              </p>
+              {entrants.length > 1 && (
+                <ProtectedSlotsEditor
+                  value={value}
+                  entrants={entrants}
+                  size={bracketSize}
+                  onChange={onDraft}
+                />
+              )}
+              {entrants.length > 1 && (
+                <Notice>
+                  {t("Automatic BYEs", "استراحت‌های خودکار")}:{" "}
+                  {byeCount.toLocaleString(locale)}.{" "}
+                  {t(
+                    "BYEs go to the first entrants in the selected seeding order. Their positions can move unless protected or fixed. No extra BYEs are added to avoid a restriction.",
+                    "استراحت به شرکت‌کنندگان نخست در ترتیب سیدبندی انتخاب‌شده می‌رسد. جایگاه آن‌ها در صورت ثابت یا محافظت‌شده نبودن قابل جابه‌جایی است. برای دور زدن محدودیت، استراحت اضافه ساخته نمی‌شود.",
+                  )}
+                </Notice>
+              )}
+            </DrawOptionGroup>
             <button className="text-button" onClick={() => onDraft(null)}>
               <RotateCcw size={15} />
               {t("Use standard draw", "استفاده از قرعه معمول")}

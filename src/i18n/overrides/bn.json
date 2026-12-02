@@ -162,5 +162,20 @@
   "Promotion places": "উচ্চ বিভাগে উত্তরণের স্থানসংখ্যা",
   "Relegation places": "নিম্ন বিভাগে অবনমনের স্থানসংখ্যা",
   "Second side": "দ্বিতীয় পক্ষ",
-  "Round {0}, match {1}": "রাউন্ড {0}, ম্যাচ {1}"
+  "Round {0}, match {1}": "রাউন্ড {0}, ম্যাচ {1}",
+  "Add set": "সেট যোগ করুন",
+  "Court or resource": "কোর্ট বা রিসোর্স",
+  "Enabled draw settings": "সক্রিয় ড্র সেটিংস",
+  "Every participant plays everyone else once. Results determine the standings.": "প্রত্যেক অংশগ্রহণকারী অন্য সবার বিরুদ্ধে একবার খেলে। ফলাফল দিয়ে র‍্যাঙ্কিং নির্ধারিত হয়।",
+  "Match order": "ম্যাচের ক্রম",
+  "Minimum matches per entrant": "প্রতি অংশগ্রহণকারীর ন্যূনতম ম্যাচ",
+  "Paste set scores": "সেটের স্কোর পেস্ট করুন",
+  "Playing resources": "কোর্ট, টেবিল বা কক্ষ",
+  "Remove set": "সেট সরান",
+  "Round order": "রাউন্ডের ক্রম",
+  "Save and next match": "সংরক্ষণ করে পরের ম্যাচে যান",
+  "Seed pots": "সিডভিত্তিক ড্র পট",
+  "Seeds and BYEs": "সিডিং ও বাই",
+  "Set": "সেট",
+  "Set scores": "সেটের স্কোর"
 }

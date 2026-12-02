@@ -266,11 +266,15 @@ for (const fa of [false, true]) {
     const dialog = page.getByRole("dialog", {
       name: label("Enter result", "ثبت نتیجه"),
     });
-    const sets = dialog.getByLabel(
-      label("Set scores (one set per line)", "امتیاز ست‌ها (هر ست در یک خط)"),
-    );
-    await expect(sets).toBeVisible();
-    await sets.fill("21:18\n21:16");
+    const rows = dialog.locator(".set-score-row");
+    await expect(rows).toHaveCount(1);
+    await rows.first().getByRole("spinbutton").nth(0).fill("21");
+    await rows.first().getByRole("spinbutton").nth(1).fill("18");
+    await dialog
+      .getByRole("button", { name: label("Add set", "افزودن ست"), exact: true })
+      .click();
+    await rows.nth(1).getByRole("spinbutton").nth(0).fill("21");
+    await rows.nth(1).getByRole("spinbutton").nth(1).fill("16");
     const scores = dialog.locator(".score-entry input");
     await expect(scores.nth(0)).toHaveValue("2");
     await expect(scores.nth(1)).toHaveValue("0");

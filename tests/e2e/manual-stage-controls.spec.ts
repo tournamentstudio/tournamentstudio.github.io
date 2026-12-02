@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import {
@@ -44,10 +45,7 @@ async function open(page: Page, doc: Tournament) {
     .click();
   await expect(dialog).not.toBeVisible();
   await expect(page.locator(".save-status")).toHaveText("Saved locally");
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name: "Structure", exact: true })
-    .click();
+  await selectWorkspaceSection(page, "Structure");
 }
 async function stored(page: Page): Promise<Tournament> {
   return page.evaluate(async () => {

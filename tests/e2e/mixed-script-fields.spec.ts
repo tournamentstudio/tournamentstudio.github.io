@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
 type Locale = "en" | "fa";
@@ -15,12 +16,7 @@ async function switchLanguage(page: Page, current: Locale) {
 }
 
 async function section(page: Page, locale: Locale, en: string, fa: string) {
-  await page
-    .getByRole("navigation", {
-      name: label(locale, "Tournament sections", "بخش‌های مسابقات"),
-    })
-    .getByRole("button", { name: label(locale, en, fa), exact: true })
-    .click();
+  await selectWorkspaceSection(page, label(locale, en, fa));
 }
 
 async function fieldDirection(

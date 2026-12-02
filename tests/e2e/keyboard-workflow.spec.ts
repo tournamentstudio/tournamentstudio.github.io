@@ -3,6 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { createParticipant, createTournament } from "../../src/domain/types";
 import { generateStage } from "../../src/engine";
 import { encodeCode } from "../../src/sharing";
+import { selectWorkspaceSectionWithKeyboard } from "./workspace-navigation";
 
 async function tabTo(page: Page, target: Locator, limit = 120) {
   const visited = new Set<string>();
@@ -19,11 +20,7 @@ async function tabTo(page: Page, target: Locator, limit = 120) {
   await expect(target, `Tab stops: ${[...visited].join("\n")}`).toBeFocused();
 }
 async function section(page: Page, name: string) {
-  const target = page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name, exact: true });
-  await target.focus();
-  await target.press("Enter");
+  await selectWorkspaceSectionWithKeyboard(page, name);
   await expect(page.locator(".loading-state")).toHaveCount(0);
 }
 test("keyboard creates, scores, saves a theme and controls presentation focus", async ({

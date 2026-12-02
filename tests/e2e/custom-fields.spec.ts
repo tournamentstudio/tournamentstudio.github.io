@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { readFile } from "node:fs/promises";
@@ -39,12 +40,7 @@ function fixture() {
   return generateStage(doc, doc.stages[0].id);
 }
 async function fields(page: Page, persian = false) {
-  await page
-    .getByRole("navigation", {
-      name: persian ? "بخش‌های مسابقات" : "Tournament sections",
-    })
-    .getByRole("button", { name: persian ? "قوانین" : "Rules", exact: true })
-    .click();
+  await selectWorkspaceSection(page, persian ? "قوانین" : "Rules");
   const studio = page.locator(".custom-fields-studio");
   await studio.locator("summary").click();
   return studio;
@@ -169,10 +165,7 @@ test("exports only explicitly public fields and reconstructs them in an independ
     "رقابت برای همه <script>text only</script>",
   );
   await expect(page.locator(".workspace-fieldset")).not.toBeDisabled();
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name: "Share Center", exact: true })
-    .click();
+  await selectWorkspaceSection(page, "Share Center");
   await page.locator("details.share-advanced > summary").click();
   const downloading = page.waitForEvent("download");
   await page

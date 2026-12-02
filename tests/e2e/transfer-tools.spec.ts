@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { readFile } from "node:fs/promises";
 import { expect, test, type Page } from "@playwright/test";
 import { createParticipant, createTournament } from "../../src/domain/types";
@@ -10,10 +11,7 @@ async function saved(page: Page) {
   await expect(page.locator(".workspace-fieldset")).not.toBeDisabled();
 }
 async function section(page: Page, name: string) {
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name, exact: true })
-    .click();
+  await selectWorkspaceSection(page, name);
   if (name === "Share Center") {
     const options = page.locator("details.share-advanced");
     await expect(options).toBeVisible();
@@ -227,7 +225,7 @@ test("remembers local backup reminder preferences and clears reminders after a c
     .getByLabel("Backup reminder interval", { exact: true })
     .selectOption("3");
   await expect(
-    page.getByText("1 tournaments need a backup", { exact: true }),
+    page.getByText("Backups needed: 1", { exact: true }),
   ).toBeVisible();
   await page.reload();
   await expect(enabled).toBeChecked();
@@ -243,7 +241,7 @@ test("remembers local backup reminder preferences and clears reminders after a c
     .click();
   await download;
   await expect(
-    page.getByText("1 tournaments need a backup", { exact: true }),
+    page.getByText("Backups needed: 1", { exact: true }),
   ).toHaveCount(0);
   await page.getByRole("link", { name: "Storage health", exact: true }).click();
   await expect(

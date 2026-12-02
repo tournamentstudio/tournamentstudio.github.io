@@ -1,3 +1,7 @@
+import {
+  selectWorkspaceSection,
+  openDrawSections,
+} from "./workspace-navigation";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import {
@@ -40,10 +44,7 @@ async function saved(page: Page) {
   await expect(page.locator(".workspace-fieldset")).not.toBeDisabled();
 }
 async function section(page: Page, name: string) {
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name, exact: true })
-    .click();
+  await selectWorkspaceSection(page, name);
   if (name === "Share Center") {
     const options = page.locator("details.share-advanced");
     await expect(options).toBeVisible();
@@ -105,6 +106,7 @@ async function assistant(page: Page, configure = true) {
     await page
       .getByRole("button", { name: "Configure knockout draw", exact: true })
       .click();
+  await openDrawSections(page);
   const panel = page.locator(".automatic-venue-assistant");
   await panel.locator(":scope > summary").click();
   return panel;
@@ -628,6 +630,7 @@ test("fits Persian automatic venue selection and previews at 320 pixels", async 
   await page
     .getByRole("button", { name: "تنظیم قرعه حذفی", exact: true })
     .click();
+  await openDrawSections(page);
   const panel = page.locator(".automatic-venue-assistant");
   await panel.locator(":scope > summary").click();
   await panel

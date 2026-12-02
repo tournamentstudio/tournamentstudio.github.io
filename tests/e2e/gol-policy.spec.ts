@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { expect, test, type Page } from "@playwright/test";
 import { createParticipant, createTournament } from "../../src/domain/types";
 import { defaultGolPolicy } from "../../src/domain/gol";
@@ -45,10 +46,7 @@ async function openGol(page: Page, target = false) {
   await expect(page.locator(".save-status")).toHaveText("Saved locally");
 }
 async function section(page: Page, name: string) {
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name, exact: true })
-    .click();
+  await selectWorkspaceSection(page, name);
 }
 async function referee(page: Page, live = false) {
   await section(page, "Matches");

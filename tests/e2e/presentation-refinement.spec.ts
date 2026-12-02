@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { expect, test } from "@playwright/test";
 import { createParticipant, createTournament } from "../../src/domain/types";
 import { generateStage } from "../../src/engine";
@@ -30,12 +31,7 @@ for (const locale of ["en", "fa"] as const)
     const saved = () =>
       expect(page.locator(".workspace-fieldset")).not.toBeDisabled();
     await saved();
-    await page
-      .getByRole("navigation", {
-        name: t("Tournament sections", "بخش‌های مسابقات"),
-      })
-      .getByRole("button", { name: t("Presentation", "نمایش"), exact: true })
-      .click();
+    await selectWorkspaceSection(page, t("Presentation", "نمایش"));
     const scene = page.locator(".scene-editor").first();
     const title = scene.getByLabel(t("Title", "عنوان"), { exact: true });
     await expect(title).toBeVisible();
@@ -70,12 +66,7 @@ for (const locale of ["en", "fa"] as const)
     );
     await saved();
     await page.reload();
-    await page
-      .getByRole("navigation", {
-        name: t("Tournament sections", "بخش‌های مسابقات"),
-      })
-      .getByRole("button", { name: t("Presentation", "نمایش"), exact: true })
-      .click();
+    await selectWorkspaceSection(page, t("Presentation", "نمایش"));
     await expect(sponsorName).toHaveValue("Sun Partners / همراهان آفتاب");
     await expect(title).toHaveValue("Final session / بخش پایانی");
   });

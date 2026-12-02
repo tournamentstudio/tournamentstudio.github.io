@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { expect, test, type Page } from "@playwright/test";
 import { createParticipant, createTournament } from "../../src/domain/types";
 import { generateStage } from "../../src/engine";
@@ -57,15 +58,10 @@ async function fixture(page: Page, locale: Locale) {
   await expect(page.locator(".save-status")).toHaveText(
     words(locale, "Saved locally", "محلی ذخیره شد"),
   );
-  await page
-    .getByRole("navigation", {
-      name: words(locale, "Tournament sections", "بخش‌های مسابقات"),
-    })
-    .getByRole("button", {
-      name: words(locale, "Share Center", "مرکز اشتراک"),
-      exact: true,
-    })
-    .click();
+  await selectWorkspaceSection(
+    page,
+    words(locale, "Share Center", "مرکز اشتراک"),
+  );
   await expect(
     page.getByRole("heading", {
       name: words(locale, "Share and back up", "اشتراک و پشتیبان‌گیری"),

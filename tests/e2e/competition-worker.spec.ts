@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { expect, test, type Page } from "@playwright/test";
 import { createParticipant, createTournament } from "../../src/domain/types";
 import { encodeCode, encodeRecipe } from "../../src/sharing";
@@ -41,10 +42,7 @@ async function open(page: Page, count = 512) {
   await section(page, "Structure");
 }
 async function section(page: Page, name: string) {
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name, exact: true })
-    .click();
+  await selectWorkspaceSection(page, name);
 }
 
 test("512-player simulation keeps cancellation and section navigation responsive without saving results", async ({

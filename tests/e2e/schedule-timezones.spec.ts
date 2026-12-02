@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { readFile } from "node:fs/promises";
 import { expect, test, type Page } from "@playwright/test";
 import {
@@ -8,10 +9,7 @@ import {
 import { generateStage } from "../../src/engine";
 
 async function section(page: Page, name: string) {
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name, exact: true })
-    .click();
+  await selectWorkspaceSection(page, name);
   if (name === "Share Center") {
     const options = page.locator("details.share-advanced");
     await expect(options).toBeVisible();
@@ -138,7 +136,9 @@ for (const setting of [
       ).toHaveValue("2026-12-21T10:00");
       await section(page, "Share Center");
       const pending = page.waitForEvent("download");
-      await page.getByRole("button", { name: "Public tournament JSON", exact: true }).click();
+      await page
+        .getByRole("button", { name: "Public tournament JSON", exact: true })
+        .click();
       const download = await pending;
       const exported = JSON.parse(
         await readFile((await download.path())!, "utf8"),

@@ -4,12 +4,21 @@ import { repository, type LibraryEntry } from "../persistence";
 import { Field, Notice, ErrorText } from "../components/ui";
 import { useI18n } from "../i18n";
 import { sourceMessage, translate } from "../i18n/translate";
+import { formatBytes } from "../i18n/quantities";
 import { StatusControl } from "./Rules";
 import type { EditorProps } from "./Participants";
 import { BackupReminderSettings } from "./BackupReminders";
 import { VaultInactivitySettings } from "./VaultInactivity";
 
-export function StorageHealth({ entries }: { entries: LibraryEntry[] }) {
+export function StorageHealth({
+  entries,
+  onBackup,
+  onOpen,
+}: {
+  entries: LibraryEntry[];
+  onBackup: (entry: LibraryEntry) => void;
+  onOpen: (id: string) => void;
+}) {
   const { t, date, locale } = useI18n();
   const [health, setHealth] =
     useState<Awaited<ReturnType<typeof repository.storageHealth>>>();
@@ -37,7 +46,7 @@ export function StorageHealth({ entries }: { entries: LibraryEntry[] }) {
       setError(e);
     }
   }
-  const bytes = (v: number) => `${(v / (1024 * 1024)).toFixed(1)} MB`;
+  const bytes = (v: number) => formatBytes(v, locale, "megabyte");
   return (
     <div className="content-page">
       <header className="page-heading">
@@ -106,6 +115,7 @@ export function StorageHealth({ entries }: { entries: LibraryEntry[] }) {
                 <th>{t("Tournament", "مسابقات")}</th>
                 <th>{t("Last saved", "آخرین ذخیره")}</th>
                 <th>{t("Last manual backup", "آخرین پشتیبان دستی")}</th>
+                <th>{t("Actions", "عملیات")}</th>
               </tr>
             </thead>
             <tbody>
@@ -113,12 +123,28 @@ export function StorageHealth({ entries }: { entries: LibraryEntry[] }) {
                 .filter((e) => !e.trashedAt)
                 .map((e) => (
                   <tr key={e.id}>
-                    <td>{e.title}</td>
+                    <td>
+                      <button
+                        className="text-button"
+                        onClick={() => onOpen(e.id)}
+                      >
+                        <bdi dir="auto">{e.title}</bdi>
+                      </button>
+                    </td>
                     <td>{date(e.updatedAt)}</td>
                     <td>
                       {e.lastBackupAt
                         ? date(e.lastBackupAt)
                         : t("No backup recorded", "پشتیبان ثبت نشده")}
+                    </td>
+                    <td>
+                      <button
+                        className="button secondary"
+                        onClick={() => onBackup(e)}
+                      >
+                        <Download size={16} />
+                        {t("Download backup", "دریافت پشتیبان")}
+                      </button>
                     </td>
                   </tr>
                 ))}

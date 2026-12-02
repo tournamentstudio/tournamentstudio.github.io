@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 import AxeBuilder from "@axe-core/playwright";
@@ -42,10 +43,7 @@ async function saved(page: Page) {
 }
 
 async function section(page: Page, en: string, fa: string) {
-  await page
-    .locator(".workspace-tabs")
-    .getByRole("button", { name: new RegExp(`^(${en}|${fa})$`) })
-    .click();
+  await selectWorkspaceSection(page, new RegExp(`^(${en}|${fa})$`));
 }
 
 async function stored(page: Page): Promise<Tournament> {
@@ -198,6 +196,14 @@ test("Pétanque creation, saved scores and portable standings use the agreed ran
     false,
   );
   await page.keyboard.press("Escape");
+  await expect(dialog.locator(".match-draft-exit")).toContainText(
+    "This result has unsaved edits.",
+  );
+  await dialog
+    .locator(".match-draft-exit")
+    .getByRole("button", { name: "Discard edits", exact: true })
+    .click();
+  await expect(dialog).not.toBeVisible();
   for (let index = 0; index < 6; index++) await recordReady(page, games);
   document = await stored(page);
   expect(document.matches.every((match) => match.status === "completed")).toBe(

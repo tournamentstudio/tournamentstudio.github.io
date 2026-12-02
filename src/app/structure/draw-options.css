@@ -1,0 +1,34 @@
+.draw-settings-summary {
+  margin-block: 12px;
+  padding: 14px 16px;
+  border-inline-start: 3px solid var(--ink);
+  background: #f4f7ef;
+  line-height: 1.8;
+}
+.draw-settings-summary ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  padding-inline-start: 20px;
+  margin-block: 6px 0;
+}
+.draw-settings-summary p {
+  margin-block: 4px 0;
+}
+.draw-option-group {
+  margin-block: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 16px;
+  min-width: 0;
+}
+.draw-option-group > summary {
+  cursor: pointer;
+  padding-block: 14px;
+  font-weight: 600;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.draw-option-group[open] {
+  padding-bottom: 16px;
+}

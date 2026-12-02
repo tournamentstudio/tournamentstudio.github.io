@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { createParticipant, createTournament } from "../../src/domain/types";
@@ -54,10 +55,7 @@ async function openSchedule(page: Page, withEvidence = false) {
     .getByRole("button", { name: "Save local copy", exact: true })
     .click();
   await expect(page.locator(".save-status")).toHaveText("Saved locally");
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name: "Schedule", exact: true })
-    .click();
+  await selectWorkspaceSection(page, "Schedule");
   return t;
 }
 
@@ -94,10 +92,7 @@ test("locks saved booking controls and inherited duration after recorded play", 
   await expect(page.locator(".save-status")).toHaveText("Saved locally");
   await expect(page.locator(".workspace-fieldset")).not.toBeDisabled();
   await page.reload();
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name: "Schedule", exact: true })
-    .click();
+  await selectWorkspaceSection(page, "Schedule");
   await expect(page.getByLabel("Rest minutes", { exact: true })).toHaveValue(
     "12",
   );
@@ -132,10 +127,7 @@ test("reviews propagated delays, saves confirmed start times and blocks conflict
     .click();
   await expect(page.locator(".save-status")).toHaveText("Saved locally");
   await page.reload();
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name: "Schedule", exact: true })
-    .click();
+  await selectWorkspaceSection(page, "Schedule");
   await page.getByText("Timeline and match delays", { exact: true }).click();
   await page
     .getByLabel("Timeline match", { exact: true })

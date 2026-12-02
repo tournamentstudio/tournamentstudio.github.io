@@ -128,5 +128,21 @@
   "Only completed two-entrant played or drawn results affect these ratings. BYEs, forfeits, walkovers and multi-entrant matches are excluded. Results are ordered by recorded time, then tournament and match ID for ties. Imported results need explicit identity mappings; matching names are never merged automatically.": "На эти рейтинги влияют только завершённые сыгранные матчи двух участников, включая ничьи. BYE, технические поражения, технические победы и матчи с несколькими участниками исключены. Результаты упорядочены по времени записи, а при его совпадении по идентификаторам турнира и матча. Импорт требует явного сопоставления участников; одинаковые имена не объединяются автоматически.",
   "Pin selected entrants to physical first-round slots. Slots 1 and 2 meet, then 3 and 4. The preview checks these positions against pot, geographic, venue, bye and qualification rules. This does not grant an extra bye.": "Закрепите выбранных участников за позициями первого раунда. Позиции 1 и 2 играют между собой, затем 3 и 4. Предпросмотр проверяет корзины, географические ограничения, места игры, BYE и правила квалификации. Дополнительный BYE не предоставляется.",
   "Select actual source matches in qualification order. Winners or losers qualify after those matches have decisive results, even while other source matches continue. Multi-entrant matches can supply several qualifiers. A bye has no loser.": "Выберите исходные матчи в порядке квалификации. Победители или проигравшие проходят дальше после решающего результата этих матчей, даже если другие ещё продолжаются. Матчи с несколькими участниками могут дать нескольких прошедших отбор. У BYE нет проигравшего.",
-  "Use exactly one Swiss bye for an odd field and none for an even field.": "При нечётном числе участников швейцарского турнира назначьте ровно один BYE; при чётном числе BYE не нужен."
+  "Use exactly one Swiss bye for an odd field and none for an even field.": "При нечётном числе участников швейцарского турнира назначьте ровно один BYE; при чётном числе BYE не нужен.",
+  "Add set": "Добавить сет",
+  "Court or resource": "Площадка или ресурс",
+  "Enabled draw settings": "Активные настройки жеребьёвки",
+  "Match order": "Порядок матчей",
+  "Minimum matches per entrant": "Минимум матчей на участника",
+  "Paste set scores": "Вставить счёт по сетам",
+  "Playing resources": "Площадки, столы или залы",
+  "Remove set": "Удалить сет",
+  "Round order": "Порядок раундов",
+  "Save and next match": "Сохранить и перейти к следующему матчу",
+  "Seed pots": "Корзины посева",
+  "Seeds and BYEs": "Посев и пропуски раунда",
+  "Set": "Сет",
+  "Set scores": "Счёт по сетам",
+  "Sets, one pair per line (21,15)": "Сеты, два значения счёта в строке (21,15)",
+  "Sets, referee, and private notes": "Сеты, судья и личные заметки"
 }

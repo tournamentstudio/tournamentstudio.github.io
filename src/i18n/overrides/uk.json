@@ -128,5 +128,22 @@
   "Fixed-group policy: selected entrants receive virtual pairing points for the opening rounds. The bonus then disappears. It never adds wins, standings points, Buchholz points or bye priority. This is a local policy, not a federation ruleset. The group and bonus lock after the first draw.": "Політика фіксованої групи: вибрані учасники отримують віртуальні очки для формування пар у початкових раундах. Потім бонус зникає. Він не додає перемог, турнірних очок, очок Бухгольца чи пріоритету BYE. Це місцева політика, а не правила федерації. Група й бонус блокуються після першого жеребкування.",
   "Only completed two-entrant played or drawn results affect these ratings. BYEs, forfeits, walkovers and multi-entrant matches are excluded. Results are ordered by recorded time, then tournament and match ID for ties. Imported results need explicit identity mappings; matching names are never merged automatically.": "На ці рейтинги впливають лише завершені зіграні матчі двох учасників, включно з нічиїми. BYE, технічні поразки, технічні перемоги та матчі з кількома учасниками виключено. Результати впорядковано за часом запису, а за його збігу за ідентифікаторами турніру й матчу. Для імпортованих результатів потрібне явне зіставлення учасників; однакові імена не об'єднуються автоматично.",
   "Pin selected entrants to physical first-round slots. Slots 1 and 2 meet, then 3 and 4. The preview checks these positions against pot, geographic, venue, bye and qualification rules. This does not grant an extra bye.": "Закріпіть вибраних учасників за позиціями першого раунду. Позиції 1 і 2 грають між собою, потім 3 і 4. Попередній перегляд перевіряє кошики, географічні обмеження, місця гри, BYE та правила кваліфікації. Додатковий BYE не надається.",
-  "Select actual source matches in qualification order. Winners or losers qualify after those matches have decisive results, even while other source matches continue. Multi-entrant matches can supply several qualifiers. A bye has no loser.": "Виберіть вихідні матчі в порядку кваліфікації. Переможці або переможені проходять далі після вирішального результату цих матчів, навіть якщо інші ще тривають. Матчі з кількома учасниками можуть визначати кількох кваліфікованих учасників. BYE не має переможеного."
+  "Select actual source matches in qualification order. Winners or losers qualify after those matches have decisive results, even while other source matches continue. Multi-entrant matches can supply several qualifiers. A bye has no loser.": "Виберіть вихідні матчі в порядку кваліфікації. Переможці або переможені проходять далі після вирішального результату цих матчів, навіть якщо інші ще тривають. Матчі з кількома учасниками можуть визначати кількох кваліфікованих учасників. BYE не має переможеного.",
+  "Add set": "Додати сет",
+  "Court or resource": "Майданчик або ресурс",
+  "Enabled draw settings": "Активні налаштування жеребкування",
+  "Match order": "Порядок матчів",
+  "Minimum matches per entrant": "Мінімальна кількість матчів на учасника",
+  "Paste set scores": "Вставити рахунок за сетами",
+  "Playing resources": "Майданчики, столи або зали",
+  "Remove set": "Видалити сет",
+  "Round order": "Порядок раундів",
+  "Save and next match": "Зберегти й перейти до наступного матчу",
+  "Seed pots": "Кошики посіву",
+  "Seeds and BYEs": "Посів і пропуски раунду",
+  "Set": "Сет",
+  "Set scores": "Рахунок за сетами",
+  "Sets won": "Виграні сети",
+  "Sets, one pair per line (21,15)": "Сети, два значення рахунку в рядку (21,15)",
+  "Sets, referee, and private notes": "Сети, суддя та приватні нотатки"
 }

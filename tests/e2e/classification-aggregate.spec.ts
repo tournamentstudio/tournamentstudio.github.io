@@ -1,3 +1,7 @@
+import {
+  selectWorkspaceSection,
+  openDrawSections,
+} from "./workspace-navigation";
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import {
@@ -29,10 +33,7 @@ async function saved(page: Page) {
   await expect(page.locator(".workspace-fieldset")).not.toBeDisabled();
 }
 async function section(page: Page, name: string) {
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name, exact: true })
-    .click();
+  await selectWorkspaceSection(page, name);
 }
 async function open(page: Page, doc: Tournament) {
   await page.goto("/");
@@ -86,6 +87,7 @@ test("protects an arbitrary entrant at a physical slot after validated preview",
   await page
     .getByRole("button", { name: "Configure knockout draw", exact: true })
     .click();
+  await openDrawSections(page);
   await page.locator(".protected-slots-editor > summary").click();
   await page
     .getByRole("combobox", { name: "Entrant to protect", exact: true })

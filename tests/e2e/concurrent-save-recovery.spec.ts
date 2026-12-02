@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
 import { createParticipant, createTournament } from "../../src/domain/types";
@@ -21,10 +22,7 @@ for (const failFirstSave of [false, true]) {
       .getByRole("button", { name: "Save local copy", exact: true })
       .click();
     await expect(page.locator(".save-status")).toHaveText("Saved locally");
-    await page
-      .getByRole("navigation", { name: "Tournament sections" })
-      .getByRole("button", { name: "Theme Studio", exact: true })
-      .click();
+    await selectWorkspaceSection(page, "Theme Studio");
     const png = await page.evaluate(() => {
       const canvas = document.createElement("canvas");
       canvas.width = canvas.height = 16;

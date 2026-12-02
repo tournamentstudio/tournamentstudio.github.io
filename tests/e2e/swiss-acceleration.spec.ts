@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { createParticipant, createTournament } from "../../src/domain/types";
@@ -31,10 +32,7 @@ async function open(page: Page) {
     .click();
   await expect(dialog).not.toBeVisible();
   await expect(page.locator(".save-status")).toHaveText("Saved locally");
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name: "Structure", exact: true })
-    .click();
+  await selectWorkspaceSection(page, "Structure");
   const panel = page.locator(".swiss-policy-editor");
   await panel.locator(":scope > summary").click();
   return panel;
@@ -69,10 +67,7 @@ test("configures acceleration before drawing and preserves the locked group afte
     panel.getByLabel("Use temporary pairing points", { exact: true }),
   ).toBeDisabled();
   await page.reload();
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name: "Structure", exact: true })
-    .click();
+  await selectWorkspaceSection(page, "Structure");
   await page.locator(".swiss-policy-editor > summary").click();
   await expect(
     page.getByLabel("Virtual pairing bonus", { exact: true }),

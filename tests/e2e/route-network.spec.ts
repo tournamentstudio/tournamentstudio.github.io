@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { createParticipant, createTournament } from "../../src/domain/types";
@@ -49,10 +50,7 @@ async function open(page: Page, doc: ReturnType<typeof fixture>) {
     .click();
   await expect(dialog).not.toBeVisible();
   await saved(page);
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name: "Schedule", exact: true })
-    .click();
+  await selectWorkspaceSection(page, "Schedule");
   const studio = page.locator(".route-network-studio");
   await studio.locator("summary").click();
   return studio;
@@ -108,10 +106,7 @@ test("edits a local route network and exports a timed itinerary for aggregate le
   expect((await download).suggestedFilename()).toMatch(/itinerary\.csv$/);
   await page.reload();
   await saved(page);
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name: "Schedule", exact: true })
-    .click();
+  await selectWorkspaceSection(page, "Schedule");
   await studio.locator("summary").click();
   await expect(
     studio

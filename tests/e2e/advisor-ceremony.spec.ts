@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { test, expect, type Page } from "@playwright/test";
 import { createParticipant, createTournament } from "../../src/domain/types";
 import AxeBuilder from "@axe-core/playwright";
@@ -32,14 +33,12 @@ test("advisor carries uneven groups and playoff settings into the builder", asyn
   await page.getByLabel("Match minutes", { exact: true }).fill("20");
   await page.getByLabel("Playing resources", { exact: true }).fill("3");
   await page.getByLabel("Prefer group play", { exact: true }).check();
-  const recommendation = page
-    .locator(".advisor-card")
-    .filter({
-      has: page.getByRole("heading", {
-        name: "Groups & pools + playoffs",
-        exact: true,
-      }),
-    });
+  const recommendation = page.locator(".advisor-card").filter({
+    has: page.getByRole("heading", {
+      name: "Groups & pools + playoffs",
+      exact: true,
+    }),
+  });
   await expect(recommendation).toContainText("39 matches");
   await recommendation
     .getByRole("button", { name: "Open builder", exact: true })
@@ -95,13 +94,11 @@ test("group and knockout ceremonies replay preview order without changing the to
     const dialog = page.getByRole("dialog", {
       name: "Bring a tournament into your studio",
     });
-    await dialog
-      .locator('input[type="file"]')
-      .setInputFiles({
-        name: "draw.json",
-        mimeType: "application/json",
-        buffer: Buffer.from(JSON.stringify(doc)),
-      });
+    await dialog.locator('input[type="file"]').setInputFiles({
+      name: "draw.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(JSON.stringify(doc)),
+    });
     await dialog
       .getByRole("button", { name: "Preview import", exact: true })
       .click();
@@ -109,10 +106,7 @@ test("group and knockout ceremonies replay preview order without changing the to
       .getByRole("button", { name: "Save local copy", exact: true })
       .click();
     await expect(dialog).not.toBeVisible();
-    await page
-      .getByRole("navigation", { name: "Tournament sections" })
-      .getByRole("button", { name: "Structure", exact: true })
-      .click();
+    await selectWorkspaceSection(page, "Structure");
     await page
       .getByRole("button", {
         name:
@@ -173,7 +167,9 @@ test("group and knockout ceremonies replay preview order without changing the to
     await ceremony.screenshot({
       path: testInfo.outputPath(`${format}-draw-ceremony.png`),
     });
-    await ceremony.getByRole("button", { name: "Close dialog", exact: true }).click();
+    await ceremony
+      .getByRole("button", { name: "Close dialog", exact: true })
+      .click();
     expect((await document(page)).matches).toHaveLength(0);
   }
 });

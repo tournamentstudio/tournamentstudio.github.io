@@ -163,5 +163,17 @@
   "Relegation places": "降格枠",
   "Second side": "第2サイド",
   "Round {0}, match {1}": "ラウンド {0}、試合 {1}",
-  "Keep the memories.\nKeep the results.": "記憶を保持\n結果を保持。"
+  "Keep the memories.\nKeep the results.": "記憶を保持\n結果を保持。",
+  "Add set": "セットを追加",
+  "Court or resource": "コートまたはリソース",
+  "Enabled draw settings": "有効な抽選設定",
+  "Match order": "試合順",
+  "Paste set scores": "セットの得点を貼り付け",
+  "Remove set": "セットを削除",
+  "Round order": "ラウンド順",
+  "Save and next match": "保存して次の試合へ",
+  "Seed pots": "シード別抽選ポット",
+  "Seeds and BYEs": "シードと不戦勝",
+  "Set": "セット",
+  "Set scores": "セットの得点"
 }

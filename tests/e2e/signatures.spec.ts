@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { readFile } from "node:fs/promises";
@@ -42,15 +43,7 @@ async function openStudio(page: Page, persian = false) {
   await expect(dialog).not.toBeVisible();
   await expect(page.locator(".workspace-fieldset")).not.toBeDisabled();
   if (persian) await page.getByTestId("language-select").selectOption("fa");
-  await page
-    .getByRole("navigation", {
-      name: persian ? "بخش‌های مسابقات" : "Tournament sections",
-    })
-    .getByRole("button", {
-      name: persian ? "مرکز اشتراک" : "Share Center",
-      exact: true,
-    })
-    .click();
+  await selectWorkspaceSection(page, persian ? "مرکز اشتراک" : "Share Center");
   await page.locator("details.share-advanced > summary").click();
   const studio = page.locator(".signature-studio");
   await studio.locator("summary").click();
@@ -179,10 +172,7 @@ test("generates, encrypts, locks and recovers a signing key without persistent p
     studio.getByLabel("Your key fingerprint", { exact: true }),
   ).toHaveValue(fingerprint);
   await page.reload();
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name: "Share Center", exact: true })
-    .click();
+  await selectWorkspaceSection(page, "Share Center");
   await page.locator("details.share-advanced > summary").click();
   await studio.locator("summary").click();
   await expect(

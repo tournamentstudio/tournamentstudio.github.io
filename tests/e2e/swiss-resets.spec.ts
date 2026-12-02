@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { test, expect, type Page } from "@playwright/test";
 import { createParticipant, createTournament } from "../../src/domain/types";
 import { DEFAULT_SWISS_POLICY } from "../../src/domain/swiss";
@@ -6,10 +7,7 @@ import { encodeCode } from "../../src/sharing";
 import { prepareDutchEngine } from "../../src/engine/fide-runtime";
 
 async function section(page: Page, name: string) {
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name, exact: true })
-    .click();
+  await selectWorkspaceSection(page, name);
 }
 for (const named of [false, true]) {
   test(`${named ? "Dutch" : "Accelerated general"} Swiss can reset qualified entrants and generate a fresh draw`, async ({

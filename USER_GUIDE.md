@@ -45,6 +45,56 @@ lower bounds. Rest, availability, unresolved results and qualification dependenc
 can extend an event. **Open builder** opens the creation flow; select your chosen
 format there.
 
+## Keep your place while organizing
+
+The workspace has five shortcuts for daily work. Use **Tournament section** to
+open the other areas, grouped by setup, running the tournament, display/sharing,
+and administration. Standard local tournaments remember your section and match
+filters on this browser. Protected tournaments keep this view state in memory.
+
+During creation, **Keep a setup draft in this tab** is optional. It saves a
+standard setup in this tab's session storage, so a reload can offer **Resume
+setup**. It is not a tournament backup. Choosing protected storage removes that
+stored draft; passwords and protected setups are never written there. Leaving
+unfinished setup asks for confirmation. A failed creation keeps the entered setup.
+
+The format step offers suggestions using the participant count, match duration
+and playing resources. Choose one to apply it, or keep your current format. Estimates are
+lower bounds, not a promised finish time.
+
+In **Matches**, use **Court, referee and time** to narrow fixtures. Date and time
+filters use the tournament timezone. **Schedule order** lists booked matches
+chronologically, with unscheduled matches last; **Round order** remains the default.
+**Clear filters** restores the full search range.
+
+When entering a result, **Save and next match** waits for a confirmed local save
+before opening the next ready match within the current filters. A failed save
+keeps the editor open. Sets have one labeled score field per participant and row;
+**Paste set scores** remains available for bulk entry.
+
+Closing an edited result offers **Keep draft and close** or **Discard edits**.
+Kept match drafts last only while this tournament workspace stays open. They are
+not results, backups or live spectator updates. Reloading, leaving the tournament
+or locking the vault removes them after the relevant warning. If saved rules or
+entrants change, an old draft needs review before it can be reused.
+
+For a backup, choose **Download backup** in the reminder or **Storage health**.
+This exports saved tournament data and, by default, retained revision history.
+Standard backups may be encrypted; protected tournaments always produce encrypted
+backups with their tournament password. Keep the downloaded file and password
+outside the browser. The app can start a download but cannot verify where you
+keep it.
+
+For an update packet, open **Share Center**, select **Changes since an earlier
+revision**, and choose the recipient's previous `.tourney`, JSON or text-code file.
+**Check previous copy** verifies identity, revision and contents against your
+retained history. Match the privacy selection to that copy: public updates require
+a public previous copy. A different or unavailable base needs a full snapshot.
+Manual revision entry remains available under **Enter a revision number instead**.
+
+The in-app help includes translated steps for correcting a result and restoring a
+backup. The longer repository guide is explicitly labeled as English.
+
 ## Find and organize local tournaments
 
 Use **My tournaments** to search names, switch between grid and list views, sort

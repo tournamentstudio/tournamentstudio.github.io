@@ -33,6 +33,7 @@ import {
 } from "../export";
 import { Field, Notice, ErrorText } from "../components/ui";
 import { useI18n } from "../i18n";
+import { formatBytes } from "../i18n/quantities";
 import { encodeEmbeddedCode } from "../sharing/embedded";
 import { prepareTransfer } from "../sharing/transfer";
 import { TransferAssistant, type TransferRequest } from "./TransferAssistant";
@@ -313,6 +314,7 @@ export function ShareCenter({
         </p>
       )}
       <TransferAssistant
+        unlockedSecret={secret}
         tournament={doc}
         busy={busy}
         onSettingsChange={invalidateOutput}
@@ -327,7 +329,9 @@ export function ShareCenter({
         >
           <div className="section-heading">
             <h3>{outputLabel}</h3>
-            <span className="badge">{(code.length / 1024).toFixed(1)} KB</span>
+            <span className="badge">
+              {formatBytes(new TextEncoder().encode(code).length, locale)}
+            </span>
           </div>
           <p className="share-next-step">
             {code.startsWith("TSP1:")

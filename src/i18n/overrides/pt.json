@@ -213,5 +213,20 @@
   "selected matches": "partidas selecionadas",
   "{0} starts before its source match and rest period finish.": "{0} inicia antes de sua partida de origem e período de descanso terminarem.",
   "A selected source outcome contains no entrants. A bye has no loser.": "O resultado de origem selecionado não contém participantes. Um BYE não tem perdedor.",
-  "Bye": "BYE (avanço sem jogar)"
+  "Bye": "BYE (avanço sem jogar)",
+  "Add set": "Adicionar set",
+  "Court or resource": "Quadra ou recurso",
+  "Enabled draw settings": "Configurações ativas do sorteio",
+  "Match order": "Ordem das partidas",
+  "Paste set scores": "Colar pontuações dos sets",
+  "Playing resources": "Quadras, mesas ou salas",
+  "Remove set": "Remover set",
+  "Round order": "Ordem das rodadas",
+  "Save and next match": "Salvar e ir para a próxima partida",
+  "Seed pots": "Potes do sorteio",
+  "Seeds and BYEs": "Cabeças de chave e folgas",
+  "Set": "Set",
+  "Set scores": "Pontuações dos sets",
+  "Sets, one pair per line (21,15)": "Sets, duas pontuações por linha (21,15)",
+  "Sets, referee, and private notes": "Sets, árbitro e notas privadas"
 }

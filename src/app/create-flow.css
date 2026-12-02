@@ -34,6 +34,85 @@
   margin-block-start: 6px;
 }
 
+.creation-fields {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.creation-draft-controls {
+  display: grid;
+  gap: 8px;
+  margin-block-end: 24px;
+  padding-block-end: 20px;
+  border-bottom: 1px solid var(--border, #d8ddcf);
+}
+
+.creation-draft-controls p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.creation-advisor {
+  border-block: 1px solid var(--border, #d8ddcf);
+  padding-block: 12px;
+}
+
+.creation-advisor > summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.creation-advisor[open] > summary {
+  margin-block-end: 16px;
+}
+
+.creation-advisor > .two-columns {
+  align-items: end;
+}
+
+.creation-advisor-options {
+  display: grid;
+  gap: 0;
+  margin-block: 16px;
+}
+
+.creation-advisor-options article {
+  min-width: 0;
+  padding-block: 16px;
+  border-top: 1px solid var(--border, #d8ddcf);
+}
+
+.creation-advisor-options h3,
+.creation-advisor-options p {
+  margin: 0 0 10px;
+  overflow-wrap: anywhere;
+}
+
+.creation-advisor-options p,
+.creation-advisor-options dl {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.creation-advisor-options dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+
+.creation-advisor-options dt {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.creation-advisor-options dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
 @media (max-width: 380px) {
   .create-page .step-list li {
     flex: 1;

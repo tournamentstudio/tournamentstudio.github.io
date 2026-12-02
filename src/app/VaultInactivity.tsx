@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ErrorText, Field, Notice } from "../components/ui";
 import { useI18n } from "../i18n";
+import { formatMinutes } from "../i18n/quantities";
 import {
   DEFAULT_INACTIVITY_MINUTES,
   INACTIVITY_KEY,
@@ -37,7 +38,7 @@ function useMinutes() {
 }
 
 export function VaultInactivitySettings() {
-  const { t, number } = useI18n();
+  const { t, locale } = useI18n();
   const minutes = useMinutes();
   const [error, setError] = useState<unknown>();
   return (
@@ -58,9 +59,7 @@ export function VaultInactivitySettings() {
         >
           {INACTIVITY_MINUTES.map((value) => (
             <option key={value} value={value}>
-              {value
-                ? `${number(value)} ${t("minutes", "دقیقه")}`
-                : t("Off", "خاموش")}
+              {value ? formatMinutes(value, locale) : t("Off", "خاموش")}
             </option>
           ))}
         </select>

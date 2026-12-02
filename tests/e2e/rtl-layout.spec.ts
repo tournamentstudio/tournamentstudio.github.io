@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
 const title =
@@ -74,10 +75,7 @@ async function noPageOverflow(page: Page) {
 }
 
 async function section(page: Page, name: string) {
-  await page
-    .getByRole("navigation", { name: "بخش‌های مسابقات" })
-    .getByRole("button", { name, exact: true })
-    .click();
+  await selectWorkspaceSection(page, name);
 }
 
 for (const width of [320, 390, 768, 1280]) {

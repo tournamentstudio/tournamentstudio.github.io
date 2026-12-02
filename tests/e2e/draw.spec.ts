@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { expect, test, type Page } from "@playwright/test";
 import {
   createParticipant,
@@ -47,10 +48,7 @@ async function openFixture(page: Page, tournament: Tournament) {
   await structure(page);
 }
 async function structure(page: Page) {
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name: "Structure", exact: true })
-    .click();
+  await selectWorkspaceSection(page, "Structure");
 }
 async function readDocument(page: Page): Promise<Tournament> {
   return page.evaluate(async () => {
@@ -208,10 +206,7 @@ test("rejects impossible regional limits, edits missing region, and renders long
   await page
     .getByRole("button", { name: "Discard draw edits", exact: true })
     .click();
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name: "Participants", exact: true })
-    .click();
+  await selectWorkspaceSection(page, "Participants");
   await page
     .getByRole("row")
     .filter({ hasText: tournament.participants[0].name })

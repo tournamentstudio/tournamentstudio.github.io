@@ -68,6 +68,26 @@ export function HelpDialog({ onClose }: { onClose: () => void }) {
           )}
         </Notice>
         <details>
+          <summary>{t("Correct a result", "اصلاح نتیجه")}</summary>
+          <p>
+            {t(
+              "Open Matches, choose Completed, and open the match. Edit its result and review any affected later matches before confirming. History keeps recoverable saved revisions.",
+              "در بخش دیدارها، پایان‌یافته را انتخاب و دیدار را باز کنید. نتیجه را ویرایش کنید و پیش از تأیید، دیدارهای بعدیِ تأثیرگرفته را بررسی کنید. نسخه‌های ذخیره‌شده قابل بازیابی در تاریخچه می‌مانند.",
+            )}
+          </p>
+        </details>
+        <details>
+          <summary>
+            {t("Back up and restore", "پشتیبان‌گیری و بازیابی")}
+          </summary>
+          <p>
+            {t(
+              "Open Storage health and choose Download backup beside your tournament. To restore it, open Import & restore, choose the file and review the preview. Encrypted files need their password. Backups contain saved changes only.",
+              "وضعیت ذخیره‌سازی را باز کنید و کنار مسابقات، دریافت پشتیبان را بزنید. برای بازیابی، وارد کردن و بازیابی را باز کنید، فایل را انتخاب و پیش‌نمایش را بررسی کنید. فایل رمزگذاری‌شده به رمز نیاز دارد. پشتیبان فقط تغییرهای ذخیره‌شده را شامل می‌شود.",
+            )}
+          </p>
+        </details>
+        <details>
           <summary>
             {t("Backups and display tips", "نکته‌های پشتیبان‌گیری و نمایش")}
           </summary>
@@ -90,7 +110,7 @@ export function HelpDialog({ onClose }: { onClose: () => void }) {
           target="_blank"
           rel="noreferrer"
         >
-          {t("Read the user guide", "راهنمای کاربر")}
+          {t("Read the full guide (English)", "راهنمای کامل (انگلیسی)")}
           <ArrowUpRight size={16} />
         </a>
       </div>

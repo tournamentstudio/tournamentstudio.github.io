@@ -55,6 +55,12 @@ change a timestamp's stored instant or the tournament timezone. A locale may
 display a different calendar or digit shapes. Formats intended for data exchange
 retain their defined machine-readable representation.
 
+Reminder intervals, vault timeouts, byte estimates and advisor decimals now use
+Intl unit/number formatting. Singular and plural day/minute labels follow the
+selected locale. Form values used for numeric editing keep the browser's numeric
+input conventions. The shorter in-app help is translated; the full repository
+guide is labeled English at its link.
+
 Generated labels translate; organizer-written names, notes, match labels and
 custom metric names do not. A custom metric's optional Persian name remains its
 explicit Persian alternative. This prevents a custom field named like a common

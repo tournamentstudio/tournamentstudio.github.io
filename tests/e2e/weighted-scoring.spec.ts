@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { createParticipant, createTournament } from "../../src/domain/types";
@@ -71,10 +72,7 @@ async function openCup(
   await expect(dialog).not.toBeVisible();
 }
 async function section(page: Page, name: string) {
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name, exact: true })
-    .click();
+  await selectWorkspaceSection(page, name);
 }
 test("records weighted judge inputs, preserves them on reload and reports actual statistics", async ({
   page,
@@ -188,10 +186,7 @@ test("keeps Persian metric controls within a narrow viewport and keyboard access
   await openCup(page);
   await page.getByTestId("language-select").selectOption("fa");
   await page.setViewportSize({ width: 360, height: 800 });
-  await page
-    .getByRole("navigation", { name: "بخش‌های مسابقات" })
-    .getByRole("button", { name: "قوانین", exact: true })
-    .click();
+  await selectWorkspaceSection(page, "قوانین");
   await expect(page.getByLabel("روش امتیازدهی", { exact: true })).toHaveValue(
     "weighted",
   );

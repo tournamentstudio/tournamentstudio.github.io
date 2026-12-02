@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { expect, test, type Page } from "@playwright/test";
 import { createParticipant, createTournament } from "../../src/domain/types";
 
@@ -142,10 +143,7 @@ test("automatic vault lock cancels a pending timezone import before it can save 
     .getByRole("button", { name: "Save local copy", exact: true })
     .click();
   await expect(page.locator(".save-status")).toHaveText("Saved locally");
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name: "Settings", exact: true })
-    .click();
+  await selectWorkspaceSection(page, "Settings");
   await page
     .getByLabel("Lock after inactivity", { exact: true })
     .selectOption("1");

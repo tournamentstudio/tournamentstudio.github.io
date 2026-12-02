@@ -163,5 +163,17 @@
   "Relegation places": "निचले डिवीज़न में जाने के स्थान",
   "Second side": "दूसरा पक्ष",
   "Round {0}, match {1}": "राउंड {0}, मैच {1}",
-  "The standings": "अंकतालिका"
+  "The standings": "अंकतालिका",
+  "Add set": "सेट जोड़ें",
+  "Court or resource": "कोर्ट या संसाधन",
+  "Enabled draw settings": "सक्रिय ड्रॉ सेटिंग्स",
+  "Match order": "मैचों का क्रम",
+  "Paste set scores": "सेट के स्कोर पेस्ट करें",
+  "Remove set": "सेट हटाएँ",
+  "Round order": "राउंड का क्रम",
+  "Save and next match": "सहेजें और अगले मैच पर जाएँ",
+  "Seed pots": "सीडिंग के अनुसार ड्रॉ पॉट",
+  "Seeds and BYEs": "सीडिंग और बाई",
+  "Set": "सेट",
+  "Set scores": "सेट के स्कोर"
 }

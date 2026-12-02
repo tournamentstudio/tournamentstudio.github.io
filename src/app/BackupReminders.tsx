@@ -10,6 +10,8 @@ import {
 } from "../persistence/reminders";
 import { ErrorText, Field, Notice } from "../components/ui";
 import { useI18n } from "../i18n";
+import { formatDays } from "../i18n/quantities";
+import "./backup.css";
 
 function useReminders() {
   const [settings, setSettings] = useState(defaultBackupReminders);
@@ -44,7 +46,7 @@ function useReminders() {
 }
 
 export function BackupReminderSettings() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const { settings, error, setError, setSettings } = useReminders();
   const [pending, setPending] = useState<ReminderPreferences>();
   const displayed = pending ?? settings;
@@ -94,7 +96,7 @@ export function BackupReminderSettings() {
         >
           {[1, 3, 7, 14, 30, 90].map((days) => (
             <option key={days} value={days}>
-              {t(`${days} days`, `${days} روز`)}
+              {formatDays(days, locale)}
             </option>
           ))}
         </select>
@@ -106,11 +108,13 @@ export function BackupReminderSettings() {
 export function BackupReminderNotice({
   entries,
   onOpenStorage,
+  onBackup,
 }: {
   entries: LibraryEntry[];
   onOpenStorage: () => void;
+  onBackup: (entry: LibraryEntry) => void;
 }) {
-  const { t } = useI18n();
+  const { t, number } = useI18n();
   const { settings, now, error, setError } = useReminders();
   const due = dueBackups(entries, settings, now);
   if (!due.length) return null;
@@ -118,17 +122,30 @@ export function BackupReminderNotice({
     <Notice>
       <strong>
         {t(
-          `${due.length} tournaments need a backup`,
-          `${due.length} مسابقات نیاز به پشتیبان دارد`,
+          `Backups needed: ${number(due.length)}`,
+          `پشتیبان لازم: ${number(due.length)}`,
         )}
       </strong>
       <p>
         {t(
-          "These tournaments have no recorded backup or have changed since an overdue backup. Open each tournament's Share Center to download a file.",
-          "این مسابقات پشتیبان ثبت‌شده ندارد یا پس از پشتیبان قدیمی تغییر کرده است. برای دریافت فایل، مرکز اشتراک هر مسابقات را باز کنید.",
+          "Download a current backup for these tournaments. The backup record lists every saved tournament.",
+          "برای این مسابقات پشتیبان تازه بگیرید. سوابق پشتیبان، همه مسابقات ذخیره‌شده را نشان می‌دهد.",
         )}
       </p>
       <ErrorText error={error} />
+      <ul className="backup-due-list">
+        {due.slice(0, 3).map((entry) => (
+          <li key={entry.id}>
+            <bdi dir="auto">{entry.title}</bdi>
+            <button
+              className="button secondary"
+              onClick={() => onBackup(entry)}
+            >
+              {t("Download backup", "دریافت پشتیبان")}
+            </button>
+          </li>
+        ))}
+      </ul>
       <div className="button-row">
         <button className="button secondary" onClick={onOpenStorage}>
           {t("Review backup record", "بررسی سوابق پشتیبان")}

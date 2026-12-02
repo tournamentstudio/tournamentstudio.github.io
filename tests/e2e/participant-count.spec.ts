@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { expect, test, type Page } from "@playwright/test";
 import { DEFAULT_CONFIG } from "../../src/domain/types";
 
@@ -206,10 +207,7 @@ test("preserves explicit singleton groups and displays their standings", async (
     ]),
   );
   expect(doc.matches.filter((match) => match.status === "bye")).toHaveLength(1);
-  await page
-    .locator(".workspace-tabs")
-    .getByRole("button", { name: "Standings", exact: true })
-    .click();
+  await selectWorkspaceSection(page, "Standings");
   await expect(
     page.getByRole("heading", { name: "Group A", exact: true }),
   ).toBeVisible();

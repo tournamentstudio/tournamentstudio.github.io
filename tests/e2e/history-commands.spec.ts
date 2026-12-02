@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { expect, test, type Page } from "@playwright/test";
 import { createParticipant, createTournament } from "../../src/domain/types";
 import { generateStage } from "../../src/engine";
@@ -7,10 +8,7 @@ async function saved(page: Page) {
   await expect(page.locator(".workspace-fieldset")).not.toBeDisabled();
 }
 async function section(page: Page, name: string) {
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name, exact: true })
-    .click();
+  await selectWorkspaceSection(page, name);
 }
 async function fixture(page: Page) {
   let doc = createTournament(
@@ -113,10 +111,7 @@ test("keeps Persian records and restoration controls inside a narrow viewport", 
   await changeTheme(page);
   await page.getByTestId("language-select").selectOption("fa");
   await page.setViewportSize({ width: 390, height: 844 });
-  await page
-    .getByRole("navigation", { name: "بخش‌های مسابقات" })
-    .getByRole("button", { name: "آمار", exact: true })
-    .click();
+  await selectWorkspaceSection(page, "آمار");
   await expect(
     page.getByRole("heading", { name: "رتبه الو و تاریخچه محلی", exact: true }),
   ).toBeVisible();

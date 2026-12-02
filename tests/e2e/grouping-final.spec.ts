@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { expect, test, type Page } from "@playwright/test";
 import {
   createParticipant,
@@ -83,12 +84,7 @@ async function open(page: Page, doc: Tournament) {
 }
 
 async function section(page: Page, en: string, fa: string) {
-  await page
-    .locator(".workspace-tabs")
-    .getByRole("button", {
-      name: new RegExp(`^(${en}|${fa})$`),
-    })
-    .click();
+  await selectWorkspaceSection(page, new RegExp(`^(${en}|${fa})$`));
 }
 
 async function draw(page: Page) {

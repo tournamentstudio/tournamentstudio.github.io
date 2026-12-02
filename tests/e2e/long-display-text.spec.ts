@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import {
   createParticipant,
@@ -36,12 +37,7 @@ async function openTournament(page: Page, doc: Tournament, locale: Locale) {
 }
 
 async function section(page: Page, locale: Locale, en: string, fa: string) {
-  await page
-    .getByRole("navigation", {
-      name: text(locale, "Tournament sections", "بخش‌های مسابقات"),
-    })
-    .getByRole("button", { name: text(locale, en, fa), exact: true })
-    .click();
+  await selectWorkspaceSection(page, text(locale, en, fa));
 }
 
 async function containedText(element: Locator) {

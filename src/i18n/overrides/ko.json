@@ -165,5 +165,17 @@
   "Create a tournament": "대회 만들기",
   "Round {0}, match {1}": "라운드 {0}, 경기 {1}",
   "Keep the memories.\nKeep the results.": "추억을 유지하세요.\n결과를 유지하세요.",
-  "North Stars\nAtlas United\nSolar Club": "노스 스타즈\n아틀라스 유나이티드\n솔라 클럽"
+  "North Stars\nAtlas United\nSolar Club": "노스 스타즈\n아틀라스 유나이티드\n솔라 클럽",
+  "Add set": "세트 추가",
+  "Court or resource": "코트 또는 자원",
+  "Enabled draw settings": "활성 추첨 설정",
+  "Match order": "경기 순서",
+  "Paste set scores": "세트 점수 붙여넣기",
+  "Remove set": "세트 삭제",
+  "Round order": "라운드 순서",
+  "Save and next match": "저장하고 다음 경기로",
+  "Seed pots": "시드별 추첨 포트",
+  "Seeds and BYEs": "시드와 부전승",
+  "Set": "세트",
+  "Set scores": "세트 점수"
 }

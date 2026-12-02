@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { expect, test, type Page } from "@playwright/test";
 import { createParticipant, createTournament } from "../../src/domain/types";
 import { generateStage } from "../../src/engine";
@@ -46,10 +47,7 @@ async function openTimeline(page: Page, times: string[]) {
     .getByRole("button", { name: "Save local copy", exact: true })
     .click();
   await expect(page.locator(".save-status")).toHaveText("Saved locally");
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name: "Schedule", exact: true })
-    .click();
+  await selectWorkspaceSection(page, "Schedule");
   await page.getByText("Timeline and match delays", { exact: true }).click();
   return document;
 }

@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { expect, test, type Page } from "@playwright/test";
@@ -89,10 +90,7 @@ test("keeps long bilingual sponsor names and logos inside each exported card", a
   const viewer = await page.context().newPage();
   try {
     for (const layout of ["grid", "strip", "spotlight"]) {
-      await page
-        .getByRole("navigation", { name: "Tournament sections" })
-        .getByRole("button", { name: "Presentation", exact: true })
-        .click();
+      await selectWorkspaceSection(page, "Presentation");
       await page
         .getByLabel("Sponsor layout", { exact: true })
         .selectOption(layout);
@@ -100,10 +98,7 @@ test("keeps long bilingual sponsor names and logos inside each exported card", a
         .getByRole("button", { name: "Save sponsor cards", exact: true })
         .click();
       await expect(page.locator(".save-status")).toHaveText("Saved locally");
-      await page
-        .getByRole("navigation", { name: "Tournament sections" })
-        .getByRole("button", { name: "Export Studio", exact: true })
-        .click();
+      await selectWorkspaceSection(page, "Export Studio");
       const files = unzipSync(await download(page, "Download slide ZIP"));
       const svg = strFromU8(files["slide-001.svg"]);
       await loadSVG(viewer, svg, testInfo.outputPath(`${layout}.svg`));
@@ -184,10 +179,7 @@ test("keeps a wrapped compact overlay title clear of entrants in both languages"
 }, testInfo) => {
   const tournament = fixture();
   await openTournament(page, tournament);
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name: "Presentation", exact: true })
-    .click();
+  await selectWorkspaceSection(page, "Presentation");
   await page
     .getByLabel("Overlay layout", { exact: true })
     .selectOption("compact");

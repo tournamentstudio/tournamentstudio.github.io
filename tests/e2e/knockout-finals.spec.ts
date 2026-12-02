@@ -1,3 +1,7 @@
+import {
+  selectWorkspaceSection,
+  openDrawSections,
+} from "./workspace-navigation";
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import {
@@ -27,10 +31,7 @@ async function saved(page: Page) {
 }
 
 async function section(page: Page, name: string) {
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name, exact: true })
-    .click();
+  await selectWorkspaceSection(page, name);
   if (name === "Share Center") {
     const options = page.locator("details.share-advanced");
     await expect(options).toBeVisible();
@@ -124,6 +125,7 @@ test("protects grand finals and resets independently and transfers v4 rules", as
   await page
     .getByRole("button", { name: "Configure knockout draw", exact: true })
     .click();
+  await openDrawSections(page);
   for (const target of ["grand final", "reset final"])
     for (const field of ["regions", "organizations"])
       await page
@@ -303,6 +305,7 @@ test("protects third place and explains incompatible winners-round rules", async
   await page
     .getByRole("button", { name: "Configure knockout draw", exact: true })
     .click();
+  await openDrawSections(page);
   await page
     .getByLabel("Separate regions in third-place match", { exact: true })
     .check();
@@ -514,6 +517,7 @@ test("fits Persian finals controls and explains the three-entrant walkover at 32
   await page
     .getByRole("button", { name: "تنظیم قرعه حذفی", exact: true })
     .click();
+  await openDrawSections(page);
   await page
     .getByLabel("جداسازی منطقه‌ها در دیدار رده‌بندی", { exact: true })
     .check();

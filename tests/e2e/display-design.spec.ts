@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { readFile } from "node:fs/promises";
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
@@ -53,10 +54,7 @@ async function openStudio(page: Page, section: string) {
     .click();
   await expect(dialog).not.toBeVisible();
   await expect(page.locator(".save-status")).toHaveText("Saved locally");
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name: section, exact: true })
-    .click();
+  await selectWorkspaceSection(page, section);
   return t;
 }
 
@@ -158,10 +156,7 @@ test("uploads public sponsor raster art and presents the selected layout", async
     });
   await page.keyboard.press("Escape");
   await page.reload();
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name: "Presentation", exact: true })
-    .click();
+  await selectWorkspaceSection(page, "Presentation");
   await expect(page.locator(".sponsor-editor-logo")).toBeVisible();
 });
 
@@ -207,10 +202,7 @@ test("saves and restores a reusable custom theme without changing results", asyn
     page.getByRole("combobox", { name: "Card surface", exact: true }),
   ).toHaveValue("outline");
   await page.reload();
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name: "Theme Studio", exact: true })
-    .click();
+  await selectWorkspaceSection(page, "Theme Studio");
   await expect(page.locator(".personal-theme-list article")).toHaveCount(1);
   await expect(
     page.getByRole("combobox", { name: "Default bracket layout", exact: true }),

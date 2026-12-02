@@ -27,6 +27,20 @@ import {
 } from "./diagnostic-templates";
 
 const messages: Record<string, string> = {
+  "Choose a .tourney, JSON, or text file.":
+    "یک فایل .tourney، JSON یا متنی انتخاب کنید.",
+  "Choose an earlier copy of this tournament.":
+    "نسخه‌ای قدیمی‌تر از همین مسابقات انتخاب کنید.",
+  "Choose an earlier saved revision of this tournament.":
+    "نسخه‌ای قدیمی‌تر از نسخه‌های ذخیره‌شده همین مسابقات انتخاب کنید.",
+  "This copy differs from the saved revision or selected privacy. Check the privacy choice or send a full snapshot.":
+    "این کپی با نسخه ذخیره‌شده یا نوع اطلاعات انتخاب‌شده متفاوت است. نوع اطلاعات ارسالی را بررسی کنید یا نسخه کامل بفرستید.",
+  "The selected recipient copy no longer matches this update. Review it again.":
+    "نسخه انتخاب‌شده گیرنده دیگر با این به‌روزرسانی همسان نیست. دوباره آن را بررسی کنید.",
+  "Enter a valid score for each participant in every set.":
+    "برای هر شرکت‌کننده در هر ست، امتیاز معتبر وارد کنید.",
+  "The setup draft is too large to save.":
+    "حجم پیش‌نویس تنظیمات برای ذخیره‌سازی بیش از حد مجاز است.",
   "FIDE Dutch does not support forbidden-pair rules.":
     "روش داچ فیده از قوانین رویارویی ممنوع پشتیبانی نمی‌کند.",
   "Load the Dutch pairing engine before generating pairings.":

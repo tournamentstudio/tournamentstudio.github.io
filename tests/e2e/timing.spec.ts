@@ -1,3 +1,4 @@
+import { selectWorkspaceSection } from "./workspace-navigation";
 import { test, expect, type Page } from "@playwright/test";
 import { createParticipant, createTournament } from "../../src/domain/types";
 import { generateStage } from "../../src/engine";
@@ -32,10 +33,7 @@ async function openRuns(page: Page) {
   await expect(page.locator(".save-status")).toHaveText("Saved locally");
 }
 async function control(page: Page) {
-  await page
-    .getByRole("navigation", { name: "Tournament sections" })
-    .getByRole("button", { name: "Matches", exact: true })
-    .click();
+  await selectWorkspaceSection(page, "Matches");
   await page.getByRole("button", { name: "All matches", exact: true }).click();
   await page.locator(".match-tile.ready").first().click();
   const dialog = page.getByRole("dialog", {

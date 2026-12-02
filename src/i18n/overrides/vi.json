@@ -162,5 +162,19 @@
   "Promotion places": "Số suất thăng hạng",
   "Relegation places": "Số suất xuống hạng",
   "Second side": "Bên thứ hai",
-  "Round {0}, match {1}": "Vòng {0}, trận {1}"
+  "Round {0}, match {1}": "Vòng {0}, trận {1}",
+  "Add set": "Thêm séc",
+  "Court or resource": "Sân hoặc tài nguyên",
+  "Enabled draw settings": "Cài đặt bốc thăm đang áp dụng",
+  "Match order": "Thứ tự trận đấu",
+  "Paste set scores": "Dán điểm từng séc",
+  "Remove set": "Xóa séc",
+  "Round order": "Thứ tự vòng đấu",
+  "Save and next match": "Lưu và chuyển đến trận tiếp theo",
+  "Seed pots": "Nhóm hạt giống",
+  "Seeds and BYEs": "Hạt giống và suất miễn thi đấu",
+  "Set": "Séc",
+  "Set scores": "Điểm từng séc",
+  "Sets, one pair per line (21,15)": "Séc, hai điểm số mỗi dòng (21,15)",
+  "Sets, referee, and private notes": "Séc, trọng tài và ghi chú riêng"
 }
