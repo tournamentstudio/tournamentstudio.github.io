@@ -100,6 +100,14 @@ and Spanish competition terminology. It corrects literal translations of courts,
 brackets, draw pots, scores and multi-leg ties. This is a targeted agent review,
 not a complete native-speaking human proofread.
 
+The follow-up covers French, German, Brazilian Portuguese, Dutch, Turkish, Polish,
+Ukrainian, Russian, Arabic, Hindi, Bengali, Indonesian, Vietnamese, Simplified
+Chinese, Japanese and Korean. It checks the same organizer workflows against
+rendered pages, with particular attention to sports meanings of ordinary words,
+qualification instructions and privacy notices. Hindi and Bengali workspace
+headings use normal tracking and more line spacing. Score fields stay aligned
+when participant names wrap to different lengths.
+
 Keep message keys specific when context changes the meaning. Text alignment uses
 **Text start** and **Text end**, while schedule columns use **Start time**. Sharing
 menus use short option names with the full scope in a wrapping description linked
@@ -133,6 +141,7 @@ npm test
 npm run build
 npx playwright test tests/e2e/languages.spec.ts
 npx playwright test tests/e2e/translation-review.spec.ts
+npx playwright test tests/e2e/multilingual-score-layout.spec.ts
 ```
 
 The checks verify source coverage, placeholder sets and protected technical

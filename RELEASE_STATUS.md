@@ -1,6 +1,81 @@
 # TournaStudio release handoff
 
-## Current translation refinement
+## Current remaining-language review
+
+The December 2, 2026 follow-up reviews the other 16 language packs and corrects
+2,536 existing messages. The changes focus on tournament terminology, organizer
+commands, qualification instructions, theme controls and privacy notices.
+
+| Language | Corrected messages |
+| --- | ---: |
+| French | 159 |
+| German | 162 |
+| Brazilian Portuguese | 141 |
+| Dutch | 152 |
+| Turkish | 150 |
+| Polish | 182 |
+| Ukrainian | 180 |
+| Russian | 184 |
+| Arabic | 180 |
+| Hindi | 172 |
+| Bengali | 221 |
+| Indonesian | 160 |
+| Vietnamese | 136 |
+| Simplified Chinese | 183 |
+| Japanese | 77 |
+| Korean | 97 |
+
+The review found legal courts in playing-resource labels, musical scores,
+business meetings, botanical seeds, body-part translations of aggregate legs,
+and theater terms in stage configuration. Recovery text also needed care: a
+Korean draft notice incorrectly described deleting the tournament, and a Chinese
+notice confused an open tournament with a public one. Both now describe the
+actual local draft behavior. Catalogs and override files contain the corrections.
+
+Long participant names exposed a 24-pixel alignment difference between score
+cards. Cards now stretch within each row and allow the name area to grow, keeping
+score inputs aligned for two-entrant and multi-entrant matches. Hindi and Bengali
+workspace headings use normal tracking and more line spacing. Stage cards label
+their match count without requiring a fixed plural form. These changes do not
+alter scoring logic, saved document formats or dependencies.
+
+The sharing regression now covers all 20 languages. It checks localized counts,
+selected-option text width at four screen widths, accessible scope descriptions,
+text-alignment labels and unchanged persisted results after switching language.
+It also verifies translated scored/conceded standings columns and their saved
+numeric totals. The second visual pass corrected literal prepositions in these
+columns and longer help that still used unrelated meanings of sports terms.
+The new score-layout regression checks two and five entrants in seven scripts
+at mobile, tablet and desktop widths. Both layout cases failed against the
+previous build before the fix.
+
+Local `npm run check` passed TypeScript, ESLint, 1,630 unit/integration tests,
+12 catalog-tool tests and the production build. Four release-packaging tests
+passed. All 18 added catalogs retain their 3,607 source keys. The existing
+large-bundle warning remains; the app still bundles its catalogs for offline use.
+
+All 102 focused language/score-layout cases passed across Chromium, Firefox and
+WebKit. After the final wording edits, all 153 cases in the language, scoring,
+stage-editing, display and accessibility run passed without retries. These runs
+cover 195 distinct browser cases. The final run includes the translated standings
+totals and all 20 language packs on the exact publication build.
+
+The baseline and rebuilt visual sweeps each covered 528 views across 11 scenes,
+16 languages and widths of 320, 768 and 1440 pixels. Each sweep passed 176
+automated accessibility scans. After the last wording corrections, 336 further
+views of rules, standings, schedules, sharing, structure, themes and help passed
+112 scans. Independent reviewers inspected representative screenshots for every
+reviewed language and confirmed the final bounded corrections in the built app.
+
+Publication includes 112 files and 101 precache entries. Local file hashes match
+the publication manifest; the secret and authored-text scan found no issues.
+
+This is a targeted contextual review by agents. Native-speaking human
+proofreading and physical-device font checks remain unverified. Browser-native
+file, number and date controls can use the device language. CI remains disabled;
+publication uses the locally prepared files in `main/docs`.
+
+## Previous translation refinement
 
 The December 2, 2026 follow-up corrects 407 existing Italian messages and 404
 Spanish messages. The Persian pass clarifies participant counts, final resets,

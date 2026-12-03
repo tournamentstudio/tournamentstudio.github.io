@@ -1627,7 +1627,7 @@ kbd {
 }
 .score-entry {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
   gap: 35px;
   padding: 30px 10px;
@@ -1641,6 +1641,9 @@ kbd {
   min-width: 0;
 }
 .score-side > bdi {
+  display: grid;
+  align-items: center;
+  flex: 1;
   font-size: 16px;
   font-weight: 500;
   text-align: center;
@@ -2284,6 +2287,11 @@ kbd {
 [dir="rtl"] h3,
 [dir="rtl"] h4 {
   line-height: 1.6;
+}
+.app-shell:lang(hi) :is(h1, h2, h3, h4),
+.app-shell:lang(bn) :is(h1, h2, h3, h4) {
+  letter-spacing: normal;
+  line-height: 1.45;
 }
 [dir="rtl"] .button,
 [dir="rtl"] .badge,

@@ -371,12 +371,12 @@ export function StageCanvas({
                   <b>{stage.name}</b>
                   <small>{formatName(stage.format, locale)}</small>
                   <span>
+                    {t("Matches", "دیدارها")}:{" "}
                     {number(
                       tournament.matches.filter(
                         (match) => match.stageId === stage.id,
                       ).length,
-                    )}{" "}
-                    {t("matches", "دیدار")}
+                    )}
                     <span className={`status-dot ${stage.status}`} />
                   </span>
                 </button>

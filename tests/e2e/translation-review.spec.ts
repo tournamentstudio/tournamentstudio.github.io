@@ -1,16 +1,27 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
-import { createParticipant, createTournament } from "../../src/domain/types";
+import {
+  createParticipant,
+  createTournament,
+  type Locale,
+} from "../../src/domain/types";
 import { generateStage, recordResult } from "../../src/engine";
+import {
+  localeCodes,
+  localeDirection,
+  localeTag,
+} from "../../src/i18n/locales";
 
-type ReviewLocale = "fa" | "it" | "es";
 const catalogs = Object.fromEntries(
-  ["it", "es"].map((locale) => [
-    locale,
-    JSON.parse(readFileSync(`src/i18n/catalogs/${locale}.json`, "utf8")),
-  ]),
+  localeCodes
+    .filter((locale) => locale !== "en" && locale !== "fa")
+    .map((locale) => [
+      locale,
+      JSON.parse(readFileSync(`src/i18n/catalogs/${locale}.json`, "utf8")),
+    ]),
 ) as Record<string, Record<string, string>>;
-function label(locale: ReviewLocale, en: string, fa: string) {
+function label(locale: Locale, en: string, fa: string) {
+  if (locale === "en") return en;
   return locale === "fa" ? fa : catalogs[locale][en];
 }
 
@@ -49,6 +60,9 @@ async function importTournament(page: Page) {
     .click();
   await expect(dialog).not.toBeVisible();
   await expect(page.locator(".save-status")).toHaveText("Saved locally");
+  return doc.participants.find(
+    (participant) => participant.id === match.slots[0].participantId,
+  )!.name;
 }
 
 async function storedDocument(page: Page) {
@@ -94,16 +108,16 @@ async function selectedTextFits(select: Locator) {
   );
 }
 
-for (const locale of ["fa", "it", "es"] as const) {
+for (const locale of localeCodes) {
   test(`${locale}: sharing choices fit and explain their scope without changing saved results`, async ({
     page,
   }) => {
-    await importTournament(page);
+    const winnerName = await importTournament(page);
     const before = await storedDocument(page);
     await page.getByTestId("language-select").selectOption(locale);
     await expect(page.locator("html")).toHaveAttribute(
       "dir",
-      locale === "fa" ? "rtl" : "ltr",
+      localeDirection(locale),
     );
     await expect(
       page.locator(".workspace-heading .game-identity"),
@@ -112,7 +126,10 @@ for (const locale of ["fa", "it", "es"] as const) {
       .getByTestId("workspace-section-select")
       .selectOption("structure");
     await expect(page.locator(".structure-graph-toolbar")).toContainText(
-      `${label(locale, "Stages", "مراحل")}: ${new Intl.NumberFormat(locale).format(1)}`,
+      `${label(locale, "Stages", "مراحل")}: ${new Intl.NumberFormat(localeTag(locale)).format(1)}`,
+    );
+    await expect(page.locator(".stage-node").first()).toContainText(
+      `${label(locale, "Matches", "دیدارها")}: ${new Intl.NumberFormat(localeTag(locale)).format(6)}`,
     );
     await page.getByTestId("workspace-section-select").selectOption("share");
     const guide = page.locator(".transfer-guide");
@@ -171,6 +188,23 @@ for (const locale of ["fa", "it", "es"] as const) {
           () => document.documentElement.scrollWidth <= innerWidth + 1,
         ),
       ).toBe(true);
+    }
+    await page
+      .getByTestId("workspace-section-select")
+      .selectOption("standings");
+    const table = page.locator(".standings-frame table").first();
+    await expect(table).toBeVisible();
+    const headers = await table.locator("thead th").allTextContents();
+    const winner = table.locator("tbody tr").filter({ hasText: winnerName });
+    for (const [heading, value] of [
+      [label(locale, "For", "زده"), 13],
+      [label(locale, "Against", "خورده"), 7],
+    ] as const) {
+      const column = headers.indexOf(heading);
+      expect(column, heading).toBeGreaterThanOrEqual(0);
+      await expect(winner.locator("td, th").nth(column)).toHaveText(
+        new Intl.NumberFormat(localeTag(locale)).format(value),
+      );
     }
     await page.getByTestId("workspace-section-select").selectOption("theme");
     const alignment = page.getByLabel(
